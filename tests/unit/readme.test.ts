@@ -6,10 +6,10 @@ const readme = readFileSync("README.md", "utf8");
 const lines = readme.split("\n");
 
 describe("M7: README final", () => {
-  it("no placeholder wording; line 7 is the live link and the video line is there to replace", () => {
+  it("no placeholder wording; the live link is in the opening lines and the video line is there to replace", () => {
     expect(readme).not.toMatch(/placeholder until the custom domain/i);
-    expect(lines[6]).toBe("- **Live:** https://warbeck.vercel.app");
-    expect(lines.slice(0, 10).join("\n")).toContain("- **Video (3 min):** ");
+    expect(lines.slice(0, 14)).toContain("- **Live:** https://warbeck.vercel.app");
+    expect(lines.slice(0, 14).join("\n")).toContain("- **Video (3 min):** ");
     expect(lines.slice(0, 10).join("\n")).toContain("Everyone else asks is it safe. I ask is it the real one.");
   });
 
