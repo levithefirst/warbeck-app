@@ -7,7 +7,8 @@
  * Identity only. Never safety.
  */
 import { issuerMint } from "./issuers";
-import { containsWords, lookalikes, memo, norm, normSymbol, spacedLetters } from "./normalize";
+import { containsWords, memo, norm, normSymbol, spacedLetters } from "./normalize";
+import { lookalikeFindings, skeleton, type Mark } from "./lookalike";
 import type { Coin, JupInfo, Rwa } from "./types";
 
 export type Verdict = "real" | "copy" | "unsure";
@@ -19,6 +20,8 @@ export interface Reason {
   src?: string;
   /** a second receipt, when a reason compares two reads (a copy's listed links against the real coin's) */
   src2?: string;
+  /** a lookalike-name reason: the name or ticker as read, and where its odd characters are */
+  look?: { field: "name" | "symbol"; text: string; marks: Mark[] };
 }
 
 export interface Asset {
@@ -256,6 +259,21 @@ export interface Resolution {
 }
 
 /** Every coin or RWA whose name or ticker equals the query (case and $ ignored). RWAs for one company merge. */
+/** Candidates whose name or ticker looks the same as the query once lookalike digits and pairs are read as letters. */
+function skeletonMatches(query: string, coins: Coin[], rwas: Rwa[]): Candidate[] {
+  const sk = skeleton(query);
+  if (sk.length < 3) return [];
+  const out: Candidate[] = [];
+  for (const r of rwas) {
+    if (skeleton(assetCore(r.name)) === sk || skeleton(r.symbol) === sk) out.push({ kind: "rwa", id: r.id, name: assetCore(r.name), symbol: r.symbol, platforms: {}, assetType: r.asset_type, tier: 0, isVersion: false });
+  }
+  for (const c of coins) {
+    const byName = coinNames(c.name).some((n) => skeleton(n) === sk);
+    if (byName || skeleton(c.symbol) === sk) out.push({ kind: "coin", id: c.id, name: c.name, symbol: c.symbol, platforms: c.platforms ?? {}, tier: byName ? 0 : 1, isVersion: isVersionName(c.name) });
+  }
+  return out;
+}
+
 export function exactMatches(query: string, coins: Coin[], rwas: Rwa[]): Candidate[] {
   // "cg:coin:<id>" or "cg:rwa:<id>" names one CoinGecko entry exactly (used by the Did-you-mean chips)
   const byId = query.trim().match(/^cg:(coin|rwa):([a-z0-9-]+)$/i);
@@ -372,7 +390,9 @@ export function rwaVersions(asset: Asset, coins: Coin[]): Coin[] {
  * (c) ties: plain asset before a listed version, a stock before an unranked coin, then the shorter name.
  */
 export function resolveAsset(query: string, coins: Coin[], rwas: Rwa[], ranks: Record<string, number | null | undefined>, opts: { exactOnly?: boolean } = {}): Resolution | null {
-  const exact = exactMatches(query, coins, rwas);
+  let exact = exactMatches(query, coins, rwas);
+  // a pasted token with swapped digits or letter pairs ("S0lana") still points at the coin it imitates
+  if (!exact.length && opts.exactOnly) exact = skeletonMatches(query, coins, rwas);
   const loose = opts.exactOnly ? [] : looseMatches(query, coins, rwas);
   const res = exact.length ? pickFrom(query, exact, coins, ranks) : null;
   // a company first: "circle" is Circle Internet Group before Circle's own fund coin
@@ -572,6 +592,9 @@ export function relationTo(t: SolToken, asset: Asset, familySymbols: string[] = 
   const core = name ? nameCore(t.name, asset, tickers) : "";
   if (name && (name === assetName || tickers.has(name.replace(/\s/g, "")))) return "name";
   if (core && (core === assetName || tickers.has(core.replace(/\s/g, "")))) return "name";
+  // the same name once digits and letter pairs that pass for letters are read as letters ("S0lana", "SoIana", "Rnonero")
+  const sk = name ? skeleton(t.name) : "";
+  if (sk.length >= 3 && (sk === skeleton(asset.name) || [...tickers].some((x) => skeleton(x) === sk))) return "name";
   const sym = normSymbol(t.symbol);
   const symCore = t.symbol ? nameCore(t.symbol, asset, tickers).replace(/\s/g, "") : "";
   const symExact = !!sym && (tickers.has(sym) || norm(t.symbol) === assetName || tickers.has(symCore) || symCore === assetName.replace(/\s/g, ""));
@@ -694,9 +717,11 @@ export function classify(t: SolToken, ctx: ClassifyCtx): Classification {
   }
 
   const reasons: Reason[] = [{ key: "reason.uses_name", vars: { name: t.name, symbol: t.symbol, asset: asset.name } }];
-  // the name only matches once odd letters are folded: say which, as evidence
-  const look = lookalikes(`${t.name} ${t.symbol}`)[0];
-  if (look) reasons.push({ key: "reason.lookalike", vars: { script: look.script, ch: look.ch, latin: look.latin } });
+  // the name only matches once its tricks are undone (hidden characters, other alphabets, swapped digits, added
+  // accents): say which, with the name marked up. Evidence only, never a score.
+  // a name spread out with odd spaces ("Q R L") is said as spaced letters, not as hidden characters
+  const finds = lookalikeFindings(t, [asset.name, asset.symbol]).filter((f) => !(f.marks.every((m) => m.kind === "odd_space") && spacedLetters(f.text)));
+  if (finds.length) for (const f of finds.slice(0, 2)) reasons.push({ key: "reason.lookalike", vars: { text: f.sentence }, look: { field: f.field, text: f.text, marks: f.marks } });
   else if (spacedLetters(t.name) || spacedLetters(t.symbol)) reasons.push({ key: "reason.spaced_letters" });
   if (family.length === 0) reasons.push({ key: "reason.asset_not_on_solana", vars: { asset: asset.name }, src: src.coins });
   else reasons.push({ key: "reason.not_in_family", vars: { asset: asset.name, n: family.length }, src: src.coins });

@@ -273,3 +273,7 @@ html.orv-theme-fade, html.orv-theme-fade *, html.orv-theme-fade *::before, html.
 @keyframes orv-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .orv-drift { animation: none; } .orv-line > span { animation: none; } }
 }
+
+/* Lookalike names: odd characters marked in a copy's name */
+.lookalike-mark { background: var(--color-copy-tint); color: inherit; text-decoration: underline wavy var(--color-copy); text-decoration-thickness: 1.5px; text-underline-offset: 3px; border-radius: 3px; padding: 0 1px; }
+.lookalike-box { display: inline-block; width: 0.55em; height: 1em; vertical-align: -0.15em; border: 1.5px solid var(--color-copy); border-radius: 2px; }

@@ -5,6 +5,7 @@ import { amount } from "@/lib/format";
 import { boughtName, type TxResult } from "@/lib/tx";
 import { CheckView, HeadlineText, Mint, ReceiptsDrawer } from "./CheckView";
 import { Src, T } from "./ui";
+import { TokenName } from "./LookalikeName";
 
 /** "Did I buy the real one?": what the transaction bought, then that mint's own verdict. Read-only. */
 export function TxView({ r }: { r: TxResult }) {
@@ -23,7 +24,7 @@ export function TxView({ r }: { r: TxResult }) {
         k="tx.bought"
         v={{
           amount: <Src id={src}>{amount(f.bought.amount)}</Src>,
-          name: boughtName(r),
+          name: <TokenName text={boughtName(r)} reasons={ok?.focus?.reasons} src={src} />,
           mint: <Mint mint={f.bought.mint} />,
         }}
       />

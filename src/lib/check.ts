@@ -32,6 +32,7 @@ import {
   type Verdict,
 } from "./match";
 import { containsWords, norm } from "./normalize";
+import { skeleton } from "./lookalike";
 import { CHAIN_NAMES } from "./chains";
 import { shownVsMeasured, USDC, WSOL } from "./reserves";
 import { LiveSource } from "./sources/live";
@@ -855,6 +856,7 @@ export function suggest(text: string, coins: Coin[], rwas: Rwa[], src?: Pick<Dat
   const first = q.split(" ")[0];
   const max = q.length <= 5 ? 1 : 2;
   const ranks = src?.fallbackRanks?.() ?? {};
+  const qSkel = skeleton(text);
   const hits: Array<Suggestion & { d: number; r: number }> = [];
   const seen = new Set<string>();
   const consider = (id: string, kind: "coin" | "rwa", name: string, symbol: string, r: number) => {
@@ -867,7 +869,9 @@ export function suggest(text: string, coins: Coin[], rwas: Rwa[], src?: Pick<Dat
     const starts = names.some((n) => n.split(" ").length >= 2 && n.split(" ")[0] === q) ? 1 : Infinity;
     // the other way round: "tesla-motors" or "tesla motors" for Tesla
     const head = first !== q && first.length >= 4 && names.includes(first) ? 1 : Infinity;
-    const d = Math.min(dn <= max ? dn : Infinity, ds <= 1 ? ds : Infinity, starts, head);
+    // the same name once swapped digits and letter pairs are read as letters ("S0lana"): one step away, whatever the length
+    const look = qSkel.length >= 3 && (names.some((n) => skeleton(n) === qSkel) || skeleton(symbol) === qSkel) ? 1 : Infinity;
+    const d = Math.min(dn <= max ? dn : Infinity, ds <= 1 ? ds : Infinity, starts, head, look);
     if (d === 0 || d === Infinity) return;
     const k = `${kind}:${core}`;
     if (seen.has(k)) return;

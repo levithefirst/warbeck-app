@@ -10,9 +10,11 @@ add("Cyrillic", "аa вb сc еe һh іi јj кk мm нh оo рp тt уy хx ѕs
 add("Greek", "αa βb εe ιi κk νv οo ρp τt υu χx ΑA ΒB ΕE ΖZ ΗH ΙI ΚK ΜM ΝN ΟO ΡP ΤT ΥY ΧX");
 add("Armenian", "օo սu հh ոn զq ցg ԼL ՍU ՕO");
 add("Cherokee", "ᎪA ᏴB ᏟC ᎬE ᎻH ᏆI ᏦK ᎷM ᏢP ᏚS ᎢT ᏔW ᏃZ ᏞL ᎡR ᎠD ᏀG ᏙV");
+add("Latin Extended", "ɑa ɡg ɩi ıi ɪi ʏy ᴀa ʙb ᴄc ᴅd ᴇe ɢg ʜh ᴊj ᴋk ʟl ᴍm ɴn ᴏo ᴘp ʀr ꜱs ᴛt ᴜu ᴠv ᴡw ᴢz øo łl đd ħh ƒf ʋv ƙk ƶz");
 
-const INVISIBLE = /[\u00AD\u200B-\u200D\u2060\uFEFF]/g;
-const ODD_SPACE = /[\u00A0\u2000-\u200A\u202F\u205F\u3000]/g;
+// zero-width and joiner characters, direction marks and controls, variation selectors, tag characters, blank fillers
+const INVISIBLE = /[\u00AD\u034F\u061C\u115F\u1160\u17B4\u17B5\u180B-\u180F\u200B-\u200F\u202A-\u202E\u2060-\u206F\u2800\u3164\uFE00-\uFE0F\uFEFF\uFFA0\u{E0000}-\u{E007F}\u{1D173}-\u{1D17A}]/gu;
+const ODD_SPACE = /[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000]/g;
 
 /** The lookalike letters in a string, in order, once each. */
 export function lookalikes(s: string | null | undefined): Array<{ ch: string; latin: string; script: string }> {

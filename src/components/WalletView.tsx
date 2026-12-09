@@ -3,6 +3,7 @@ import { amount, usd } from "@/lib/format";
 import type { WalletResult, WalletRow } from "@/lib/wallet";
 import { Mint, ReceiptsDrawer } from "./CheckView";
 import { Badge, Reasons, Src, T } from "./ui";
+import { LookalikeReason, TokenName } from "./LookalikeName";
 
 function Row({ row }: { row: WalletRow }) {
   return (
@@ -10,7 +11,7 @@ function Row({ row }: { row: WalletRow }) {
       <div className="flex flex-wrap items-center gap-2">
         {row.verdict && <Badge verdict={row.verdict} />}
         <a className="inline-flex min-h-8 items-center font-semibold underline" href={`/${row.mint}`}>
-          {row.name || row.symbol || row.mint.slice(0, 8)}
+          {row.name || row.symbol ? <TokenName text={row.name || row.symbol} reasons={row.reasons} src={row.src ?? "rpc-holdings"} /> : row.mint.slice(0, 8)}
         </a>
         <span className="text-sm text-muted">
           <Mint mint={row.mint} />
@@ -30,7 +31,7 @@ function Row({ row }: { row: WalletRow }) {
           <T k="tx.real_is" v={{ asset: row.asset.name, where: row.realMint ? <Mint mint={row.realMint} /> : t("tx.real_not_on_solana") }} />
         </p>
       )}
-      {row.reasons.length > 0 && <Reasons reasons={row.reasons.filter((x) => x.key !== "reason.uses_name")} render={(x) => (
+      {row.reasons.length > 0 && <Reasons reasons={row.reasons.filter((x) => x.key !== "reason.uses_name")} render={(x) => x.key === "reason.lookalike" ? <LookalikeReason r={x} src={x.src ?? row.src ?? "rpc-holdings"} /> : (
             <span data-reason={x.key}>
               <T k={x.key} v={Object.fromEntries(Object.entries(x.vars ?? {}).map(([k, v]) => [k, /\d/.test(String(v)) ? <Src key={k} id={x.src ?? row.src ?? "rpc-holdings"}>{String(v)}</Src> : String(v)]))} />
             </span>

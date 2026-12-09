@@ -20,6 +20,7 @@ import { siteUrl } from "@/lib/config";
 import { listWords, warnLinks, warnMessage } from "@/lib/share";
 import { StillReading } from "./StillReading";
 import { Badge, Credit, GlossaryPopovers, Reasons, Src, SrcLink, T, Term } from "./ui";
+import { LookalikeReason, TokenName } from "./LookalikeName";
 
 const solscanToken = (m: string) => `https://solscan.io/token/${m}`;
 const solscanAccount = (a: string) => `https://solscan.io/account/${a}`;
@@ -39,6 +40,7 @@ function hasDigit(v: unknown) {
 /** Render a reason; any placeholder holding a digit is linked to the reason's source. */
 function ReasonText({ r, fallbackSrc }: { r: Reason; fallbackSrc: string }) {
   const src = r.src ?? fallbackSrc;
+  if (r.key === "reason.lookalike") return <LookalikeReason r={r} src={src} />;
   const v: Record<string, ReactNode> = {};
   // `items` are values read from the source (a copy's listed links): always linked to it
   for (const [k, val] of Object.entries(r.vars ?? {})) v[k] = hasDigit(val) || k === "items" ? <Src id={src}>{String(val)}</Src> : String(val);
@@ -701,9 +703,9 @@ function TokenCard({ row, cap, fallbackSrc, showPools = true, stock = false, ski
             </>
           ) : (
             <>
-              {hasDigit(row.name) ? <Src id={nameSrc}>{row.name}</Src> : row.name}
+              <TokenName text={row.name} reasons={row.reasons} src={nameSrc} />
               {showSymbol(row.name, row.symbol) && (
-                <span className="text-muted"> {hasDigit(row.symbol) ? <Src id={nameSrc}>{row.symbol}</Src> : row.symbol}</span>
+                <span className="text-muted"> <TokenName text={row.symbol} reasons={row.reasons} src={nameSrc} /></span>
               )}
             </>
           )}
@@ -795,8 +797,8 @@ function CompactRow({ row, fallbackSrc }: { row: TokenRow; fallbackSrc: string }
   const nameSrc = p?.receiptId ?? fallbackSrc;
   return (
     <li className="border-t border-line py-2 text-sm first:border-t-0" data-token={row.mint} data-bucket={row.bucket}>
-      <span className="font-medium">{hasDigit(row.name) ? <Src id={nameSrc}>{row.name}</Src> : row.name}</span>
-      {showSymbol(row.name, row.symbol) && <span className="text-muted"> {hasDigit(row.symbol) ? <Src id={nameSrc}>{row.symbol}</Src> : row.symbol}</span>} · <Mint mint={row.mint} />
+      <span className="font-medium"><TokenName text={row.name} reasons={row.reasons} src={nameSrc} /></span>
+      {showSymbol(row.name, row.symbol) && <span className="text-muted"> <TokenName text={row.symbol} reasons={row.reasons} src={nameSrc} /></span>} · <Mint mint={row.mint} />
       {row.firstPool && (
         <>
           {" "}

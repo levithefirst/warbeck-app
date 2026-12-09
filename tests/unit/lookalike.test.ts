@@ -29,7 +29,7 @@ describe("R14: lookalike and odd characters", () => {
     const c = classify(tok("Quаntum Resistant Ledger", "QRL"), ctx as never);
     expect(c.verdict).toBe("copy");
     const r = c.reasons.find((x) => x.key === "reason.lookalike")!;
-    expect(t(r.key, r.vars)).toBe("The name uses lookalike letters (Cyrillic а in place of a).");
+    expect(t(r.key, r.vars)).toBe("This name hides 1 lookalike letter: the 'а' in 'Quаntum' is Cyrillic.");
     expect(c.reasons.length).toBeGreaterThanOrEqual(2);
     expect(c.reasons.length).toBeLessThanOrEqual(4);
     const spaced = classify(tok("Q R L"), ctx as never);

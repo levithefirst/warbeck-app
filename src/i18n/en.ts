@@ -209,7 +209,7 @@ export const en = {
 
   "reasons.heading": "Why",
 
-  "reason.lookalike": "The name uses lookalike letters ({script} {ch} in place of {latin}).",
+  "reason.lookalike": "{text}",
   "reason.spaced_letters": "The name spreads its letters out with spaces.",
   "reason.borrowed": "It lists {items}. Those are the real {asset}'s {cg} on CoinGecko. CoinGecko does not map this address to {asset}.",
   "reason.borrowed_one": "It lists {items}. That is the real {asset}'s {cg} on CoinGecko. CoinGecko does not map this address to {asset}.",
