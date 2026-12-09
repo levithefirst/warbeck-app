@@ -13,6 +13,7 @@ export function Nav({ home }: { home: boolean }) {
     [`${base}#how`, t("site.nav_how")],
     [`${base}#examples`, t("site.nav_examples")],
     [`${base}#sources`, t("site.nav_sources")],
+    ["https://warbeck-docs.vercel.app", t("site.nav_docs")],
   ];
   return (
     <header className="sticky top-0 z-30 px-4 pt-5 sm:px-6">

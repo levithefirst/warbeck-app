@@ -61,6 +61,10 @@ export function SiteFooter({ mode, snapshot, toggle, home }: { mode: "live" | "r
             )}
             <p data-footer-credit="" className="text-ink-2">
               <Credit />
+              <span aria-hidden="true"> · </span>
+              <a href="https://warbeck-docs.vercel.app" className="inline-flex min-h-11 items-center underline" data-footer-docs="">
+                {t("site.nav_docs")}
+              </a>
             </p>
             <div id="no-claim" className="scroll-mt-24">
               <h2 className="font-medium">{t("footer.no_claim_heading")}</h2>

@@ -2,6 +2,7 @@
 layout: page
 title: Warbeck docs
 sidebar: false
+titleTemplate: false
 ---
 
 <div class="w-home">

@@ -528,6 +528,7 @@ export const en = {
   "site.nav_how": "How it works",
   "site.nav_examples": "Examples",
   "site.nav_sources": "Sources",
+  "site.nav_docs": "Docs",
   "site.nav_label": "Main",
   "site.cta": "Check a coin",
   "site.cta_short": "Check",

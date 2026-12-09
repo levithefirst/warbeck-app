@@ -41,13 +41,14 @@ export function NavLinks({ links, home }: { links: Array<[string, string]>; home
       {links.map(([href, label]) => {
         const id = href.replace(/^\/?#/, "");
         const on = id === active;
+        const external = href.startsWith("https://");
         return (
           <li key={href} className="relative">
             <a
               href={href}
               aria-current={on ? "location" : undefined}
               className={`t-body-s inline-flex items-center rounded-full px-3 py-2 transition-colors duration-150 hover:bg-ink-4 hover:text-ink ${on ? "text-ink" : "text-ink-2"}`}
-              data-nav={id}
+              data-nav={external ? "docs" : id}
             >
               {label}
             </a>
