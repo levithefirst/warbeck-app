@@ -19,3 +19,9 @@ __pycache__/
 AGENTS.md
 next-env.d.ts
 *.tsbuildinfo
+
+# draft for the Warbeck X account, not for the public repo
+X-ARTICLE.md
+
+# draft submission quote post for @levithefirst, not for the public repo
+X-POST.md

@@ -9,6 +9,7 @@ Everyone else asks is it safe. I ask is it the real one.
 One search tells me where the real asset lives, which Solana tokens CoinGecko maps to it (Real), which only borrow its name (Copy), and when the sources disagree (Not sure). Every number on the page links to the read it came from, and I say what I did not read.
 
 - **Live:** https://warbeck.vercel.app
+- **Docs:** https://warbeck-docs.vercel.app (how a check works, reading a result, API; source in [docs-site/](docs-site))
 - **Video (3 min):** VIDEO_LINK <!-- replace VIDEO_LINK with the video URL before submitting -->
 - **Run it:** Node 22 LTS (20.9 to 22), then `pnpm i && pnpm dev:replay` and open http://localhost:3000. No .env, no key, no wallet.
 
