@@ -1,0 +1,51 @@
+{
+  "name": "warbeck",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Type any famous coin or stock and see if it really exists on Solana, or if you're about to buy a copy.",
+  "engines": {
+    "node": ">=20.9 <23"
+  },
+  "packageManager": "pnpm@10.28.0",
+  "scripts": {
+    "dev": "next dev",
+    "dev:replay": "DATA_MODE=replay next dev",
+    "build": "next build",
+    "start": "next start",
+    "start:replay": "DATA_MODE=replay next start",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "e2e": "playwright test --trace off",
+    "lighthouse": "node scripts/lighthouse.mjs",
+    "verify": "pnpm typecheck && pnpm test && node scripts/build-clean.mjs",
+    "warm": "node scripts/warm.mjs",
+    "timing": "node scripts/timing.mjs",
+    "capture:asset": "vitest run --config vitest.capture.config.ts",
+    "recapture": "node scripts/recapture.mjs",
+    "build:clean": "node scripts/build-clean.mjs"
+  },
+  "dependencies": {
+    "bs58": "6.0.0",
+    "next": "16.5.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/postcss": "4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/jsdom": "^30.0.0",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "chrome-launcher": "^1.2.3",
+    "jsdom": "^31.0.1",
+    "lighthouse": "13.7.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

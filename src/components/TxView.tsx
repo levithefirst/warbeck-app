@@ -1,0 +1,62 @@
+import type { ReactNode } from "react";
+import { t } from "@/i18n";
+import type { CheckOk } from "@/lib/check";
+import { amount } from "@/lib/format";
+import { boughtName, type TxResult } from "@/lib/tx";
+import { CheckView, HeadlineText, Mint, ReceiptsDrawer } from "./CheckView";
+import { Src, T } from "./ui";
+
+/** "Did I buy the real one?": what the transaction bought, then that mint's own verdict. Read-only. */
+export function TxView({ r }: { r: TxResult }) {
+  const f = r.read.facts;
+  const rc = r.read.receipt;
+  const v = r.verdict;
+  const ok = v && (v.kind === "asset" || v.kind === "mint") ? (v as CheckOk) : null;
+  const src = rc?.id ?? "rpc-tx";
+  let line: ReactNode;
+  if (!f) line = t("why" in r.read ? `tx.${r.read.why}` : "tx.error");
+  else if (f.failed) line = t("tx.failed");
+  else if (!f.bought) line = t("tx.no_token");
+  else
+    line = (
+      <T
+        k="tx.bought"
+        v={{
+          amount: <Src id={src}>{amount(f.bought.amount)}</Src>,
+          name: boughtName(r),
+          mint: <Mint mint={f.bought.mint} />,
+        }}
+      />
+    );
+  // the bought mint's own verdict sentence, inline, the same one the mint's page, API and card print
+  const inline = f?.bought && ok ? <HeadlineText h={ok.headline} /> : null;
+  const realWhere = ok && ok.focus?.verdict === "copy" ? (ok.real[0] ? <Mint mint={ok.real[0].mint} /> : t("tx.real_not_on_solana")) : null;
+  return (
+    <div className="space-y-5" data-kind="tx" data-tx={r.signature}>
+      <section className="orv-sq orv-sq-22 bg-surface p-5 sm:p-6" id="verdict" tabIndex={-1} data-tx-state={!f ? "unread" : f.failed ? "failed" : f.bought ? "bought" : "none"}>
+        <p className="text-sm uppercase tracking-wide text-muted">{t("tx.heading")}</p>
+        <h1 className="mt-2 text-2xl font-medium tracking-[-0.04em] leading-tight sm:text-3xl" data-tx-line="">
+          {line}
+          {inline && (
+            <>
+              {" "}
+              <span data-tx-verdict={ok!.headline.verdict ?? ""}>{inline}</span>
+            </>
+          )}
+        </h1>
+        {realWhere && (
+          <p className="mt-2 text-lg" data-tx-real="">
+            <T k="tx.real_is" v={{ asset: ok!.asset.asset.name, where: realWhere }} />
+          </p>
+        )}
+        {f && (
+          <p className="mt-2 text-sm text-muted">
+            <T k="tx.buyer" v={{ payer: <Mint mint={f.payer} /> }} />
+          </p>
+        )}
+        {f?.bought && v && <p className="mt-3 text-sm font-semibold">{t("tx.verdict_below")}</p>}
+      </section>
+      {v ? <CheckView nested r={rc ? { ...v, receipts: [rc, ...v.receipts] } : v} /> : rc && <ReceiptsDrawer receipts={[rc]} mode={rc.mode} />}
+    </div>
+  );
+}

@@ -1,0 +1,14 @@
+{
+  "about": "Mints that belong to regulated issuers of tokenized stocks. A mint here is never called a Copy: it is Real when CoinGecko maps it for the asset, else Not sure. Explicit mints come from a recorded witness; suffix rules only when at least 95% of that issuer's CoinGecko-mapped Solana mints share it (counted from fixtures/index/coin-map-2026-12-06.json).",
+  "mints": {
+    "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe": {
+      "issuer": "Backpack Securities",
+      "name": "Anthropic - Backpack Securities",
+      "symbol": "ANT",
+      "source": "Jupiter token search, 5 Dec 2026 capture: verified, tags rwa, backpack, stocks"
+    }
+  },
+  "suffixes": [
+    { "suffix": "ondo", "issuer": "Ondo", "matched": 486, "of": 492, "source": "coin-map-2026-12-06" }
+  ]
+}

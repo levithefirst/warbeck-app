@@ -1,0 +1,109 @@
+{
+ "captured_at_wat": "2026-12-06T13:00:38",
+ "source": "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger/tickers?include_exchange_logo=false&order=volume_desc",
+ "note": "Keyless CoinGecko tickers for QRL, captured for the replay's 'Where the real QRL trades' card. Response kept as returned.",
+ "response": {
+  "name": "Quantum Resistant Ledger",
+  "tickers": [
+   {
+    "base": "QRL",
+    "target": "USDT",
+    "market": {
+     "name": "MEXC",
+     "identifier": "mxc",
+     "has_trading_incentive": false
+    },
+    "last": 1.60175,
+    "volume": 189953.34,
+    "converted_last": {
+     "btc": 3.54e-05,
+     "eth": 0.00114518,
+     "usd": 1.6
+    },
+    "converted_volume": {
+     "btc": 6.725272,
+     "eth": 217.531,
+     "usd": 304017
+    },
+    "trust_score": null,
+    "bid_ask_spread_percentage": 0.672518,
+    "timestamp": "2026-12-06T11:59:12+00:00",
+    "last_traded_at": "2026-12-06T11:59:12+00:00",
+    "last_fetch_at": "2026-12-06T11:59:00+00:00",
+    "is_anomaly": false,
+    "is_stale": false,
+    "trade_url": "https://www.mexc.com/exchange/QRL_USDT",
+    "token_info_url": null,
+    "coin_id": "quantum-resistant-ledger",
+    "target_coin_id": "tether",
+    "coin_mcap_usd": 127091219.04632495
+   },
+   {
+    "base": "QRL",
+    "target": "USDT",
+    "market": {
+     "name": "Biconomy.com",
+     "identifier": "biconomy",
+     "has_trading_incentive": false
+    },
+    "last": 1.66001,
+    "volume": 26625.77,
+    "converted_last": {
+     "btc": 3.669e-05,
+     "eth": 0.00118683,
+     "usd": 1.66
+    },
+    "converted_volume": {
+     "btc": 0.97696964,
+     "eth": 31.600317,
+     "usd": 44164
+    },
+    "trust_score": null,
+    "bid_ask_spread_percentage": 4.816514,
+    "timestamp": "2026-12-06T11:59:13+00:00",
+    "last_traded_at": "2026-12-06T11:59:13+00:00",
+    "last_fetch_at": "2026-12-06T11:59:00+00:00",
+    "is_anomaly": false,
+    "is_stale": false,
+    "trade_url": "https://www.biconomy.com/exchange/QRL_USDT",
+    "token_info_url": null,
+    "coin_id": "quantum-resistant-ledger",
+    "target_coin_id": "tether",
+    "coin_mcap_usd": 127091219.04632495
+   },
+   {
+    "base": "QRL",
+    "target": "USDT",
+    "market": {
+     "name": "XT.COM",
+     "identifier": "xt",
+     "has_trading_incentive": false
+    },
+    "last": 1.74889,
+    "volume": 21152.907,
+    "converted_last": {
+     "btc": 3.866e-05,
+     "eth": 0.00125038,
+     "usd": 1.75
+    },
+    "converted_volume": {
+     "btc": 0.8177127,
+     "eth": 26.449113,
+     "usd": 36965
+    },
+    "trust_score": null,
+    "bid_ask_spread_percentage": 6.734849,
+    "timestamp": "2026-12-06T11:52:56+00:00",
+    "last_traded_at": "2026-12-06T11:52:56+00:00",
+    "last_fetch_at": "2026-12-06T11:59:00+00:00",
+    "is_anomaly": false,
+    "is_stale": false,
+    "trade_url": "https://www.xt.com/en/trade/qrl_usdt",
+    "token_info_url": null,
+    "coin_id": "quantum-resistant-ledger",
+    "target_coin_id": "tether",
+    "coin_mcap_usd": 127091219.04632495
+   }
+  ]
+ }
+}

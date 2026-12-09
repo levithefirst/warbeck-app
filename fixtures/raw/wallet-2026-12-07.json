@@ -1,0 +1,136 @@
+{
+ "note": "Recorded public Solana RPC answers (getAccountInfo; getTokenAccountsByOwner jsonParsed for SPL Token and Token-2022) and GeckoTerminal tokens/multi for one public wallet. Token accounts with a zero balance are left out (0 SPL, 0 Token-2022); the app ignores them too.",
+ "captured_at_wat": "2026-12-07T00:50:35",
+ "wallets": {
+  "AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL": {
+   "owner": "11111111111111111111111111111111",
+   "token_accounts": {
+    "spl": [
+     {
+      "pubkey": "7TFknjydh4jEHSh6y9d3i89gBSANLEFJ74ejjig6giyy",
+      "account": {
+       "lamports": 1488440,
+       "data": {
+        "program": "spl-token",
+        "parsed": {
+         "info": {
+          "isNative": false,
+          "mint": "HBiHPHC6JFCE3cfCrERiFnJUVTzGErhZm9RmsTtzDJUb",
+          "owner": "AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL",
+          "state": "initialized",
+          "tokenAmount": {
+           "amount": "215974",
+           "decimals": 8,
+           "uiAmount": 0.00215974,
+           "uiAmountString": "0.00215974"
+          }
+         },
+         "type": "account"
+        },
+        "space": 165
+       },
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "executable": false,
+       "rentEpoch": 18446744073709551615,
+       "space": 165
+      }
+     },
+     {
+      "pubkey": "EskM9vgA3Uyi4Vwj16jLdbQKWxL73Gc3wYbvwH66vSeE",
+      "account": {
+       "lamports": 1488440,
+       "data": {
+        "program": "spl-token",
+        "parsed": {
+         "info": {
+          "isNative": false,
+          "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+          "owner": "AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL",
+          "state": "initialized",
+          "tokenAmount": {
+           "amount": "78275",
+           "decimals": 6,
+           "uiAmount": 0.078275,
+           "uiAmountString": "0.078275"
+          }
+         },
+         "type": "account"
+        },
+        "space": 165
+       },
+       "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+       "executable": false,
+       "rentEpoch": 18446744073709551615,
+       "space": 165
+      }
+     }
+    ],
+    "token2022": []
+   },
+   "tokens_multi": [
+    {
+     "id": "solana_EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "type": "token",
+     "attributes": {
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "decimals": 6,
+      "image_url": "https://coin-images.coingecko.com/coins/images/6319/large/USDC.png?1769615602",
+      "coingecko_coin_id": "usd-coin",
+      "total_supply": "8187348413749230.0",
+      "normalized_total_supply": "8187348413.74923",
+      "price_usd": "1.0009510274",
+      "fdv_usd": "8195134806.70935",
+      "total_reserve_in_usd": "302377888.743805567560021201911151127911834471550319404864606052262577482460471370842829995744480864987494039684",
+      "volume_usd": {
+       "h24": "537674167.404156"
+      },
+      "market_cap_usd": "68911089147.2595"
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_j7JnbW4cAeNbNA2tkqb3QGS6ZQrsDKmS7H3NCdsxzi8",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    },
+    {
+     "id": "solana_HBiHPHC6JFCE3cfCrERiFnJUVTzGErhZm9RmsTtzDJUb",
+     "type": "token",
+     "attributes": {
+      "address": "HBiHPHC6JFCE3cfCrERiFnJUVTzGErhZm9RmsTtzDJUb",
+      "name": "Tether USD",
+      "symbol": "USDT",
+      "decimals": 8,
+      "image_url": "https://assets.geckoterminal.com/nbk27g0313x5592iyoc17ebmepjl",
+      "coingecko_coin_id": null,
+      "total_supply": "22706190060920.0",
+      "normalized_total_supply": "227061.9006092",
+      "price_usd": "0.9927861424",
+      "fdv_usd": "225423.908384893",
+      "total_reserve_in_usd": "41317.99524131108905547822636",
+      "volume_usd": {
+       "h24": "9434.5260216307"
+      },
+      "market_cap_usd": null
+     },
+     "relationships": {
+      "top_pools": {
+       "data": [
+        {
+         "id": "solana_H11SuBosEhArxnes39NeSe5EHYgRs1pBEQaKKQnRcUhR",
+         "type": "pool"
+        }
+       ]
+      }
+     }
+    }
+   ]
+  }
+ }
+}

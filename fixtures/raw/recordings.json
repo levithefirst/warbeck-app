@@ -1,0 +1,4 @@
+{
+  "note": "One-asset recordings the replay serves, newest last. Written by scripts/recapture.mjs (or by hand after pnpm capture:asset). A recording of QRL or Anthropic replaces that asset's page in the default replay set only; the 3 Dec and 5 Dec files are never rewritten.",
+  "files": ["usdc-capture-2026-12-06.json"]
+}

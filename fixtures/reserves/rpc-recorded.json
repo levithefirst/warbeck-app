@@ -1,0 +1,107 @@
+{
+ "about": "Recorded Solana RPC responses for the reserves-reader tests. Pool account bytes were read from mainnet public RPC on 6 Dec 2026 (slot 478137303); vault addresses in a pumpswap pool never change. The 939jtYn2 vault (8DYute52...) is given the balance recorded in fixtures/raw/round3/qrl-capture-2026-12-03.json (5032.264942605 SOL, 3 Dec 2026, 20:49 WAT), so the test checks the parser against the labelled 3 Dec replay figure. The FgukSm3i vault and the 2MZfT69 curve are untouched 6 Dec reads. Replay test data only, never a live figure.",
+ "pool_accounts": {
+  "DPKWjcR4dL4XsUCk3oseHEnMcU9xpqiYzFniGHkG3R6E": {
+   "data": [
+    "8ZptBBGxbbz/AADAYA6LOrvMZEe7Yp6l2K7/UsX/BWGiubtPcM4pDmpM4HdqiezKUY0I9+J83QDmEHh4DcuDeXjZM9YaD4BCQqL/BpuIV/6rgYT7aH9jRhjANdrEOdwa6ztVmKDwAAAAAAElL+rIl9GQlEsnMW6ZvmJtHFCFzIfaWC1Hr5VcW3ETdVVilVjZIDxaili1ASxQnkfgq1BtK6+onf4s6ubgZEn1azjccM37rdPg7CLDNNby8yfmInAIdQ3BrVO9XIF9LFTsQmtZ0AMAAFzzoi8PryV9Erm8lKwDOjqqC6NmE+sa8bgWF5uRMH7aAACA2BcYBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAASGkGAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 2179320,
+   "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "rentEpoch": 18446744073709551615,
+   "space": 301
+  },
+  "2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N": {
+   "data": [
+    "8ZptBBGxbbz+AAD1ilpGyGKkZZE9hW3ZqBSnWNdS5zbETVfb/paFffvsUgabiFf+q4GE+2h/Y0YYwDXaxDncGus7VZig8AAAAAAB2jzpfAebjEclX8GXmTN8blsw28zNUpq+uLtsm3UztIuT7tNDUhcb08lkTlzJGmIhy7GHLPsTMCfsxTdOn8tOvn+bsXPYZxaL3NCo3mndtjltFmorwWN/xokOR/XKm2LvFtBCgP12QavyBWELSoq+a1jybteAp4a9d5BKnidJYm5kAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 2179320,
+   "owner": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+   "rentEpoch": 18446744073709551615,
+   "space": 301
+  },
+  "2MZfT69MQ3Nujwhu6Rc5oa8WwdajxJfPihx97LawL4Cv": {
+   "data": [
+    "F7f4N2DYrGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAACAxqR+jQMAAcGuQTJmrI/Lep8NdzuBTEke8EOqKwxV4no3LL0gQURpAQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+    "base64"
+   ],
+   "executable": false,
+   "lamports": 1941842,
+   "owner": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+   "rentEpoch": 18446744073709551615,
+   "space": 206
+  }
+ },
+ "parsed_accounts": {
+  "8DYute52jcdhbXp6zycGXYAGyjoW8EPxBSJ3MrWhjWDR": {
+   "data": {
+    "parsed": {
+     "info": {
+      "isNative": true,
+      "mint": "So11111111111111111111111111111111111111112",
+      "owner": "DPKWjcR4dL4XsUCk3oseHEnMcU9xpqiYzFniGHkG3R6E",
+      "rentExemptReserve": {
+       "amount": "1488440",
+       "decimals": 9,
+       "uiAmount": 0.00148844,
+       "uiAmountString": "0.00148844"
+      },
+      "state": "initialized",
+      "tokenAmount": {
+       "amount": "5032264942605",
+       "decimals": 9,
+       "uiAmount": 5032.264942605,
+       "uiAmountString": "5032.264942605"
+      }
+     },
+     "type": "account"
+    },
+    "program": "spl-token",
+    "space": 165
+   },
+   "executable": false,
+   "lamports": 5032266431045,
+   "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "rentEpoch": 18446744073709551615,
+   "space": 165
+  },
+  "9b8UTgNrTUpp3zwYmMcfaAkBKAALNc7aZHpjRJpU8c3g": {
+   "data": {
+    "parsed": {
+     "info": {
+      "isNative": true,
+      "mint": "So11111111111111111111111111111111111111112",
+      "owner": "2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N",
+      "rentExemptReserve": {
+       "amount": "1488440",
+       "decimals": 9,
+       "uiAmount": 0.00148844,
+       "uiAmountString": "0.00148844"
+      },
+      "state": "initialized",
+      "tokenAmount": {
+       "amount": "1",
+       "decimals": 9,
+       "uiAmount": 1e-09,
+       "uiAmountString": "0.000000001"
+      }
+     },
+     "type": "account"
+    },
+    "program": "spl-token",
+    "space": 165
+   },
+   "executable": false,
+   "lamports": 1488441,
+   "owner": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+   "rentEpoch": 18446744073709551615,
+   "space": 165
+  }
+ },
+ "live_reads_6dec": {
+  "8DYute52jcdhbXp6zycGXYAGyjoW8EPxBSJ3MrWhjWDR": "5.766398815"
+ }
+}

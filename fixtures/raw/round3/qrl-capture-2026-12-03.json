@@ -1,0 +1,1875 @@
+{
+  "captured_at_utc": "2026-12-03T19:49:34.529915+00:00",
+  "captured_at_wat": "2026-12-03T20:49:34.529946",
+  "sol_usd_coingecko": 66.67,
+  "method": "GeckoTerminal keyless /search/pools (QRL, Quantum Resistant Ledger, Quantum Resistant; network=solana; pages 1-3); kept pools whose base token symbol is QRL or name contains 'Quantum Resistant Ledger'. Quote-side reserve read from Solana mainnet public RPC: every 32-byte window of the pool account is tested as an account; token accounts holding the quote mint (WSOL/USDC) are the vaults. For pump.fun bonding curves, SOL sits as lamports in the curve account itself (not a token vault), so curve lamports minus rent are reported instead.",
+  "coingecko_real_qrl": {
+    "id": "quantum-resistant-ledger",
+    "symbol": "qrl",
+    "asset_platform_id": null,
+    "platforms": {
+      "": ""
+    },
+    "market_cap_rank": 204,
+    "price_usd": 1.58,
+    "chg24_pct": 52.77475,
+    "vol24_usd": 665051
+  },
+  "pools": [
+    {
+      "pool": "2MZfT69MQ3Nujwhu6Rc5oa8WwdajxJfPihx97LawL4Cv",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-03-07T07:52:01Z",
+      "base_mint": "8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 12816.9789642462,
+      "chg24_pct": "132.021",
+      "price_usd": "0.0000461268613523734823769163472620066272948639276278372056765934309",
+      "fdv_usd": "92253.7227",
+      "tx24": {
+        "buys": 104,
+        "sells": 26,
+        "buyers": 47,
+        "sellers": 22,
+        "unique_traders": 53
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1941842,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "ANrZWMWPuomD1BRrJfYrivajQU8jvm4EdkHQKdNpiFJQ",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-03-31T07:18:34Z",
+      "base_mint": "GxXV8NnkasB7psemDHdFvnND43yw9XG3c6j9EtnYpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 6083.5756,
+      "vol24_usd": 8041.1811060897,
+      "chg24_pct": "46.495",
+      "price_usd": "0.0000074530935727544073449268677233113514312008806090394366453604896",
+      "fdv_usd": "7453.093573",
+      "tx24": {
+        "buys": 99,
+        "sells": 69,
+        "buyers": 56,
+        "sellers": 50,
+        "unique_traders": 57
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2985840,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "7hzfp5jrQpzpsGP2nDSihHAMcSzYUn2q8gDsHBDZ8gyJ",
+            "amount": 44.402404781,
+            "authority": "ANrZWMWPuomD1BRrJfYrivajQU8jvm4EdkHQKdNpiFJQ"
+          }
+        ]
+      },
+      "quote_side_amount": 44.402404781,
+      "quote_side_usd": 2960.3083267492702
+    },
+    {
+      "pool": "ETqZp2SzAkV4bEnNrNLGctCHqmLKAc8ttby1FMj5S3ma",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-07-23T14:20:32Z",
+      "base_mint": "2GUUVWLwHK7Yqv9b6wmAgpZpxR5ehhYbCeZ9xoYQpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 2293.3419,
+      "vol24_usd": 20.6416581922,
+      "chg24_pct": "5.048",
+      "price_usd": "0.0000025567537627480351940343634983915949302152016075627812796634629",
+      "fdv_usd": "2553.1235680961",
+      "tx24": {
+        "buys": 2,
+        "sells": 1,
+        "buyers": 1,
+        "sellers": 1,
+        "unique_traders": 2
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2985840,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "7fagS6gzGddjBqwmwDEPFEfsyxHh7FTHzDgbdAookkD1",
+            "amount": 8.386552325,
+            "authority": "ETqZp2SzAkV4bEnNrNLGctCHqmLKAc8ttby1FMj5S3ma"
+          }
+        ]
+      },
+      "quote_side_amount": 8.386552325,
+      "quote_side_usd": 559.1314435077501
+    },
+    {
+      "pool": "94M4RExaeRkB8SCgCFNJ1EaPsM5GbMbuNesfpJw4FxjN",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T07:02:30Z",
+      "base_mint": "C7ktpwuXznTumtDVBwyYrjsWPtNoeBTjGSxRtxMipump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1476.0755,
+      "vol24_usd": 1663.462238418,
+      "chg24_pct": "-23.967",
+      "price_usd": "0.00000185230461218263166130005041373701568504806756673304933708256119",
+      "fdv_usd": "1852.304612",
+      "tx24": {
+        "buys": 20,
+        "sells": 18,
+        "buyers": 18,
+        "sellers": 17,
+        "unique_traders": 18
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 2998639,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.000998639,
+      "quote_side_usd": 0.06657926213
+    },
+    {
+      "pool": "8iwUBQJjVEY3CXkpmD8tPEaxQ3JVC8rncPevwbUjgC49",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T07:10:04Z",
+      "base_mint": "AtiAFHFvdyoZc3rNWENig1FAESrf7bQe5Kd4n3S8pump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1485.9386,
+      "vol24_usd": 1763.9258041476,
+      "chg24_pct": "-11.772",
+      "price_usd": "0.00000187213222834275678386010793003828640213547037575116523401300544",
+      "fdv_usd": "1872.132228",
+      "tx24": {
+        "buys": 13,
+        "sells": 13,
+        "buyers": 13,
+        "sellers": 12,
+        "unique_traders": 13
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 149844881,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.147844881,
+      "quote_side_usd": 9.856818216270002
+    },
+    {
+      "pool": "8kntu7A1k5Sugiwxc1pbGn1uSBXEUhBoZEdsY8vd7ZJ8",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T10:05:10Z",
+      "base_mint": "8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 27769.5967,
+      "vol24_usd": 145122.136826459,
+      "chg24_pct": "105.504",
+      "price_usd": "0.000094078116237581985535944412507638109415308325131140021772786154",
+      "fdv_usd": "188156.23248",
+      "tx24": {
+        "buys": 768,
+        "sells": 496,
+        "buyers": 204,
+        "sellers": 189,
+        "unique_traders": 251
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "3sv2zTV3gKUQCwBRaZ9TosYpaHLcMP87G38J64PfNU24",
+            "amount": 207.445293405,
+            "authority": "8kntu7A1k5Sugiwxc1pbGn1uSBXEUhBoZEdsY8vd7ZJ8"
+          }
+        ]
+      },
+      "quote_side_amount": 207.445293405,
+      "quote_side_usd": 13830.37771131135
+    },
+    {
+      "pool": "HTyUoB6AZudDNgUFU7eET2Ak7MsnbE9FWU4FJPpbAjUA",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T11:48:56Z",
+      "base_mint": "E1zt3TYi4mftxwWuLHiJkFigfGLu9uLwfFRSg5ZBpdhC",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1483.491,
+      "vol24_usd": 5830.2318776399,
+      "chg24_pct": "-5.824",
+      "price_usd": "0.0000018891096755671555122677781118561957725806736101207894019728989",
+      "fdv_usd": "1928.100273",
+      "tx24": {
+        "buys": 104,
+        "sells": 102,
+        "buyers": 83,
+        "sellers": 83,
+        "unique_traders": 84
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1759486,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "2pWKdk2pgsQWuYs47hXBShckGt1L5PjdBppd1hoT5zxp",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T12:23:57Z",
+      "base_mint": "HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1361.4765,
+      "vol24_usd": 100664.817335647,
+      "chg24_pct": "-94.871",
+      "price_usd": "0.00000135162300075722988236855691891371038540584102298938701803793977",
+      "fdv_usd": "1351.0789004691",
+      "tx24": {
+        "buys": 2067,
+        "sells": 288,
+        "buyers": 2043,
+        "sellers": 171,
+        "unique_traders": 2046
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "81jYmrDcsztZq41chmn8UESe9Gg4yHLnWfDZwyeRMSGA",
+            "amount": 1.563844096,
+            "authority": "2pWKdk2pgsQWuYs47hXBShckGt1L5PjdBppd1hoT5zxp"
+          }
+        ]
+      },
+      "quote_side_amount": 1.563844096,
+      "quote_side_usd": 104.26148588032
+    },
+    {
+      "pool": "2vDBhVi4QCiJM5fCAXQVinJubVm6PvF5t4sf7XmnabgN",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T12:23:57Z",
+      "base_mint": "HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5389.1074144196,
+      "chg24_pct": "0",
+      "price_usd": "0.0000067949910659685209773443489727926663982759161389505701270909875",
+      "fdv_usd": "6792.2557187589",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "4zsM6bhu6CUSwdM5nyRrpfK4A5RCHPMXtCX7wtetRAuF",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T12:25:11Z",
+      "base_mint": "7jf813TQeCA1WmM4p4B2NaDHS6pZnowUWAKRqAogpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 2885.2117,
+      "vol24_usd": 14.69863893,
+      "chg24_pct": "58.453",
+      "price_usd": "0.00000281984107299816627645783120651973812503614432265282436081683916",
+      "fdv_usd": "5639.682146",
+      "tx24": {
+        "buys": 4,
+        "sells": 1,
+        "buyers": 2,
+        "sellers": 1,
+        "unique_traders": 2
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 2221788,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.000221788,
+      "quote_side_usd": 0.014786605960000001
+    },
+    {
+      "pool": "8pKMvnaWAw88BQSRdfxsMCRAoMFQ46Asbzv83i89X8Ke",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T14:30:28Z",
+      "base_mint": "A2ChFCREyD9UHCh25vN9gQn75dSUpwNTJjFBbFxUrPEb",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 4.85417370909126e-7,
+      "vol24_usd": 1309779.05379047,
+      "chg24_pct": "43.05",
+      "price_usd": "0.000066178162950625348286221101481052855793162149060132811189319854",
+      "fdv_usd": "66178.05927",
+      "tx24": {
+        "buys": 1751,
+        "sells": 851,
+        "buyers": 817,
+        "sellers": 10,
+        "unique_traders": 817
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "398witPLbbgR6FeQiGa9KnFxUqAQjhMBEWYaCkCY3rPj",
+            "amount": 1e-9,
+            "authority": "8pKMvnaWAw88BQSRdfxsMCRAoMFQ46Asbzv83i89X8Ke"
+          }
+        ]
+      },
+      "quote_side_amount": 1e-9,
+      "quote_side_usd": 6.667e-8
+    },
+    {
+      "pool": "EukopsWR47Y4cDrQ6dmBXMa7AXfNT2sZs1Lxjyd4iHYr",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T14:46:57Z",
+      "base_mint": "B1Ni1WgpoeQZcXPLZS9U9gqPAzXQeFhYYEveebUzzQBh",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 5.376176783e-7,
+      "vol24_usd": 6052333.9439463,
+      "chg24_pct": "57.318",
+      "price_usd": "0.00007898926449853710090391231183868576174069397314712748949726525",
+      "fdv_usd": "79457.85055",
+      "tx24": {
+        "buys": 7788,
+        "sells": 3961,
+        "buyers": 2009,
+        "sellers": 12,
+        "unique_traders": 2009
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "8NqVrPxYuQHyHwmCtSynotHo5GLQoYHd3ayPpfgspEcL",
+            "amount": 1e-9,
+            "authority": "EukopsWR47Y4cDrQ6dmBXMa7AXfNT2sZs1Lxjyd4iHYr"
+          }
+        ]
+      },
+      "quote_side_amount": 1e-9,
+      "quote_side_usd": 6.667e-8
+    },
+    {
+      "pool": "3iy6QQBM4Hw5Cx4RuPAb8fJXkfof4DySsBvdXGCzqWoV",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T15:40:05Z",
+      "base_mint": "Dik43Jv81WaVNrSyeoEaBBwJae2h1TvhSNDqWMqSGdku",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 5.22325471550705e-7,
+      "vol24_usd": 4256661.5656444,
+      "chg24_pct": "22.27",
+      "price_usd": "0.00007436357072077281996592777631701018570654807720428010799709582",
+      "fdv_usd": "74363.57072",
+      "tx24": {
+        "buys": 5323,
+        "sells": 2725,
+        "buyers": 1996,
+        "sellers": 11,
+        "unique_traders": 1996
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "C67EWt6Nocxr2bFnCbbrLVv4d41G7ot759eb2AstHtE1",
+            "amount": 1e-9,
+            "authority": "3iy6QQBM4Hw5Cx4RuPAb8fJXkfof4DySsBvdXGCzqWoV"
+          }
+        ]
+      },
+      "quote_side_amount": 1e-9,
+      "quote_side_usd": 6.667e-8
+    },
+    {
+      "pool": "HuFi6CbCKWyGPxqxCiqWurq9JyN1sPub1civZYEeXMHU",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T15:46:03Z",
+      "base_mint": "C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1238.9697,
+      "vol24_usd": 139524.911991331,
+      "chg24_pct": "-95.68",
+      "price_usd": "0.00000121233524190160646613930927459447408210773438554686373744503852",
+      "fdv_usd": "1212.1383993172",
+      "tx24": {
+        "buys": 5139,
+        "sells": 508,
+        "buyers": 884,
+        "sellers": 188,
+        "unique_traders": 1005
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "JADz5FBpk3Ti3TZ6aS4cGvg2fGapGfUEhg1yTQiPJeAy",
+            "amount": 0.509370033,
+            "authority": "HuFi6CbCKWyGPxqxCiqWurq9JyN1sPub1civZYEeXMHU"
+          }
+        ]
+      },
+      "quote_side_amount": 0.509370033,
+      "quote_side_usd": 33.959700100110005
+    },
+    {
+      "pool": "7djGGTw1ASCK2xzsf6oL8LCaHHapYidgGWrn4bCYR8zj",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T15:46:03Z",
+      "base_mint": "C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5740.4795364074,
+      "chg24_pct": "0",
+      "price_usd": "0.0000072380274068937142616303923959355375870456883019307299381996625",
+      "fdv_usd": "7236.8521935084",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "DvjocGgNv519atsLawvRrW5so2ez7jpuwKbDoh1t7bfp",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T15:48:34Z",
+      "base_mint": "BKqQqRZgiCjgGcd9exhNykxfNMgz3oYNKyyZEYATpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1479.5147,
+      "vol24_usd": 140.7463663887,
+      "chg24_pct": "0.345",
+      "price_usd": "0.00000190700285396185268680340476903132901157318002420555206972247141",
+      "fdv_usd": "1907.002854",
+      "tx24": {
+        "buys": 8,
+        "sells": 7,
+        "buyers": 8,
+        "sellers": 7,
+        "unique_traders": 8
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 40738509,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.038738509,
+      "quote_side_usd": 2.5826963950299997
+    },
+    {
+      "pool": "G5wpmZYw8AVWjf3WDZ9iHPjNEgZxxzabqSAhvXhZsU3o",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T16:08:01Z",
+      "base_mint": "G3NrnTXBT7xtjVwDeUTmps3XJN2mmKVGFH27CjgyRac",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 5.16575170279298e-7,
+      "vol24_usd": 4680037.20435785,
+      "chg24_pct": "36.492",
+      "price_usd": "0.0000684310104650160020840095795597340043329196252979822309218164039",
+      "fdv_usd": "68054.47488",
+      "tx24": {
+        "buys": 7038,
+        "sells": 4488,
+        "buyers": 1673,
+        "sellers": 23,
+        "unique_traders": 1674
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "DssDowpnXc2V7bkd2ZAiYhfdvApWJGQXm2Fk4ukSNBSZ",
+            "amount": 4e-9,
+            "authority": "G5wpmZYw8AVWjf3WDZ9iHPjNEgZxxzabqSAhvXhZsU3o"
+          }
+        ]
+      },
+      "quote_side_amount": 4e-9,
+      "quote_side_usd": 2.6668e-7
+    },
+    {
+      "pool": "Ha8cURuazb1bS472NCx5uqj7ecmYnD2PmsBTPr2P88kd",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T16:08:12Z",
+      "base_mint": "5oKyjVGXeSuarA19kW4JjK352zM6wwNM97VGbxAgpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1476.1838,
+      "vol24_usd": 2.7152815647,
+      "chg24_pct": "0",
+      "price_usd": "0.00000192416804827822029266775390136313138170861912855939264641865167",
+      "fdv_usd": "1924.168048",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 41202891,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.039202891,
+      "quote_side_usd": 2.61365674297
+    },
+    {
+      "pool": "8XqNeZuKwZRA1XwghrVXFcQrPN9LPNLzB9Z7V1H1q8BP",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T16:09:25Z",
+      "base_mint": "MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 4354.7206,
+      "vol24_usd": 146727.053507218,
+      "chg24_pct": "-99.217",
+      "price_usd": "0.00000287118045405483834559536123515675427099144879974824208231444975",
+      "fdv_usd": "2870.450564857",
+      "tx24": {
+        "buys": 2480,
+        "sells": 1436,
+        "buyers": 2476,
+        "sellers": 411,
+        "unique_traders": 2477
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "Gh2vUCwdtyLK1zicJ4mVsEWG8SpuvMTm4yBWqhDYfjha",
+            "amount": 0.315086018,
+            "authority": "8XqNeZuKwZRA1XwghrVXFcQrPN9LPNLzB9Z7V1H1q8BP"
+          }
+        ]
+      },
+      "quote_side_amount": 0.315086018,
+      "quote_side_usd": 21.006784820060002
+    },
+    {
+      "pool": "E7eaGSLyVNa4X4WmL4C8bpvwfELGuw8NNHJj5csqMbpU",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T16:09:25Z",
+      "base_mint": "MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5820.1209527519,
+      "chg24_pct": "0",
+      "price_usd": "0.00000733844528149271294359535281891005389398238542350411217652595",
+      "fdv_usd": "7336.5797585701",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "F3K2kmTVpaSYQCeEtFsSakFAXMJ9D697Lr5ebqYbkRCK",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T16:13:47Z",
+      "base_mint": "CNp2QBtsSTXpYgkPDnZrxf6T7wV9oyCusgU88wybyVvB",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 5.5448,
+      "vol24_usd": 29540.3318396274,
+      "chg24_pct": "623.311",
+      "price_usd": "0.000000103838315596286856133028327971495094148026364023098991191307568",
+      "fdv_usd": "102397.7836",
+      "tx24": {
+        "buys": 494,
+        "sells": 184,
+        "buyers": 403,
+        "sellers": 98,
+        "unique_traders": 405
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "263Cg348jud1qnhUxeUgFyvgTXJw3gZVT52i2DnSF4Vi",
+            "amount": 9e-9,
+            "authority": "F3K2kmTVpaSYQCeEtFsSakFAXMJ9D697Lr5ebqYbkRCK"
+          }
+        ]
+      },
+      "quote_side_amount": 9e-9,
+      "quote_side_usd": 6.0003e-7
+    },
+    {
+      "pool": "2D9n2p9NeLbAXFkYFmLBmsR7dRCq7VBkWFX4LJZS1yU4",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T16:20:52Z",
+      "base_mint": "4mRdGwFPWwJgErWRYgWQEu7yiJ544ZdGPqqYDrMLFRuS",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0.02,
+      "vol24_usd": 6822587.70796877,
+      "chg24_pct": "175777.478",
+      "price_usd": "0.109061603519465034219982462035977806399232803100377044999543816",
+      "fdv_usd": "109061603.5",
+      "tx24": {
+        "buys": 8576,
+        "sells": 4335,
+        "buyers": 2013,
+        "sellers": 11,
+        "unique_traders": 2013
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "FAFSfMtGjuBvq3gijQZ9NXbrKA1kZZb12PKm71iQG291",
+            "amount": 0.000170017,
+            "authority": "2D9n2p9NeLbAXFkYFmLBmsR7dRCq7VBkWFX4LJZS1yU4"
+          }
+        ]
+      },
+      "quote_side_amount": 0.000170017,
+      "quote_side_usd": 0.01133503339
+    },
+    {
+      "pool": "FNLGDDv3oVGnAeYT7HVzPLKMUrmgWWjjcqHbHPsK1ZZu",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T16:21:58Z",
+      "base_mint": "878SZhmzSi5ebAyF5VD9nkrGU7Dp23hch9aMHvVUoxfP",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 3.97390362e-7,
+      "vol24_usd": 293274.408996378,
+      "chg24_pct": "293.37",
+      "price_usd": "0.0000559463961367665405693442770203543451311722104842380931014526232",
+      "fdv_usd": "55946.39614",
+      "tx24": {
+        "buys": 2748,
+        "sells": 1623,
+        "buyers": 1118,
+        "sellers": 112,
+        "unique_traders": 1120
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "CvqF7PrPN7CwV88tW818k3FuEQf2TNLLpBVVMcwsECKP",
+            "amount": 3e-9,
+            "authority": "FNLGDDv3oVGnAeYT7HVzPLKMUrmgWWjjcqHbHPsK1ZZu"
+          }
+        ]
+      },
+      "quote_side_amount": 3e-9,
+      "quote_side_usd": 2.0001e-7
+    },
+    {
+      "pool": "66qGdm2aWzinhfiQkQt1zU6usJPtWC97aGg3nV4RGbYa",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T16:43:44Z",
+      "base_mint": "AUG8r91octZNzNsU3buLUEVMtwtkxGX5hBy7pcQBpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1488.9642,
+      "vol24_usd": 19.7229052926,
+      "chg24_pct": "0",
+      "price_usd": "0.00000194364139560336187980644123959737440243319015467420648578597757",
+      "fdv_usd": "1943.641396",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 288116472,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.286116472,
+      "quote_side_usd": 19.075385188240002
+    },
+    {
+      "pool": "FX1ecrgbeHbyAuLggmh3wEJcu7mjyAiQEsLcBoS8ZoHS",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T17:11:43Z",
+      "base_mint": "6Z1GnLVjHD2t3YfH1DhKUYUvfZjq4SQ8Npw5rzy6pump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 3749.2903,
+      "vol24_usd": 682332.750536938,
+      "chg24_pct": "-87.176",
+      "price_usd": "0.0000036432583456852636162279314757293807282169296922197050730341439",
+      "fdv_usd": "2507.7592914598",
+      "tx24": {
+        "buys": 48,
+        "sells": 74,
+        "buyers": 36,
+        "sellers": 29,
+        "unique_traders": 43
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "4Xz1EgXLbyNXY8CnAD3J1CNwQtBFKBfGZidWWrGgobxp",
+            "amount": 20.132330001,
+            "authority": "FX1ecrgbeHbyAuLggmh3wEJcu7mjyAiQEsLcBoS8ZoHS"
+          }
+        ]
+      },
+      "quote_side_amount": 20.132330001,
+      "quote_side_usd": 1342.22244116667
+    },
+    {
+      "pool": "3oj6HU7T7uF6QzBMj4hFnjDAefQ3dwG7hGtT1MAyXov5",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T17:11:43Z",
+      "base_mint": "6Z1GnLVjHD2t3YfH1DhKUYUvfZjq4SQ8Npw5rzy6pump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5810.2907679251,
+      "chg24_pct": "0",
+      "price_usd": "0.000007326050646734516240610438615658379423074624152206826021277275",
+      "fdv_usd": "5042.7309388833",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "C2cFnq4LoacaHRwieQZncY4xGFUdK8UYnGPyYRSMgZ1s",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T17:18:06Z",
+      "base_mint": "4FMPkTogVjruguv3T2AkiSxmsGdfEg238d89eDKxDudv",
+      "base_name": "QRL",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1498.6137,
+      "vol24_usd": 4300.7299365772,
+      "chg24_pct": "-60.072",
+      "price_usd": "0.0000018824867798564881760815889377987412143088071968494269042706202",
+      "fdv_usd": "1882.48678",
+      "tx24": {
+        "buys": 494,
+        "sells": 668,
+        "buyers": 474,
+        "sellers": 476,
+        "unique_traders": 484
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 126320997,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.124320997,
+      "quote_side_usd": 8.28848086999
+    },
+    {
+      "pool": "DPKWjcR4dL4XsUCk3oseHEnMcU9xpqiYzFniGHkG3R6E",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T17:20:19Z",
+      "base_mint": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 670300.6112,
+      "vol24_usd": 338472.283338237,
+      "chg24_pct": "-2.378",
+      "price_usd": "0.095850044632924358793184028644753470656943043638618530407230592",
+      "fdv_usd": "95848946.2956423",
+      "tx24": {
+        "buys": 27,
+        "sells": 14,
+        "buyers": 24,
+        "sellers": 12,
+        "unique_traders": 25
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "8DYute52jcdhbXp6zycGXYAGyjoW8EPxBSJ3MrWhjWDR",
+            "amount": 5032.264942605,
+            "authority": "DPKWjcR4dL4XsUCk3oseHEnMcU9xpqiYzFniGHkG3R6E"
+          }
+        ]
+      },
+      "quote_side_amount": 5032.264942605,
+      "quote_side_usd": 335501.10372347536
+    },
+    {
+      "pool": "9pAPdFo9drhrBDDMHeUSkPn1KtxSiMsN1CbeVo7SGAAT",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T17:20:19Z",
+      "base_mint": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5805.7905573533,
+      "chg24_pct": "0",
+      "price_usd": "0.0000073203764435169298561469016579581174429190529402524693526101625",
+      "fdv_usd": "7320.2925606696",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "4yAVU3XKoEYH5cPUZkE1LAPkrw4ypsPB2E5Vv8Z3JXeC",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T17:20:32Z",
+      "base_mint": "2kDqNY4pkz3AotcGPhJBfVU52qXwTYyzqBb3iDjUGWsr",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 1479.7581,
+      "vol24_usd": 1227.7263152165,
+      "chg24_pct": "-18.444",
+      "price_usd": "0.0000019165912363020065405243044937280257624555634000461501903957033",
+      "fdv_usd": "1916.591236",
+      "tx24": {
+        "buys": 4,
+        "sells": 6,
+        "buyers": 4,
+        "sellers": 4,
+        "unique_traders": 4
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696725,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "78YrGTtSzNRD5VGwS7pUEtPmSKRBcea5r1GJ1tFYsuAm",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T17:24:22Z",
+      "base_mint": "DGA1N9HyXF2EtQcAJhSvJBXS69LihF4kzTnQp3Spump",
+      "base_name": "QRL",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 180562.3282,
+      "vol24_usd": 93591.2212048274,
+      "chg24_pct": "24643.941",
+      "price_usd": "0.0070126744094798940880542886078160029963830736727231509423975704",
+      "fdv_usd": "7003689.03905096",
+      "tx24": {
+        "buys": 2928,
+        "sells": 162,
+        "buyers": 859,
+        "sellers": 56,
+        "unique_traders": 863
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "B1bYG4xDpU2kwEwpHR4QHJu8s5S6TSheD4dVaN4EZrSL",
+            "amount": 1345.936091459,
+            "authority": "78YrGTtSzNRD5VGwS7pUEtPmSKRBcea5r1GJ1tFYsuAm"
+          }
+        ]
+      },
+      "quote_side_amount": 1345.936091459,
+      "quote_side_usd": 89733.55921757153
+    },
+    {
+      "pool": "HMBoeyHGVNA6oKzvPK5d3pWHHfgRYgVXNP4ZY7CYKJNS",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T17:24:22Z",
+      "base_mint": "DGA1N9HyXF2EtQcAJhSvJBXS69LihF4kzTnQp3Spump",
+      "base_name": "QRL",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5790.5840317256,
+      "chg24_pct": "0",
+      "price_usd": "0.000007301202914797114001873902518902381504929563081900386297027925",
+      "fdv_usd": "7298.9868540523",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 1696720,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0,
+      "quote_side_usd": 0
+    },
+    {
+      "pool": "2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T17:28:42Z",
+      "base_mint": "FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0.0067,
+      "vol24_usd": 15088768.3136551,
+      "chg24_pct": "111.997",
+      "price_usd": "0.000100007241500584511660774131504452374367422792606172590265569034",
+      "fdv_usd": "100554.1082",
+      "tx24": {
+        "buys": 18092,
+        "sells": 9766,
+        "buyers": 1971,
+        "sellers": 11,
+        "unique_traders": 1971
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "9b8UTgNrTUpp3zwYmMcfaAkBKAALNc7aZHpjRJpU8c3g",
+            "amount": 1e-9,
+            "authority": "2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N"
+          }
+        ]
+      },
+      "quote_side_amount": 1e-9,
+      "quote_side_usd": 6.667e-8
+    },
+    {
+      "pool": "5BXMWxq4ZrXsKY3Tq3drYNXfd4c1fv7mDc6JBs9ATtES",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T19:37:57Z",
+      "base_mint": "7oSmJwYnY1PjSapMq7YCCxqAimGPT9bWSh9RR7SDgBUH",
+      "base_name": "Quantum Resistant Ledger",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 106202.1334,
+      "vol24_usd": 1300134.04301455,
+      "chg24_pct": "5.357",
+      "price_usd": "0.000065691441022287363198499429113953341525035269829891230013525952",
+      "fdv_usd": "65651.12178",
+      "tx24": {
+        "buys": 1474,
+        "sells": 848,
+        "buyers": 547,
+        "sellers": 11,
+        "unique_traders": 547
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "4mn1AUEuupKJnPaDhd4RTM6Q3wf44mZjiRGquPZZS6xJ",
+            "amount": 803.444493579,
+            "authority": "5BXMWxq4ZrXsKY3Tq3drYNXfd4c1fv7mDc6JBs9ATtES"
+          }
+        ]
+      },
+      "quote_side_amount": 803.444493579,
+      "quote_side_usd": 53565.64438691193
+    },
+    {
+      "pool": "Cp78dUNQYrpLFoK23JKoaoWRbYKysYUADXTczpWmf2Z3",
+      "pool_name": "QRL / SOL",
+      "dex": "pumpswap",
+      "created": "2026-12-03T19:40:24Z",
+      "base_mint": "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump",
+      "base_name": "QRL",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 647769.5564,
+      "vol24_usd": 316242.409817224,
+      "chg24_pct": "0.272",
+      "price_usd": "0.088878529814160266682709008438110069289509396568119998172918357",
+      "fdv_usd": "88878061.4454813",
+      "tx24": {
+        "buys": 8,
+        "sells": 2,
+        "buyers": 7,
+        "sellers": 2,
+        "unique_traders": 7
+      },
+      "onchain": {
+        "program": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+        "pool_lamports": 2179320,
+        "data_len": 301,
+        "quote_vaults": [
+          {
+            "vault": "GeJsY77XhM1RcMv1Y5A1uBqCZVTpiSvjN5a1WCu71pUi",
+            "amount": 4887.072817544,
+            "authority": "Cp78dUNQYrpLFoK23JKoaoWRbYKysYUADXTczpWmf2Z3"
+          }
+        ]
+      },
+      "quote_side_amount": 4887.072817544,
+      "quote_side_usd": 325821.1447456585
+    },
+    {
+      "pool": "2e7HRCkwtUyp3teYkoxjqAL586DZWzTqCFAG9hPdC7wW",
+      "pool_name": "QRL / SOL",
+      "dex": "pump-fun",
+      "created": "2026-12-03T19:40:24Z",
+      "base_mint": "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump",
+      "base_name": "QRL",
+      "base_symbol": "QRL",
+      "base_cg_id": null,
+      "quote_mint": "So11111111111111111111111111111111111111112",
+      "quote_symbol": "SOL",
+      "displayed_liquidity_usd": 0,
+      "vol24_usd": 5648.1376083773,
+      "chg24_pct": "0",
+      "price_usd": "0.000007121595774022626588404255556532592841308289161873498433281825",
+      "fdv_usd": "7121.5582452202",
+      "tx24": {
+        "buys": 1,
+        "sells": 0,
+        "buyers": 1,
+        "sellers": 0,
+        "unique_traders": 1
+      },
+      "onchain": {
+        "program": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+        "pool_lamports": 660488254,
+        "data_len": 206,
+        "quote_vaults": [],
+        "note": "bonding curve: SOL held as lamports in curve account (rent approx 0.002 SOL subtracted)"
+      },
+      "quote_side_amount": 0.658488254,
+      "quote_side_usd": 43.90141189418
+    }
+  ],
+  "dexscreener_crosscheck": [
+    {
+      "pair": "78YrGTtSzNRD5VGwS7pUEtPmSKRBcea5r1GJ1tFYsuAm",
+      "mint": "DGA1N9HyXF2EtQcAJhSvJBXS69LihF4kzTnQp3Spump",
+      "symbol": "QRL",
+      "liq_usd": 180456.46,
+      "liq_quote": 1345.3567,
+      "vol24": 111791.27,
+      "labels": null
+    },
+    {
+      "pair": "DPKWjcR4dL4XsUCk3oseHEnMcU9xpqiYzFniGHkG3R6E",
+      "mint": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+      "symbol": "QRL",
+      "liq_usd": 666322.35,
+      "liq_quote": 5032.2649,
+      "vol24": 336448.29,
+      "labels": null
+    },
+    {
+      "pair": "Cp78dUNQYrpLFoK23JKoaoWRbYKysYUADXTczpWmf2Z3",
+      "mint": "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump",
+      "symbol": "QRL",
+      "liq_usd": 647688.17,
+      "liq_quote": 4887.07281,
+      "vol24": 318659.42,
+      "labels": null
+    },
+    {
+      "pair": "8kntu7A1k5Sugiwxc1pbGn1uSBXEUhBoZEdsY8vd7ZJ8",
+      "mint": "8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump",
+      "symbol": "QRL",
+      "liq_usd": 27483.53,
+      "liq_quote": 207.4452,
+      "vol24": 144831.06,
+      "labels": null
+    },
+    {
+      "pair": "5BXMWxq4ZrXsKY3Tq3drYNXfd4c1fv7mDc6JBs9ATtES",
+      "mint": "7oSmJwYnY1PjSapMq7YCCxqAimGPT9bWSh9RR7SDgBUH",
+      "symbol": "QRL",
+      "liq_usd": 107206.74,
+      "liq_quote": 800.3158,
+      "vol24": 1574533.41,
+      "labels": null
+    },
+    {
+      "pair": "ANrZWMWPuomD1BRrJfYrivajQU8jvm4EdkHQKdNpiFJQ",
+      "mint": "GxXV8NnkasB7psemDHdFvnND43yw9XG3c6j9EtnYpump",
+      "symbol": "QRL",
+      "liq_usd": 5980.04,
+      "liq_quote": 44.4104,
+      "vol24": 8065.51,
+      "labels": null
+    },
+    {
+      "pair": "8XqNeZuKwZRA1XwghrVXFcQrPN9LPNLzB9Z7V1H1q8BP",
+      "mint": "MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump",
+      "symbol": "QRL",
+      "liq_usd": 2854.74,
+      "liq_quote": 0.3269,
+      "vol24": 146655.15,
+      "labels": null
+    },
+    {
+      "pair": "HuFi6CbCKWyGPxqxCiqWurq9JyN1sPub1civZYEeXMHU",
+      "mint": "C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump",
+      "symbol": "QRL",
+      "liq_usd": 1235.29,
+      "liq_quote": 0.5095,
+      "vol24": 239593.07,
+      "labels": null
+    },
+    {
+      "pair": "2pWKdk2pgsQWuYs47hXBShckGt1L5PjdBppd1hoT5zxp",
+      "mint": "HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump",
+      "symbol": "QRL",
+      "liq_usd": 1381.16,
+      "liq_quote": 1.5638,
+      "vol24": 103965.11,
+      "labels": null
+    },
+    {
+      "pair": "C2cFnq4LoacaHRwieQZncY4xGFUdK8UYnGPyYRSMgZ1s",
+      "mint": "4FMPkTogVjruguv3T2AkiSxmsGdfEg238d89eDKxDudv",
+      "symbol": "QRL",
+      "liq_usd": null,
+      "liq_quote": null,
+      "vol24": 5253.52,
+      "labels": null
+    },
+    {
+      "pair": "HTyUoB6AZudDNgUFU7eET2Ak7MsnbE9FWU4FJPpbAjUA",
+      "mint": "E1zt3TYi4mftxwWuLHiJkFigfGLu9uLwfFRSg5ZBpdhC",
+      "symbol": "QRL",
+      "liq_usd": null,
+      "liq_quote": null,
+      "vol24": 5821.72,
+      "labels": null
+    },
+    {
+      "pair": "2D9n2p9NeLbAXFkYFmLBmsR7dRCq7VBkWFX4LJZS1yU4",
+      "mint": "4mRdGwFPWwJgErWRYgWQEu7yiJ544ZdGPqqYDrMLFRuS",
+      "symbol": "QRL",
+      "liq_usd": 0.02,
+      "liq_quote": 0.00017,
+      "vol24": 6824321.58,
+      "labels": null
+    },
+    {
+      "pair": "G5wpmZYw8AVWjf3WDZ9iHPjNEgZxxzabqSAhvXhZsU3o",
+      "mint": "G3NrnTXBT7xtjVwDeUTmps3XJN2mmKVGFH27CjgyRac",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 4e-9,
+      "vol24": 4691716.35,
+      "labels": null
+    },
+    {
+      "pair": "2uXsNqPc6UcHg6V5q6EuDwKqWr49H31NX2ASxxwEhE1N",
+      "mint": "FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 1e-9,
+      "vol24": 15083454.83,
+      "labels": null
+    },
+    {
+      "pair": "EukopsWR47Y4cDrQ6dmBXMa7AXfNT2sZs1Lxjyd4iHYr",
+      "mint": "B1Ni1WgpoeQZcXPLZS9U9gqPAzXQeFhYYEveebUzzQBh",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 1e-9,
+      "vol24": 6056258.6,
+      "labels": null
+    },
+    {
+      "pair": "3iy6QQBM4Hw5Cx4RuPAb8fJXkfof4DySsBvdXGCzqWoV",
+      "mint": "Dik43Jv81WaVNrSyeoEaBBwJae2h1TvhSNDqWMqSGdku",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 1e-9,
+      "vol24": 4247950.28,
+      "labels": null
+    },
+    {
+      "pair": "FNLGDDv3oVGnAeYT7HVzPLKMUrmgWWjjcqHbHPsK1ZZu",
+      "mint": "878SZhmzSi5ebAyF5VD9nkrGU7Dp23hch9aMHvVUoxfP",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 3e-9,
+      "vol24": 293746.58,
+      "labels": null
+    },
+    {
+      "pair": "FX1ecrgbeHbyAuLggmh3wEJcu7mjyAiQEsLcBoS8ZoHS",
+      "mint": "6Z1GnLVjHD2t3YfH1DhKUYUvfZjq4SQ8Npw5rzy6pump",
+      "symbol": "QRL",
+      "liq_usd": 3802.08,
+      "liq_quote": 20.1323,
+      "vol24": 683490.9,
+      "labels": null
+    },
+    {
+      "pair": "ETqZp2SzAkV4bEnNrNLGctCHqmLKAc8ttby1FMj5S3ma",
+      "mint": "2GUUVWLwHK7Yqv9b6wmAgpZpxR5ehhYbCeZ9xoYQpump",
+      "symbol": "QRL",
+      "liq_usd": 2291.69,
+      "liq_quote": 8.3866,
+      "vol24": 20.6,
+      "labels": null
+    },
+    {
+      "pair": "8pKMvnaWAw88BQSRdfxsMCRAoMFQ46Asbzv83i89X8Ke",
+      "mint": "A2ChFCREyD9UHCh25vN9gQn75dSUpwNTJjFBbFxUrPEb",
+      "symbol": "QRL",
+      "liq_usd": 0,
+      "liq_quote": 1e-9,
+      "vol24": 1303518.11,
+      "labels": null
+    },
+    {
+      "pair": "8iwUBQJjVEY3CXkpmD8tPEaxQ3JVC8rncPevwbUjgC49",
+      "mint": "AtiAFHFvdyoZc3rNWENig1FAESrf7bQe5Kd4n3S8pump",
+      "symbol": "QRL",
+      "liq_usd": null,
+      "liq_quote": null,
+      "vol24": 1763.36,
+      "labels": null
+    },
+    {
+      "pair": "94M4RExaeRkB8SCgCFNJ1EaPsM5GbMbuNesfpJw4FxjN",
+      "mint": "C7ktpwuXznTumtDVBwyYrjsWPtNoeBTjGSxRtxMipump",
+      "symbol": "QRL",
+      "liq_usd": null,
+      "liq_quote": null,
+      "vol24": 1662.5,
+      "labels": null
+    },
+    {
+      "pair": "4yAVU3XKoEYH5cPUZkE1LAPkrw4ypsPB2E5Vv8Z3JXeC",
+      "mint": "2kDqNY4pkz3AotcGPhJBfVU52qXwTYyzqBb3iDjUGWsr",
+      "symbol": "QRL",
+      "liq_usd": null,
+      "liq_quote": null,
+      "vol24": 1220.37,
+      "labels": null
+    }
+  ],
+  "jupiter_crosscheck": [
+    {
+      "mint": "939jtYn2sEZxoXW5Dmg2Y3NTDJUD9PqQr6DbyWLJpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 23.241567052400267,
+        "devBalancePercentage": 14.272997523819503,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "DGA1N9HyXF2EtQcAJhSvJBXS69LihF4kzTnQp3Spump",
+      "symbol": "QRL",
+      "name": "QRL",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 19.382540665988156,
+        "devBalancePercentage": 2.0545399955740953,
+        "devMigrations": 1,
+        "devMints": 1
+      }
+    },
+    {
+      "mint": "8ehhvGzbc7N7eFa5MnrqdYQWBMBe4ttfSVMsK6JNpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 60.064658252532666,
+        "devMigrations": 1,
+        "devMints": 32
+      }
+    },
+    {
+      "mint": "6Z1GnLVjHD2t3YfH1DhKUYUvfZjq4SQ8Npw5rzy6pump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.004685282724131483,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump",
+      "symbol": "QRL",
+      "name": "QRL",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.4981865588017894,
+        "devBalancePercentage": 1.2947935173242135,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "7oSmJwYnY1PjSapMq7YCCxqAimGPT9bWSh9RR7SDgBUH",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 17.700477115505546,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "GxXV8NnkasB7psemDHdFvnND43yw9XG3c6j9EtnYpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 49.67865794482306,
+        "devMigrations": 127,
+        "devMints": 7487
+      }
+    },
+    {
+      "mint": "E1zt3TYi4mftxwWuLHiJkFigfGLu9uLwfFRSg5ZBpdhC",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "token-2022",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 2.0432136839825,
+        "devMigrations": 208,
+        "devMints": 1340
+      }
+    },
+    {
+      "mint": "4FMPkTogVjruguv3T2AkiSxmsGdfEg238d89eDKxDudv",
+      "symbol": "QRL",
+      "name": "QRL",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.45253197443820004,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "C6YL8zED8Wf6vZyJ39sdpkPRerKQ56jBpwZdXrepump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "token-2022",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 1.0431306490484162,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "AtiAFHFvdyoZc3rNWENig1FAESrf7bQe5Kd4n3S8pump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "token-2022",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 1.9430884026447017,
+        "devMints": 4
+      }
+    },
+    {
+      "mint": "MExdcmZzFgJ2RZyzd1j43vhmMpVmx3kdt93nZfKpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 57.613315427309644,
+        "devMigrations": 1,
+        "devMints": 1
+      }
+    },
+    {
+      "mint": "C7ktpwuXznTumtDVBwyYrjsWPtNoeBTjGSxRtxMipump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.014529303991599999,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "2kDqNY4pkz3AotcGPhJBfVU52qXwTYyzqBb3iDjUGWsr",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "token-2022",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.3520918710965,
+        "devMints": 42
+      }
+    },
+    {
+      "mint": "BKqQqRZgiCjgGcd9exhNykxfNMgz3oYNKyyZEYATpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 0.2438123168662,
+        "devMints": 1
+      }
+    },
+    {
+      "mint": "7jf813TQeCA1WmM4p4B2NaDHS6pZnowUWAKRqAogpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "devMigrations": 4,
+        "devMints": 228
+      }
+    },
+    {
+      "mint": "AUG8r91octZNzNsU3buLUEVMtwtkxGX5hBy7pcQBpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "token-2022",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "devBalancePercentage": 1.0147399277054001,
+        "devMints": 1
+      }
+    },
+    {
+      "mint": "2GUUVWLwHK7Yqv9b6wmAgpZpxR5ehhYbCeZ9xoYQpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "launchpad",
+        "unknown"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 25.240668184465235,
+        "devMigrations": 1,
+        "devMints": 1
+      }
+    },
+    {
+      "mint": "HCXUT4nEQ9FBCLhf6QNQu2qKirkGFvoYuw8WuQkpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "topHoldersPercentage": 6.048465283497321,
+        "devBalancePercentage": 1.000425822996613e-10,
+        "devMigrations": 1,
+        "devMints": 2
+      }
+    },
+    {
+      "mint": "5oKyjVGXeSuarA19kW4JjK352zM6wwNM97VGbxAgpump",
+      "symbol": "QRL",
+      "name": "Quantum Resistant Ledger",
+      "isVerified": null,
+      "tags": [
+        "unknown",
+        "token-2022"
+      ],
+      "organicScore": 0,
+      "audit": {
+        "mintAuthorityDisabled": true,
+        "freezeAuthorityDisabled": true,
+        "devBalancePercentage": 0.1411145750589,
+        "devMints": 15
+      }
+    }
+  ],
+  "kimchispicey_post": {
+    "exists": true,
+    "posted_utc": "2026-12-03T08:44:45Z",
+    "likes": 18,
+    "impressions": 754
+  }
+}

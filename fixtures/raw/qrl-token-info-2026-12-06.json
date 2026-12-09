@@ -1,0 +1,258 @@
+{
+ "captured_at_utc": "2026-12-06T23:16:22Z",
+ "captured_at_wat": "2026-12-07T00:16:22",
+ "method": "GET https://api.geckoterminal.com/api/v2/networks/solana/tokens/{mint}/info, keyless, one call per mint; only the fields warbeck reads are kept",
+ "token_info": {
+  "5sMZS5hb99Z2k2dPQ2DgG3YdnxNytMwcfqz7YLhpgqsQ": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 22,
+    "distribution_percentage": {
+     "top_10": "94.7971",
+     "11_20": "5.2028",
+     "21_40": "0.0",
+     "rest": "0.0001"
+    },
+    "last_updated": "2026-12-06T22:30:00Z"
+   }
+  },
+  "2JY7ntuMrF5u9XyTZgvG222bftyLZmUPhbgPtMMqiuZT": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 24,
+    "distribution_percentage": {
+     "top_10": "94.3616",
+     "11_20": "5.6384",
+     "21_40": "0.0",
+     "rest": "0.0"
+    },
+    "last_updated": "2026-12-06T22:53:21Z"
+   }
+  },
+  "9qPCv4ASMohipXFrxm6gtei1itr4UYm9svNtY5DJyJJM": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 24,
+    "distribution_percentage": {
+     "top_10": "96.2583",
+     "11_20": "3.7416",
+     "21_40": "0.0",
+     "rest": "0.0001"
+    },
+    "last_updated": "2026-12-06T17:43:04Z"
+   }
+  },
+  "4XvwhrpymVD1PTr48WhWfoNhj7Qsz85TAepXvfHd4XED": {
+   "name": "Quantum Resistant Ledger",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 25,
+    "distribution_percentage": {
+     "top_10": "96.056",
+     "11_20": "3.944",
+     "21_40": "0.0",
+     "rest": "0.0"
+    },
+    "last_updated": "2026-12-06T17:53:07Z"
+   }
+  },
+  "C9cV3uiztAp8F6PMf9p93ZBz554t5kYt7KYYtQhpump": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 61,
+    "distribution_percentage": {
+     "top_10": "99.9992",
+     "11_20": "0.0004",
+     "21_40": "0.0",
+     "rest": "0.0004"
+    },
+    "last_updated": "2026-12-06T22:02:17Z"
+   }
+  },
+  "8t6QcsCfoC3kg7ydep9uHLwMU6x76hAdnTBhVHygpump": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 4329,
+    "distribution_percentage": {
+     "top_10": "2.2765",
+     "11_20": "0.499",
+     "21_40": "0.998",
+     "rest": "96.2265"
+    },
+    "last_updated": "2026-12-06T23:14:31Z"
+   }
+  },
+  "NDmv3NikXk2kbdBACezpDAwfrZJ5p9Vs2doDVcipump": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": "QRLedgerOfficial",
+   "holders": {
+    "count": 81,
+    "distribution_percentage": {
+     "top_10": "99.9987",
+     "11_20": "0.0011",
+     "21_40": "0.0",
+     "rest": "0.0002"
+    },
+    "last_updated": "2026-12-06T22:15:57Z"
+   }
+  },
+  "5vockRXYTZZ2UamaTQzq3LgqptC7tLHzMy87vhnrpump": {
+   "name": "Quantum Resistant Ledger",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [],
+   "twitter_handle": null,
+   "telegram_handle": null,
+   "holders": {
+    "count": 21,
+    "distribution_percentage": {
+     "top_10": "99.9998",
+     "11_20": "0.0",
+     "21_40": "0.0",
+     "rest": "0.0002"
+    },
+    "last_updated": "2026-12-06T22:03:28Z"
+   }
+  },
+  "2MBvKghR3D29PoNjfikdD1grurP4GuFU2PNSeKAxBkC7": {
+   "name": "Quantum Resistant Ledger",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": null,
+   "holders": {
+    "count": 6,
+    "distribution_percentage": {
+     "top_10": "64.0867",
+     "11_20": null,
+     "21_40": null,
+     "rest": "35.9133"
+    },
+    "last_updated": "2026-12-06T23:08:43Z"
+   }
+  },
+  "dmQJavDb4vijajerjLvSrADkDSL9i7rJMuWhwtrpump": {
+   "name": "Quantum Resistant Ledger",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": null,
+   "holders": {
+    "count": 17,
+    "distribution_percentage": {
+     "top_10": "99.9999",
+     "11_20": "0.0",
+     "21_40": null,
+     "rest": "0.0001"
+    },
+    "last_updated": "2026-12-06T22:01:50Z"
+   }
+  },
+  "5FDkvw1rKrbaXCGeZ5otMnzsDsNYWyZDokJbHxHmpump": {
+   "name": "QRL",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [],
+   "twitter_handle": null,
+   "telegram_handle": null,
+   "holders": {
+    "count": 8,
+    "distribution_percentage": {
+     "top_10": "100.0",
+     "11_20": null,
+     "21_40": null,
+     "rest": "0.0"
+    },
+    "last_updated": "2026-12-06T20:55:38Z"
+   }
+  },
+  "7UAsAxroqTEdRfgySZfKAvqudVDBzYzfSooat11EbVYc": {
+   "name": "Quantum Resistant Ledger",
+   "symbol": "QRL",
+   "coingecko_coin_id": null,
+   "websites": [
+    "https://theqrl.org"
+   ],
+   "twitter_handle": "QRLedger",
+   "telegram_handle": null,
+   "holders": {
+    "count": 12,
+    "distribution_percentage": {
+     "top_10": "0.4137",
+     "11_20": "0.0",
+     "21_40": null,
+     "rest": "99.5863"
+    },
+    "last_updated": "2026-12-06T22:24:44Z"
+   }
+  }
+ },
+ "coin_links": {
+  "quantum-resistant-ledger": {
+   "captured_at_wat": "2026-12-07T00:17:22",
+   "url": "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false&sparkline=false",
+   "homepage": [
+    "https://www.theqrl.org"
+   ],
+   "twitter_screen_name": "",
+   "telegram_channel_identifier": "QRLedgerOfficial",
+   "chat_url": [
+    "https://www.facebook.com/theqrl/",
+    "https://www.theqrl.org/discord"
+   ]
+  }
+ }
+}

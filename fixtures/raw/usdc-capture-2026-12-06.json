@@ -1,0 +1,2181 @@
+{
+ "captured_at_wat": "2026-12-06T13:07:46",
+ "query": "USDC",
+ "asset_id": "usd-coin",
+ "note": "One keyless live check, every source answer kept as returned (scripts/capture/asset.capture.ts). The coin map is not repeated here.",
+ "calls": [
+  {
+   "method": "markets",
+   "args": [
+    [
+     "anubis-bridged-usdc-anubis",
+     "beam-bridged-usdc-beam",
+     "bifrost-bridged-usdc-bifrost",
+     "binance-bridged-usdc-bnb-smart-chain",
+     "bridged-usdc",
+     "bridged-usdc-chainport",
+     "bridged-usdc-core",
+     "bridged-usdc-immutable-zkevm",
+     "bridged-usdc-moonriver",
+     "bridged-usd-coin-linea",
+     "bridged-usd-coin-manta-pacific",
+     "bridged-usd-coin-scroll",
+     "bridged-usd-coin-starkgate",
+     "ccip-bridged-usdc-ronin",
+     "celer-bridged-usdc-astar",
+     "celer-bridged-usdc-conflux",
+     "celer-bridged-usdc-filecoin",
+     "circle-bridged-usdc-tron",
+     "cronos-bridged-usdc-cronos",
+     "cronos-zkevm-bridged-usdc-cronos-zkevm",
+     "fat-cat-bat-rat-wif-hat",
+     "fraxtal-bridged-usdc-fraxtal",
+     "gnosis-xdai-bridged-usdc-gnosis",
+     "hyperlane-bridged-usdc-igra",
+     "hyperlane-bridged-usdc-lukso",
+     "hyperlane-bridged-usdc-mantra-evm",
+     "ima-bridged-usdc-skale",
+     "initia-bridged-usdc-initia",
+     "kucoin-bridged-usdc-kucoin-community-chain",
+     "layerzero-bridged-usdc-aptos",
+     "layerzero-bridged-usdc-etherlink",
+     "lens-bridged-usdc-lens",
+     "mantle-bridged-usdc-mantle",
+     "mode-bridged-usdc-mode",
+     "morph-l2-bridged-usdc-morph-l2",
+     "multichain-bridged-usdc-fantom",
+     "near-intents-bridged-usdc",
+     "official-arbitrum-bridged-usdc-arbitrum-nova",
+     "rainbow-bridged-usdc-aurora",
+     "shido-bridged-usdc",
+     "sophon-bridged-usdc-sophon",
+     "taiko-bridged-usdc-taiko",
+     "upside-down-cat",
+     "upsidedowncat-3",
+     "usd-coin",
+     "usd-coin-pulsechain",
+     "wanchain-bridged-usdc-cardano",
+     "wormhole-bridged-usdc-fantom",
+     "zksync-bridged-usdc-zksync"
+    ]
+   ],
+   "result": {
+    "markets": {
+     "usd-coin": {
+      "id": "usd-coin",
+      "rank": 4,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "binance-bridged-usdc-bnb-smart-chain": {
+      "id": "binance-bridged-usdc-bnb-smart-chain",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "cronos-bridged-usdc-cronos": {
+      "id": "cronos-bridged-usdc-cronos",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usd-coin-linea": {
+      "id": "bridged-usd-coin-linea",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "zksync-bridged-usdc-zksync": {
+      "id": "zksync-bridged-usdc-zksync",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "circle-bridged-usdc-tron": {
+      "id": "circle-bridged-usdc-tron",
+      "rank": null,
+      "price": 0.629846,
+      "chg24": 1.85023,
+      "receiptId": "cg-markets-1"
+     },
+     "mantle-bridged-usdc-mantle": {
+      "id": "mantle-bridged-usdc-mantle",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "gnosis-xdai-bridged-usdc-gnosis": {
+      "id": "gnosis-xdai-bridged-usdc-gnosis",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "layerzero-bridged-usdc-etherlink": {
+      "id": "layerzero-bridged-usdc-etherlink",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "ccip-bridged-usdc-ronin": {
+      "id": "ccip-bridged-usdc-ronin",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "usd-coin-pulsechain": {
+      "id": "usd-coin-pulsechain",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "near-intents-bridged-usdc": {
+      "id": "near-intents-bridged-usdc",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "multichain-bridged-usdc-fantom": {
+      "id": "multichain-bridged-usdc-fantom",
+      "rank": null,
+      "price": 0.04011876,
+      "chg24": -11.78731,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usd-coin-starkgate": {
+      "id": "bridged-usd-coin-starkgate",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "wanchain-bridged-usdc-cardano": {
+      "id": "wanchain-bridged-usdc-cardano",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usd-coin-scroll": {
+      "id": "bridged-usd-coin-scroll",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "rainbow-bridged-usdc-aurora": {
+      "id": "rainbow-bridged-usdc-aurora",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usdc-immutable-zkevm": {
+      "id": "bridged-usdc-immutable-zkevm",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "cronos-zkevm-bridged-usdc-cronos-zkevm": {
+      "id": "cronos-zkevm-bridged-usdc-cronos-zkevm",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "anubis-bridged-usdc-anubis": {
+      "id": "anubis-bridged-usdc-anubis",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "kucoin-bridged-usdc-kucoin-community-chain": {
+      "id": "kucoin-bridged-usdc-kucoin-community-chain",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "wormhole-bridged-usdc-fantom": {
+      "id": "wormhole-bridged-usdc-fantom",
+      "rank": null,
+      "price": 0.99981,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "layerzero-bridged-usdc-aptos": {
+      "id": "layerzero-bridged-usdc-aptos",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usd-coin-manta-pacific": {
+      "id": "bridged-usd-coin-manta-pacific",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bifrost-bridged-usdc-bifrost": {
+      "id": "bifrost-bridged-usdc-bifrost",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "beam-bridged-usdc-beam": {
+      "id": "beam-bridged-usdc-beam",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "celer-bridged-usdc-astar": {
+      "id": "celer-bridged-usdc-astar",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "morph-l2-bridged-usdc-morph-l2": {
+      "id": "morph-l2-bridged-usdc-morph-l2",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "mode-bridged-usdc-mode": {
+      "id": "mode-bridged-usdc-mode",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "celer-bridged-usdc-conflux": {
+      "id": "celer-bridged-usdc-conflux",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "official-arbitrum-bridged-usdc-arbitrum-nova": {
+      "id": "official-arbitrum-bridged-usdc-arbitrum-nova",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "sophon-bridged-usdc-sophon": {
+      "id": "sophon-bridged-usdc-sophon",
+      "rank": null,
+      "price": 1.32,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "taiko-bridged-usdc-taiko": {
+      "id": "taiko-bridged-usdc-taiko",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "celer-bridged-usdc-filecoin": {
+      "id": "celer-bridged-usdc-filecoin",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "upsidedowncat-3": {
+      "id": "upsidedowncat-3",
+      "rank": 4749,
+      "price": 0.00015114,
+      "chg24": 1.35308,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usdc-core": {
+      "id": "bridged-usdc-core",
+      "rank": null,
+      "price": 0.999597,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "ima-bridged-usdc-skale": {
+      "id": "ima-bridged-usdc-skale",
+      "rank": null,
+      "price": 0.999806,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "hyperlane-bridged-usdc-mantra-evm": {
+      "id": "hyperlane-bridged-usdc-mantra-evm",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "shido-bridged-usdc": {
+      "id": "shido-bridged-usdc",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "fraxtal-bridged-usdc-fraxtal": {
+      "id": "fraxtal-bridged-usdc-fraxtal",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usdc-chainport": {
+      "id": "bridged-usdc-chainport",
+      "rank": null,
+      "price": 0.999594,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "hyperlane-bridged-usdc-igra": {
+      "id": "hyperlane-bridged-usdc-igra",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "initia-bridged-usdc-initia": {
+      "id": "initia-bridged-usdc-initia",
+      "rank": null,
+      "price": 1.17,
+      "chg24": 3.70596,
+      "receiptId": "cg-markets-1"
+     },
+     "fat-cat-bat-rat-wif-hat": {
+      "id": "fat-cat-bat-rat-wif-hat",
+      "rank": 9084,
+      "price": 0.00001492,
+      "chg24": 1.49422,
+      "receiptId": "cg-markets-1"
+     },
+     "upside-down-cat": {
+      "id": "upside-down-cat",
+      "rank": 13351,
+      "price": 0.0000027,
+      "chg24": 4.82185,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usdc": {
+      "id": "bridged-usdc",
+      "rank": null,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     },
+     "lens-bridged-usdc-lens": {
+      "id": "lens-bridged-usdc-lens",
+      "rank": null,
+      "price": 0.999405,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "hyperlane-bridged-usdc-lukso": {
+      "id": "hyperlane-bridged-usdc-lukso",
+      "rank": null,
+      "price": null,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     },
+     "bridged-usdc-moonriver": {
+      "id": "bridged-usdc-moonriver",
+      "rank": null,
+      "price": null,
+      "chg24": null,
+      "receiptId": "cg-markets-1"
+     }
+    },
+    "receipts": [
+     {
+      "id": "cg-markets-1",
+      "label": "src.cg_markets",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=anubis-bridged-usdc-anubis,beam-bridged-usdc-beam,bifrost-bridged-usdc-bifrost,binance-bridged-usdc-bnb-smart-chain,bridged-usdc,bridged-usdc-chainport,bridged-usdc-core,bridged-usdc-immutable-zkevm,bridged-usdc-moonriver,bridged-usd-coin-linea,bridged-usd-coin-manta-pacific,bridged-usd-coin-scroll,bridged-usd-coin-starkgate,ccip-bridged-usdc-ronin,celer-bridged-usdc-astar,celer-bridged-usdc-conflux,celer-bridged-usdc-filecoin,circle-bridged-usdc-tron,cronos-bridged-usdc-cronos,cronos-zkevm-bridged-usdc-cronos-zkevm,fat-cat-bat-rat-wif-hat,fraxtal-bridged-usdc-fraxtal,gnosis-xdai-bridged-usdc-gnosis,hyperlane-bridged-usdc-igra,hyperlane-bridged-usdc-lukso,hyperlane-bridged-usdc-mantra-evm,ima-bridged-usdc-skale,initia-bridged-usdc-initia,kucoin-bridged-usdc-kucoin-community-chain,layerzero-bridged-usdc-aptos,layerzero-bridged-usdc-etherlink,lens-bridged-usdc-lens,mantle-bridged-usdc-mantle,mode-bridged-usdc-mode,morph-l2-bridged-usdc-morph-l2,multichain-bridged-usdc-fantom,near-intents-bridged-usdc,official-arbitrum-bridged-usdc-arbitrum-nova,rainbow-bridged-usdc-aurora,shido-bridged-usdc,sophon-bridged-usdc-sophon,taiko-bridged-usdc-taiko,upside-down-cat,upsidedowncat-3,usd-coin,usd-coin-pulsechain,wanchain-bridged-usdc-cardano,wormhole-bridged-usdc-fantom,zksync-bridged-usdc-zksync&per_page=250&page=1",
+      "fetchedAt": "2026-12-06T12:07:34.275Z",
+      "mode": "live"
+     }
+    ]
+   }
+  },
+  {
+   "method": "tickers",
+   "args": [
+    "usd-coin"
+   ],
+   "result": {
+    "tickers": [
+     {
+      "exchange": "Binance",
+      "pair": "USDC/USDT",
+      "trust": null,
+      "volUsd": 1914127743,
+      "url": "https://www.binance.com/en/trade/USDC_USDT",
+      "receiptId": "cg-tickers"
+     },
+     {
+      "exchange": "Deribit Spot",
+      "pair": "BTC/USDC",
+      "trust": null,
+      "volUsd": 1910907659,
+      "url": "https://www.deribit.com/spot/BTC_USDC",
+      "receiptId": "cg-tickers"
+     },
+     {
+      "exchange": "Bullish",
+      "pair": "BTC/USDC",
+      "trust": null,
+      "volUsd": 1209054606,
+      "url": "https://bullish.com/trade/",
+      "receiptId": "cg-tickers"
+     },
+     {
+      "exchange": "Matcha (Base)",
+      "pair": "0X833589FCD6EDB6E08F4C7C32D4F71B54BDA02913/0X0555E30DA8F98308EDB960AA94C0DB47230D2B9C",
+      "trust": null,
+      "volUsd": 1059583243,
+      "url": "https://matcha.xyz",
+      "receiptId": "cg-tickers"
+     },
+     {
+      "exchange": "WEEX",
+      "pair": "BTC/USDC",
+      "trust": null,
+      "volUsd": 794619088,
+      "url": "https://www.weex.com/spot/BTC-USDC",
+      "receiptId": "cg-tickers"
+     }
+    ],
+    "receipt": {
+     "id": "cg-tickers",
+     "label": "src.cg_tickers",
+     "url": "https://api.coingecko.com/api/v3/coins/usd-coin/tickers?include_exchange_logo=false&order=volume_desc",
+     "fetchedAt": "2026-12-06T12:07:34.385Z",
+     "mode": "live"
+    }
+   }
+  },
+  {
+   "method": "markets",
+   "args": [
+    [
+     "usd-coin",
+     "usd-coin"
+    ]
+   ],
+   "result": {
+    "markets": {
+     "usd-coin": {
+      "id": "usd-coin",
+      "rank": 4,
+      "price": 0.999593,
+      "chg24": 0.01416,
+      "receiptId": "cg-markets-1"
+     }
+    },
+    "receipts": [
+     {
+      "id": "cg-markets-1",
+      "label": "src.cg_markets",
+      "url": "https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=usd-coin&per_page=250&page=1",
+      "fetchedAt": "2026-12-06T12:07:34.752Z",
+      "mode": "live"
+     }
+    ]
+   }
+  },
+  {
+   "method": "searchPools",
+   "args": [
+    [
+     {
+      "q": "USDC",
+      "pages": 3
+     }
+    ],
+    "usd-coin",
+    {
+     "deadline": 1796558913566
+    }
+   ],
+   "result": {
+    "pools": [
+     {
+      "address": "2rHzy4NDndHh2RQtQV7jm1ZFTjnCViH4eX8WFdJdJcKg",
+      "name": "USDC-SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-14T09:25:58Z",
+      "baseMint": "USDC2yom19PGXYCNYSbj7K5je9shQLQ7wfDkcdXyqeB",
+      "baseName": "USDC-SOL",
+      "baseSymbol": "USDC-SOL",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210309543.1262,
+      "vol24Usd": 155368.245035696,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "5xQQEzc3BhXPxmYXrRfQMJdmeDhpfEkEgjen6tTLJf13",
+      "name": "USDC-ERC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-24T08:53:29Z",
+      "baseMint": "Htgg8GCZV3xh8UfYxAgcDQs6kWogX34xdFjB6kY4ruNV",
+      "baseName": "USDC-ERC20",
+      "baseSymbol": "USDC-ERC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 310690500.7976,
+      "vol24Usd": 155100.263402882,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "3LBeot8BcUMXHXga6vEvt3ZBHfgEA15hea8PNHP4q7aG",
+      "name": "USDC-SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-24T08:39:09Z",
+      "baseMint": "59MXhaEAzfHfjZKtcXVPTKkks5hJheLjHrU56veFuJ7q",
+      "baseName": "USDC-SOL",
+      "baseSymbol": "USDC-SOL",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210988444.576,
+      "vol24Usd": 155528.752204689,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "BAKDTujfLaNzThVhVAB9D7ACAQJphJrzvUkjYS4UKMfw",
+      "name": "USDC-TRC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-27T10:18:11Z",
+      "baseMint": "3isagKuxts11TR6uXdrrvTdw7RX9YkAr1GSccuuEo8BJ",
+      "baseName": "USDC-TRC20",
+      "baseSymbol": "USDC-TRC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 211025086.1132,
+      "vol24Usd": 155295.849391148,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "BPr49NmkxPP9EQLrH7oHWxTw8KswT7M5jGoLzB2yZ53H",
+      "name": "USDC-BSC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-27T10:29:23Z",
+      "baseMint": "RF5QFRL8AjD9vbCD5PbV1gJWkyBh2a6CoZPyfNNJQup",
+      "baseName": "USDC-BSC",
+      "baseSymbol": "USDC-BSC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210720061.1551,
+      "vol24Usd": 155238.477833821,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "Bx3nCQdHzaDZq5wf84FSvkFeMGCwg3bkM7NWM2uBUcv3",
+      "name": "USDC-ERC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-10T09:09:46Z",
+      "baseMint": "USLFuRVcNUGfFhAJDe87PjSvojaR1dU4DSNDAZ3rvAV",
+      "baseName": "USDC-ERC20",
+      "baseSymbol": "USDC-ERC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210288701.4088,
+      "vol24Usd": 155553.090965813,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "66f7LijBHxW8N6Z7WWPWyG5GhcbmsJ9SuoZPMo9SpcTC",
+      "name": "USDC-BSC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-10T14:49:26Z",
+      "baseMint": "USDmfBdUgrKiGNxaEcUEdK5aiaiDyeFTywgtEQjVXAd",
+      "baseName": "USDC-BSC",
+      "baseSymbol": "USDC-BSC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210407976.9984,
+      "vol24Usd": 155349.649445785,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "96HUG8Pcvu1ucnmcTuewEQJkPhbm514X7ZzYu5R1EWvn",
+      "name": "USDC-TRC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-14T09:18:00Z",
+      "baseMint": "USDfusjF3KpdZkBEUNDgWG5z4WAJY8CSsDyiiTjFX3R",
+      "baseName": "USDC-TRC20",
+      "baseSymbol": "USDC-TRC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210406591.2774,
+      "vol24Usd": 155284.956535198,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "EGHoJGz7QKxYeYCJpGyK8AQyqQL9kuXkxTwy2NM8ad6V",
+      "name": "USDC-ERC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-27T10:25:59Z",
+      "baseMint": "GDgrXAsNbgezmUzYBUN8b7MW2qV9tkXAmmV93T4kLY7w",
+      "baseName": "USDC-ERC20",
+      "baseSymbol": "USDC-ERC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210508182.5973,
+      "vol24Usd": 155138.948602808,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "qvGd7QebMtTdGrygHKxSszUkTbx9gcc62gntJQXeEXa",
+      "name": "USDC-TRC20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-23T11:02:14Z",
+      "baseMint": "75ZTNHej96mTQVUitQymcnBuuxtqivTqn7jQYMxfa9vb",
+      "baseName": "USDC-TRC20",
+      "baseSymbol": "USDC-TRC20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210456110.3905,
+      "vol24Usd": 155149.706716085,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "9rhKZPx1VJ4LJeNt2YC7qWkeZ54nzzaQ6Nt1Qa3Vxwgt",
+      "name": "USDC-TON / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-23T15:05:08Z",
+      "baseMint": "HGF2yKFCwVmn5pXqp9xUfieFfsNMT26ponQ7c2vMh4BD",
+      "baseName": "USDC-TON",
+      "baseSymbol": "USDC-TON",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210130692.1823,
+      "vol24Usd": 155144.658337649,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "FQUNK79ibpGrEtAsSpQNJ9iRLibqXACNiSsqsPDTguFo",
+      "name": "USDC-BEP20 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-23T14:57:43Z",
+      "baseMint": "7fQYrJUX5MhJPktGsrLfy9LGRABJjWYimzfVme4odBHK",
+      "baseName": "USDC-BEP20",
+      "baseSymbol": "USDC-BEP20",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 209957224.4749,
+      "vol24Usd": 155136.550715554,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "HWet7ME3AVTUvB3SFU8rrogfLiiLrCt6FcwgThokNCrX",
+      "name": "USDC-SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-06-03T10:01:13Z",
+      "baseMint": "FBeyAjnTUFbkwEwGSUBJngoSp6r3Re5QZFhsngHvRDTr",
+      "baseName": "USDC-SOL",
+      "baseSymbol": "USDC-SOL",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210421640.5774,
+      "vol24Usd": 130447.579125821,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "6fteKNvMdv7tYmBoJHhj1jx6rHcEwC6RdSEmVpyS613J",
+      "name": "syrupUSDC / USDC",
+      "dex": "orca",
+      "createdAt": "2025-05-28T13:21:28Z",
+      "baseMint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+      "baseName": "Syrup USDC",
+      "baseSymbol": "syrupUSDC",
+      "baseCgId": "syrupusdc",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 4991289.389,
+      "vol24Usd": 4009500.15384885,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "PLf4pCJFFjLZ5bdZVKxAxK5pX4RMCamC3Vmd1JRaDFD",
+      "name": "SOL-USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-11-30T16:18:21Z",
+      "baseMint": "G557w7eM3TzJ8aQtWfKzDe5DrfYRWh65NRtZJ8EuAcJv",
+      "baseName": "SOL-USDC",
+      "baseSymbol": "SOL-USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1002479689.1049,
+      "vol24Usd": 548222.214994718,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "BZtgQEyS6eXUXicYPHecYQ7PybqodXQMvkjUbP4R8mUU",
+      "name": "USDC / USDT 0.01%",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-01T00:00:59Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "quoteSymbol": "USDT",
+      "liquidityUsd": 1693300.6924,
+      "vol24Usd": 3977525.2967933,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "Gf7sXMoP8iRw4iiXmJ1nq4vxcRycbGXy5RL8a8LnTd3v",
+      "name": "USDC / SOL",
+      "dex": "pumpswap",
+      "createdAt": "2026-05-01T00:03:56Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteSymbol": "SOL",
+      "liquidityUsd": 3900739.7461,
+      "vol24Usd": 1348610.18356931,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "BdhXJHhhveU8WSk8Bzemnarsh87xR5GBwaZAmmwENt7m",
+      "name": "PSTUSDC / USDC",
+      "dex": "jup-lend-amm",
+      "createdAt": "2026-08-10T05:38:01Z",
+      "baseMint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+      "baseName": "PayFi Strategy Token USDC",
+      "baseSymbol": "PSTUSDC",
+      "baseCgId": "payfi-strategy-token-usdc",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 5078361.7603,
+      "vol24Usd": 132911.880412672,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "Evddv6Ax6hqSy1JvhXGyEeKNTuLce84Szd1AJP1Mtbmm",
+      "name": "SOL-USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-11-10T03:12:50Z",
+      "baseMint": "JAJcMpe5wHjY6JF3vU8AivVKz4K1r4etVpTL34FSJXon",
+      "baseName": "SOL-USDC",
+      "baseSymbol": "SOL-USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 315516131.0694,
+      "vol24Usd": 118932.467958907,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "FvDV6BQZdQgaeMBe7mXyygEEyUVTqgw88s3KsjPcsjvW",
+      "name": "SOL-USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-09-02T04:30:46Z",
+      "baseMint": "GaF47JdgRsM2jXikjjRSbHiQLZ7mGfVapBPkehXCjXtZ",
+      "baseName": "SOL-USDC",
+      "baseSymbol": "SOL-USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 219972500.7184,
+      "vol24Usd": 155470.077132501,
+      "receiptId": "gt-search-1-1",
+      "via": "search"
+     },
+     {
+      "address": "587dgwNXFT4UP4jHcQJzR195WEiaGTyr3vNBF1ZppCXC",
+      "name": "TRC20-USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-24T12:06:44Z",
+      "baseMint": "BgpHTWWykVhTJ42Rw4AdYdZ7BW9gAF5KXKEz4fU6EWcC",
+      "baseName": "TRC20-USDC",
+      "baseSymbol": "TRC20-USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 210042930.8695,
+      "vol24Usd": 155263.618091977,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "4fuUiYxTQ6QCrdSq9ouBYcTM7bqSwYTSyLueGZLTy4T4",
+      "name": "USDC / USDT",
+      "dex": "orca",
+      "createdAt": "2026-05-01T00:01:48Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "quoteSymbol": "USDT",
+      "liquidityUsd": 591740.7519,
+      "vol24Usd": 780337.187256744,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "Czfq3xZZDmsdGdUyrNLtRhGc47cXcZtLG4crryfu44zE",
+      "name": "SOL / USDC",
+      "dex": "orca",
+      "createdAt": "2026-05-01T00:00:06Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 13910352.4591,
+      "vol24Usd": 118377909.329304,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "32D4zRxNc1EssbJieVHfPhZM3rH6CzfUPrWUuWxD9prG",
+      "name": "USDC / USDT",
+      "dex": "meteora",
+      "createdAt": "2024-03-20T03:23:17Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "quoteSymbol": "USDT",
+      "liquidityUsd": 373992.0487,
+      "vol24Usd": 868931.970751772,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "ZJYDE76uc638Zt1TicwDnNn1vSjamknEY7Hu5Y5bYRk",
+      "name": "ERC20-USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-20T09:42:00Z",
+      "baseMint": "G8KhLpeBPRhM6tMroEVC72H4Fv23KtwYzU1LZK6YE4rR",
+      "baseName": "USDC",
+      "baseSymbol": "ERC20-USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 49016380.2336,
+      "vol24Usd": 155459.811209771,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "3ucNos4NbumPLZNWztqGHNFFgkHeRMBQAVemeeomsUxv",
+      "name": "SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 4762695.3787,
+      "vol24Usd": 27682163.20351,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "5hWJUNTtEtKmKgDXpthJXXRRmJrz5vJ7uJzrUNVdrwLg",
+      "name": "USDC / JitoSOL",
+      "dex": "orca",
+      "createdAt": "2023-07-05T14:35:05Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn",
+      "quoteSymbol": "JitoSOL",
+      "liquidityUsd": 129358.6315,
+      "vol24Usd": 211916.471991634,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "5rCf1DM8LjKTw4YqhnoLcngyZYeNnQqztScTogYHAS6",
+      "name": "SOL / USDC",
+      "dex": "meteora",
+      "createdAt": "2026-05-01T00:00:06Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 3715398.0857,
+      "vol24Usd": 28120696.2816524,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "2uF4Xh61rDwxnG9woyxsVQP7zuA6kLFpb3NvnRQeoiSd",
+      "name": "PUMP / USDC",
+      "dex": "pumpswap",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "baseMint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "baseName": "Pump",
+      "baseSymbol": "PUMP",
+      "baseCgId": "pump-fun",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 17347367.5711,
+      "vol24Usd": 4974709.60613514,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "9goWMLg5ZxayhTinjtfNQLCZg2VBzdwERqHqP5tYSP9Z",
+      "name": "syrupUSDC / USDG",
+      "dex": "orca",
+      "createdAt": "2025-05-28T13:21:28Z",
+      "baseMint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+      "baseName": "Syrup USDC",
+      "baseSymbol": "syrupUSDC",
+      "baseCgId": "syrupusdc",
+      "quoteMint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "quoteSymbol": "USDG",
+      "liquidityUsd": 533912.7542,
+      "vol24Usd": 41190.7291015235,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "HxA6SKW5qA4o12fjVgTpXdq2YnZ5Zv1s7SB4FFomsyLM",
+      "name": "cbBTC / USDC",
+      "dex": "orca",
+      "createdAt": "2026-05-01T00:00:05Z",
+      "baseMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "baseName": "Coinbase Wrapped BTC",
+      "baseSymbol": "cbBTC",
+      "baseCgId": "coinbase-wrapped-btc",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2778992.6482,
+      "vol24Usd": 26108847.4744066,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "ARwi1S4DaiTG5DX7S4M4ZsrXqpMD1MrTmbu9ue2tpmEq",
+      "name": "USDC / USDT",
+      "dex": "meteora",
+      "createdAt": "2024-03-19T03:11:43Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "quoteSymbol": "USDT",
+      "liquidityUsd": 242935.0854,
+      "vol24Usd": 48295.6589103315,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "7ubS3GccjhQY99AYNKXjNJqnXjaokEdfdV915xnCb96r",
+      "name": "cbBTC / USDC",
+      "dex": "meteora",
+      "createdAt": "2024-11-07T22:38:00Z",
+      "baseMint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "baseName": "Coinbase Wrapped BTC",
+      "baseSymbol": "cbBTC",
+      "baseCgId": "coinbase-wrapped-btc",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1446011.845,
+      "vol24Usd": 31041337.4482225,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "HJPjoWUrhoZzkNfRpHuieeFk9WcZWjwy6PBjZ81ngndJ",
+      "name": "USDC / SOL",
+      "dex": "orca",
+      "createdAt": "2023-07-05T14:43:01Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "So11111111111111111111111111111111111111112",
+      "quoteSymbol": "SOL",
+      "liquidityUsd": 175954.5812,
+      "vol24Usd": 60496.9566144396,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "BCDdHonby65iduz3Ev3c9v5XjNkzyu5e56KRFHpBM4T9",
+      "name": "USD1 / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-01T00:00:09Z",
+      "baseMint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+      "baseName": "World Liberty Financial USD",
+      "baseSymbol": "USD1",
+      "baseCgId": "usd1-wlfi",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 9963131.4062,
+      "vol24Usd": 4152246.90955762,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "GTHKH8s82ZR8GTSFZ1dUu6wfdxhy59wpMShxzG5zjiPm",
+      "name": "ZEC / USDC",
+      "dex": "orca",
+      "createdAt": "2026-05-01T00:05:06Z",
+      "baseMint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "baseName": "Zcash",
+      "baseSymbol": "ZEC",
+      "baseCgId": "omnibridge-bridged-zcash-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2692662.3316,
+      "vol24Usd": 13555850.7195883,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "4SoRLSBDRcjRF6kXrVTe3JdhHqDmiS9nnJwxD37b3crj",
+      "name": "USDB / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-11-19T00:41:35Z",
+      "baseMint": "9GV3oZL4p5uGFhtSxS4JsyP64Dqvw4ZuvzgX7FzJ7eTD",
+      "baseName": "Blockchain USD",
+      "baseSymbol": "USDB",
+      "baseCgId": "blockchain-usd",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 507431440.1097,
+      "vol24Usd": 70101.6899767901,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "BGm1tav58oGcsQJehL9WXBFXF7D27vZsKefj4xJKD5Y",
+      "name": "SOL / USDC",
+      "dex": "meteora",
+      "createdAt": "2026-05-01T00:00:06Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2437744.3936,
+      "vol24Usd": 14331560.4847355,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "58oQChx4yWmvKdwLLZzBi4ChoCc2fqCUWBkwMihLYQo2",
+      "name": "SOL / USDC",
+      "dex": "raydium",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 9612965.9744,
+      "vol24Usd": 3559101.62721911,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "9tXiuRRw7kbejLhZXtxDxYs2REe43uH2e7k1kocgdM9B",
+      "name": "PYUSD / USDC",
+      "dex": "orca",
+      "createdAt": "2024-05-29T03:06:00Z",
+      "baseMint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "baseName": "PayPal USD",
+      "baseSymbol": "PYUSD",
+      "baseCgId": "paypal-usd",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 16272064.819,
+      "vol24Usd": 1681300.3150513,
+      "receiptId": "gt-search-1-2",
+      "via": "search"
+     },
+     {
+      "address": "GYqHjuDzTiw7i52Xv1qohDE6eJr6eSZpsrBVikGZyaFV",
+      "name": "CRCLx / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-02-11T12:03:53Z",
+      "baseMint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "baseName": "Circle xStock",
+      "baseSymbol": "CRCLx",
+      "baseCgId": "circle-xstock",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2181645.5027,
+      "vol24Usd": 8341932.08055463,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "anfx9TFzZSaCWtn2n5KQSSBpe46fNZwsvUsYxAvWMs1",
+      "name": "USDC-SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-04-23T11:05:32Z",
+      "baseMint": "GSq3FTprtdYixyi8VjyoFNQqAsEdmKqc2DFNv98Gjh46",
+      "baseName": "USDC-SOL",
+      "baseSymbol": "USDC-SOL",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 213890635.5147,
+      "vol24Usd": 0.6298503521,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "6oP2hLDrd6Kdc8iyPP5b8C5B5BXd7wfJkZc1FD6JoJnD",
+      "name": "USDC-SOL / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-27T10:24:00Z",
+      "baseMint": "FtvmrvjrFU3cmt9joGWZnxYRbZZBjED5QkPwLYJj3ZhA",
+      "baseName": "USDC-SOL",
+      "baseSymbol": "USDC-SOL",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 212228547.2149,
+      "vol24Usd": 0.6288863097,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "947Vz4m4KTQ5m6fbqiCjfFBMxGRmrNKk35GSmDvGznmp",
+      "name": "USDC / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-12-05T16:31:51Z",
+      "baseMint": "FwbuVha8zZxY6mnvFKcbPquL4ni5TWin9pGHTFtB74FY",
+      "baseName": "USDC Token",
+      "baseSymbol": "USDC",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 698370046.3876,
+      "vol24Usd": 298.8289122737,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "23XoPQqGw9WMsLoqTu8HMzJLD6RnXsufbKyWPLJywsCT",
+      "name": "USDT / USDC",
+      "dex": "byreal",
+      "createdAt": "2026-05-01T00:02:19Z",
+      "baseMint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "baseName": "USDT",
+      "baseSymbol": "USDT",
+      "baseCgId": "tether",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1090902.8266,
+      "vol24Usd": 12319411.7444713,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "9RqDTfwCx2SgxsvKpspQHc38HUo3B6hRd3oR9JR966Ps",
+      "name": "USDG / USDC",
+      "dex": "orca",
+      "createdAt": "2025-03-04T23:03:30Z",
+      "baseMint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "baseName": "Global Dollar",
+      "baseSymbol": "USDG",
+      "baseCgId": "global-dollar",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 18583288.4535,
+      "vol24Usd": 590137.818959036,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "j7JnbW4cAeNbNA2tkqb3QGS6ZQrsDKmS7H3NCdsxzi8",
+      "name": "ACR / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-12-06T06:40:04Z",
+      "baseMint": "HiL2zBz5BFoGF5y4J9dbq5HmmATAp2j9mJQkYi6iTACR",
+      "baseName": "American Crypto Reserve",
+      "baseSymbol": "ACR",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2763483081.6012,
+      "vol24Usd": 2898624.87230247,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "3C5YE97HADPDxZehYq9Cis8AXr9aNyrUsczKzE1nDbW9",
+      "name": "TRUMP / USDC",
+      "dex": "meteora",
+      "createdAt": "2025-01-18T06:53:58Z",
+      "baseMint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "baseName": "OFFICIAL TRUMP",
+      "baseSymbol": "TRUMP",
+      "baseCgId": "official-trump",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 3122646.9085,
+      "vol24Usd": 2555223.36723187,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "6UmmUiYoBjSrhakAobJw8BvkmJtDVxaeBtbt7rxWo1mg",
+      "name": "RAY / USDC",
+      "dex": "raydium",
+      "createdAt": "2026-05-01T00:00:01Z",
+      "baseMint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "baseName": "Raydium",
+      "baseSymbol": "RAY",
+      "baseCgId": "raydium",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 5448234.8519,
+      "vol24Usd": 1463705.16547692,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "2zVV22uNWdJNmkXpj5vCrMzwHGBoJdsyV7qACh29sK1w",
+      "name": "USDC / EURC 0.01%",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-01T00:04:09Z",
+      "baseMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "baseName": "USD Coin",
+      "baseSymbol": "USDC",
+      "baseCgId": "usd-coin",
+      "quoteMint": "HzwqbKZw8HxMN6bF2yFZNrht3c2iXXzpKcFu7uBEDKtr",
+      "quoteSymbol": "EURC",
+      "liquidityUsd": 18233.3835,
+      "vol24Usd": 109192.718283379,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "FCdB84kbytrT8JHsWLrWxPoquetmtcF1NZw7LYcgrQJE",
+      "name": "PSTUSDC / USDC",
+      "dex": "orca",
+      "createdAt": "2025-04-10T09:06:02Z",
+      "baseMint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+      "baseName": "PayFi Strategy Token USDC",
+      "baseSymbol": "PSTUSDC",
+      "baseCgId": "payfi-strategy-token-usdc",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 195442.7936,
+      "vol24Usd": 3163.6936646656,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "B5UUGqshnzEp5XzkbnMn64rpJy5WMFJFU2JP8zd1yBX8",
+      "name": "USDGO / USDC",
+      "dex": "jup-lend-amm",
+      "createdAt": "2026-10-12T08:12:43Z",
+      "baseMint": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+      "baseName": "USDGO",
+      "baseSymbol": "USDGO",
+      "baseCgId": "usdgo",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 8036312.282,
+      "vol24Usd": 780486.339223701,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "6nZfZE76wXYCSnRwmpQs1Dvz9QqyYNEzffDRUccHKvQy",
+      "name": "MONERO / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-12-05T05:48:22Z",
+      "baseMint": "HmQttuEy8HNbhtyf6dGNHSMN43hdwsEQUMgGwGcBx9Mm",
+      "baseName": "XMR",
+      "baseSymbol": "MONERO",
+      "baseCgId": null,
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 5937639118.1993,
+      "vol24Usd": 1010916.82482516,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "GUWFT7bbLphGrcpAPnnEnBbe1uErv9e6LLC2qPx2wZy1",
+      "name": "BIRB / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-05-01T00:00:04Z",
+      "baseMint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+      "baseName": "Moonbirds",
+      "baseSymbol": "BIRB",
+      "baseCgId": "moonbirds",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1467694.4074,
+      "vol24Usd": 3768508.17280463,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "FjuBy7jjf9DXj9d3R7cHpvcnoFW2iQxf7F7P3vqx4Jza",
+      "name": "SPCX / USDC",
+      "dex": "raydium-clmm",
+      "createdAt": "2026-06-12T15:57:12Z",
+      "baseMint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "baseName": "SpaceX - Backpack Securities",
+      "baseSymbol": "SPCX",
+      "baseCgId": "spacex-backpack-securities",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 2414098.3755,
+      "vol24Usd": 2183317.96536418,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "3ndjN1nJVUKGrJBc1hhVpER6kWTZKHdyDrPyCJyX3CXK",
+      "name": "KMNO / USDC",
+      "dex": "orca",
+      "createdAt": "2024-10-10T09:20:00Z",
+      "baseMint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "baseName": "Kamino",
+      "baseSymbol": "KMNO",
+      "baseCgId": "kamino",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1187718.503,
+      "vol24Usd": 4058918.8178393,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "ANCx141SujgVdbKz9NTEH8F38qWsnyyXsVju64aU3qLB",
+      "name": "HYPE / USDC",
+      "dex": "meteora",
+      "createdAt": "2026-05-01T00:01:13Z",
+      "baseMint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "baseName": "HYPE",
+      "baseSymbol": "HYPE",
+      "baseCgId": "wormhole-bridged-hype",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 1189017.7048,
+      "vol24Usd": 4046760.94199107,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "DQfkVMGvZzqdq5jwoCRAyD26rJEioPM6kRGjC7BYts5P",
+      "name": "JupUSD / USDC",
+      "dex": "jup-lend-amm",
+      "createdAt": "2026-08-10T05:38:01Z",
+      "baseMint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "baseName": "Jupiter USD",
+      "baseSymbol": "JupUSD",
+      "baseCgId": "jupusd",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 6961855.6313,
+      "vol24Usd": 576829.217148839,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "BwNJma5cJzn9jobrsc4d7UuWHekjai1B7oUdRzRnVqAM",
+      "name": "SOL / USDC",
+      "dex": "zerofi",
+      "createdAt": "2026-05-22T14:21:27Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 432190.932,
+      "vol24Usd": 9135547.5609189,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     },
+     {
+      "address": "DJNtGuBGEQiUCWE8F981M2C3ZghZt2XLD8f2sQdZ6rsZ",
+      "name": "SOL / USDC",
+      "dex": "pancakeswap-v3-solana",
+      "createdAt": "2026-05-01T00:00:00Z",
+      "baseMint": "So11111111111111111111111111111111111111112",
+      "baseName": "Wrapped SOL",
+      "baseSymbol": "SOL",
+      "baseCgId": "wrapped-solana",
+      "quoteMint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "quoteSymbol": "USDC",
+      "liquidityUsd": 567602.8274,
+      "vol24Usd": 6087234.64281912,
+      "receiptId": "gt-search-1-3",
+      "via": "search"
+     }
+    ],
+    "receipts": [
+     {
+      "id": "gt-search-1-1",
+      "label": "src.gt_search",
+      "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&page=1&include=base_token,quote_token,dex",
+      "fetchedAt": "2026-12-06T12:07:35.738Z",
+      "mode": "live",
+      "note": "note.gt_page",
+      "noteVars": {
+       "q": "USDC",
+       "page": 1,
+       "rows": 20
+      }
+     },
+     {
+      "id": "gt-search-1-2",
+      "label": "src.gt_search",
+      "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&page=2&include=base_token,quote_token,dex",
+      "fetchedAt": "2026-12-06T12:07:37.058Z",
+      "mode": "live",
+      "note": "note.gt_page",
+      "noteVars": {
+       "q": "USDC",
+       "page": 2,
+       "rows": 20
+      }
+     },
+     {
+      "id": "gt-search-1-3",
+      "label": "src.gt_search",
+      "url": "https://api.geckoterminal.com/api/v2/search/pools?query=USDC&network=solana&page=3&include=base_token,quote_token,dex",
+      "fetchedAt": "2026-12-06T12:07:38.329Z",
+      "mode": "live",
+      "note": "note.gt_page",
+      "noteVars": {
+       "q": "USDC",
+       "page": 3,
+       "rows": 20
+      }
+     }
+    ],
+    "pagesRead": 3,
+    "complete": true
+   }
+  },
+  {
+   "method": "jupiter",
+   "args": [
+    [
+     "USDC2yom19PGXYCNYSbj7K5je9shQLQ7wfDkcdXyqeB",
+     "Htgg8GCZV3xh8UfYxAgcDQs6kWogX34xdFjB6kY4ruNV",
+     "59MXhaEAzfHfjZKtcXVPTKkks5hJheLjHrU56veFuJ7q",
+     "3isagKuxts11TR6uXdrrvTdw7RX9YkAr1GSccuuEo8BJ",
+     "RF5QFRL8AjD9vbCD5PbV1gJWkyBh2a6CoZPyfNNJQup",
+     "USLFuRVcNUGfFhAJDe87PjSvojaR1dU4DSNDAZ3rvAV",
+     "USDmfBdUgrKiGNxaEcUEdK5aiaiDyeFTywgtEQjVXAd",
+     "USDfusjF3KpdZkBEUNDgWG5z4WAJY8CSsDyiiTjFX3R",
+     "GDgrXAsNbgezmUzYBUN8b7MW2qV9tkXAmmV93T4kLY7w",
+     "75ZTNHej96mTQVUitQymcnBuuxtqivTqn7jQYMxfa9vb",
+     "HGF2yKFCwVmn5pXqp9xUfieFfsNMT26ponQ7c2vMh4BD",
+     "7fQYrJUX5MhJPktGsrLfy9LGRABJjWYimzfVme4odBHK",
+     "FBeyAjnTUFbkwEwGSUBJngoSp6r3Re5QZFhsngHvRDTr",
+     "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+     "G557w7eM3TzJ8aQtWfKzDe5DrfYRWh65NRtZJ8EuAcJv",
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+     "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+     "JAJcMpe5wHjY6JF3vU8AivVKz4K1r4etVpTL34FSJXon",
+     "GaF47JdgRsM2jXikjjRSbHiQLZ7mGfVapBPkehXCjXtZ",
+     "BgpHTWWykVhTJ42Rw4AdYdZ7BW9gAF5KXKEz4fU6EWcC",
+     "So11111111111111111111111111111111111111112",
+     "G8KhLpeBPRhM6tMroEVC72H4Fv23KtwYzU1LZK6YE4rR",
+     "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+     "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+     "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+     "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+     "9GV3oZL4p5uGFhtSxS4JsyP64Dqvw4ZuvzgX7FzJ7eTD",
+     "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+     "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+     "GSq3FTprtdYixyi8VjyoFNQqAsEdmKqc2DFNv98Gjh46",
+     "FtvmrvjrFU3cmt9joGWZnxYRbZZBjED5QkPwLYJj3ZhA",
+     "FwbuVha8zZxY6mnvFKcbPquL4ni5TWin9pGHTFtB74FY",
+     "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+     "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+     "HiL2zBz5BFoGF5y4J9dbq5HmmATAp2j9mJQkYi6iTACR",
+     "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+     "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+     "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+     "HmQttuEy8HNbhtyf6dGNHSMN43hdwsEQUMgGwGcBx9Mm",
+     "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+     "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+     "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+     "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+     "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD"
+    ]
+   ],
+   "result": {
+    "byMint": {
+     "USDC2yom19PGXYCNYSbj7K5je9shQLQ7wfDkcdXyqeB": {
+      "mint": "USDC2yom19PGXYCNYSbj7K5je9shQLQ7wfDkcdXyqeB",
+      "name": "USDC-SOL",
+      "symbol": "USDC-SOL",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "Htgg8GCZV3xh8UfYxAgcDQs6kWogX34xdFjB6kY4ruNV": {
+      "mint": "Htgg8GCZV3xh8UfYxAgcDQs6kWogX34xdFjB6kY4ruNV",
+      "name": "USDC-ERC20",
+      "symbol": "USDC-ERC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "59MXhaEAzfHfjZKtcXVPTKkks5hJheLjHrU56veFuJ7q": {
+      "mint": "59MXhaEAzfHfjZKtcXVPTKkks5hJheLjHrU56veFuJ7q",
+      "name": "USDC-SOL",
+      "symbol": "USDC-SOL",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "3isagKuxts11TR6uXdrrvTdw7RX9YkAr1GSccuuEo8BJ": {
+      "mint": "3isagKuxts11TR6uXdrrvTdw7RX9YkAr1GSccuuEo8BJ",
+      "name": "USDC-TRC20",
+      "symbol": "USDC-TRC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "RF5QFRL8AjD9vbCD5PbV1gJWkyBh2a6CoZPyfNNJQup": {
+      "mint": "RF5QFRL8AjD9vbCD5PbV1gJWkyBh2a6CoZPyfNNJQup",
+      "name": "USDC-BSC",
+      "symbol": "USDC-BSC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "USLFuRVcNUGfFhAJDe87PjSvojaR1dU4DSNDAZ3rvAV": {
+      "mint": "USLFuRVcNUGfFhAJDe87PjSvojaR1dU4DSNDAZ3rvAV",
+      "name": "USDC-ERC20",
+      "symbol": "USDC-ERC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "USDmfBdUgrKiGNxaEcUEdK5aiaiDyeFTywgtEQjVXAd": {
+      "mint": "USDmfBdUgrKiGNxaEcUEdK5aiaiDyeFTywgtEQjVXAd",
+      "name": "USDC-BSC",
+      "symbol": "USDC-BSC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "USDfusjF3KpdZkBEUNDgWG5z4WAJY8CSsDyiiTjFX3R": {
+      "mint": "USDfusjF3KpdZkBEUNDgWG5z4WAJY8CSsDyiiTjFX3R",
+      "name": "USDC-TRC20",
+      "symbol": "USDC-TRC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "GDgrXAsNbgezmUzYBUN8b7MW2qV9tkXAmmV93T4kLY7w": {
+      "mint": "GDgrXAsNbgezmUzYBUN8b7MW2qV9tkXAmmV93T4kLY7w",
+      "name": "USDC-ERC20",
+      "symbol": "USDC-ERC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "75ZTNHej96mTQVUitQymcnBuuxtqivTqn7jQYMxfa9vb": {
+      "mint": "75ZTNHej96mTQVUitQymcnBuuxtqivTqn7jQYMxfa9vb",
+      "name": "USDC-TRC20",
+      "symbol": "USDC-TRC20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "HGF2yKFCwVmn5pXqp9xUfieFfsNMT26ponQ7c2vMh4BD": {
+      "mint": "HGF2yKFCwVmn5pXqp9xUfieFfsNMT26ponQ7c2vMh4BD",
+      "name": "USDC-TON",
+      "symbol": "USDC-TON",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "7fQYrJUX5MhJPktGsrLfy9LGRABJjWYimzfVme4odBHK": {
+      "mint": "7fQYrJUX5MhJPktGsrLfy9LGRABJjWYimzfVme4odBHK",
+      "name": "USDC-BEP20",
+      "symbol": "USDC-BEP20",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "FBeyAjnTUFbkwEwGSUBJngoSp6r3Re5QZFhsngHvRDTr": {
+      "mint": "FBeyAjnTUFbkwEwGSUBJngoSp6r3Re5QZFhsngHvRDTr",
+      "name": "USDC-SOL",
+      "symbol": "USDC-SOL",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj": {
+      "mint": "AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj",
+      "name": "Syrup USDC",
+      "symbol": "syrupUSDC",
+      "isVerified": true,
+      "tags": [
+       "community-assist",
+       "verified",
+       "yb"
+      ],
+      "receiptId": "jup-1"
+     },
+     "G557w7eM3TzJ8aQtWfKzDe5DrfYRWh65NRtZJ8EuAcJv": {
+      "mint": "G557w7eM3TzJ8aQtWfKzDe5DrfYRWh65NRtZJ8EuAcJv",
+      "name": "SOL-USDC",
+      "symbol": "SOL-USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": {
+      "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "name": "USD Coin",
+      "symbol": "USDC",
+      "isVerified": true,
+      "tags": [
+       "moonshot-verified",
+       "strict",
+       "verified",
+       "stable",
+       "community"
+      ],
+      "receiptId": "jup-1"
+     },
+     "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw": {
+      "mint": "59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw",
+      "name": "PayFi Strategy Token USDC",
+      "symbol": "PST",
+      "isVerified": true,
+      "tags": [
+       "community-assist",
+       "verified",
+       "yb"
+      ],
+      "receiptId": "jup-1"
+     },
+     "GaF47JdgRsM2jXikjjRSbHiQLZ7mGfVapBPkehXCjXtZ": {
+      "mint": "GaF47JdgRsM2jXikjjRSbHiQLZ7mGfVapBPkehXCjXtZ",
+      "name": "SOL-USDC",
+      "symbol": "SOL-USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "BgpHTWWykVhTJ42Rw4AdYdZ7BW9gAF5KXKEz4fU6EWcC": {
+      "mint": "BgpHTWWykVhTJ42Rw4AdYdZ7BW9gAF5KXKEz4fU6EWcC",
+      "name": "TRC20-USDC",
+      "symbol": "TRC20-USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "So11111111111111111111111111111111111111112": {
+      "mint": "So11111111111111111111111111111111111111112",
+      "name": "Wrapped SOL",
+      "symbol": "SOL",
+      "isVerified": true,
+      "tags": [
+       "community",
+       "moonshot-verified",
+       "strict",
+       "verified",
+       "major"
+      ],
+      "receiptId": "jup-1"
+     },
+     "G8KhLpeBPRhM6tMroEVC72H4Fv23KtwYzU1LZK6YE4rR": {
+      "mint": "G8KhLpeBPRhM6tMroEVC72H4Fv23KtwYzU1LZK6YE4rR",
+      "name": "USDC",
+      "symbol": "ERC20-USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn": {
+      "mint": "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      "name": "Pump",
+      "symbol": "PUMP",
+      "isVerified": true,
+      "tags": [
+       "community-assist",
+       "moonshot-verified",
+       "token-2022",
+       "verified",
+       "defi"
+      ],
+      "receiptId": "jup-1"
+     },
+     "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij": {
+      "mint": "cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij",
+      "name": "Coinbase Wrapped BTC",
+      "symbol": "cbBTC",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "community",
+       "moonshot-verified"
+      ],
+      "receiptId": "jup-1"
+     },
+     "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB": {
+      "mint": "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB",
+      "name": "World Liberty Financial USD",
+      "symbol": "USD1",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "stable",
+       "community-assist"
+      ],
+      "receiptId": "jup-1"
+     },
+     "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS": {
+      "mint": "A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS",
+      "name": "Zcash",
+      "symbol": "ZEC",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "moonshot-verified"
+      ],
+      "receiptId": "jup-1"
+     },
+     "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": {
+      "mint": "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo",
+      "name": "PayPal USD",
+      "symbol": "PYUSD",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "stable",
+       "moonshot-verified",
+       "community",
+       "strict",
+       "token-2022"
+      ],
+      "receiptId": "jup-1"
+     },
+     "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1": {
+      "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "name": "Circle xStock",
+      "symbol": "CRCLx",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "xstocks",
+       "stocks",
+       "rwa",
+       "moonshot-verified",
+       "token-2022"
+      ],
+      "receiptId": "jup-1"
+     },
+     "FwbuVha8zZxY6mnvFKcbPquL4ni5TWin9pGHTFtB74FY": {
+      "mint": "FwbuVha8zZxY6mnvFKcbPquL4ni5TWin9pGHTFtB74FY",
+      "name": "USDC Token",
+      "symbol": "USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": {
+      "mint": "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB",
+      "name": "USDT",
+      "symbol": "USDT",
+      "isVerified": true,
+      "tags": [
+       "community",
+       "moonshot-verified",
+       "strict",
+       "verified",
+       "stable"
+      ],
+      "receiptId": "jup-1"
+     },
+     "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH": {
+      "mint": "2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH",
+      "name": "Global Dollar",
+      "symbol": "USDG",
+      "isVerified": true,
+      "tags": [
+       "community",
+       "token-2022",
+       "verified",
+       "stable"
+      ],
+      "receiptId": "jup-1"
+     },
+     "HiL2zBz5BFoGF5y4J9dbq5HmmATAp2j9mJQkYi6iTACR": {
+      "mint": "HiL2zBz5BFoGF5y4J9dbq5HmmATAp2j9mJQkYi6iTACR",
+      "name": "American Crypto Reserve",
+      "symbol": "ACR",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN": {
+      "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "name": "OFFICIAL TRUMP",
+      "symbol": "TRUMP",
+      "isVerified": true,
+      "tags": [
+       "meme",
+       "birdeye-trending",
+       "community",
+       "moonshot-verified",
+       "verified"
+      ],
+      "receiptId": "jup-1"
+     },
+     "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R": {
+      "mint": "4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R",
+      "name": "Raydium",
+      "symbol": "RAY",
+      "isVerified": true,
+      "tags": [
+       "defi",
+       "birdeye-trending",
+       "community",
+       "strict",
+       "verified"
+      ],
+      "receiptId": "jup-1"
+     },
+     "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu": {
+      "mint": "72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu",
+      "name": "USDGO",
+      "symbol": "USDGO",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "token-2022"
+      ],
+      "receiptId": "jup-1"
+     },
+     "HmQttuEy8HNbhtyf6dGNHSMN43hdwsEQUMgGwGcBx9Mm": {
+      "mint": "HmQttuEy8HNbhtyf6dGNHSMN43hdwsEQUMgGwGcBx9Mm",
+      "name": "XMR",
+      "symbol": "MONERO",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG": {
+      "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+      "name": "Moonbirds",
+      "symbol": "BIRB",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "moonshot-verified",
+       "meme"
+      ],
+      "receiptId": "jup-1"
+     },
+     "9GV3oZL4p5uGFhtSxS4JsyP64Dqvw4ZuvzgX7FzJ7eTD": {
+      "mint": "9GV3oZL4p5uGFhtSxS4JsyP64Dqvw4ZuvzgX7FzJ7eTD",
+      "name": "Blockchain USD",
+      "symbol": "USDB",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "FtvmrvjrFU3cmt9joGWZnxYRbZZBjED5QkPwLYJj3ZhA": {
+      "mint": "FtvmrvjrFU3cmt9joGWZnxYRbZZBjED5QkPwLYJj3ZhA",
+      "name": "USDC-SOL",
+      "symbol": "USDC-SOL",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "GSq3FTprtdYixyi8VjyoFNQqAsEdmKqc2DFNv98Gjh46": {
+      "mint": "GSq3FTprtdYixyi8VjyoFNQqAsEdmKqc2DFNv98Gjh46",
+      "name": "USDC-SOL",
+      "symbol": "USDC-SOL",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "JAJcMpe5wHjY6JF3vU8AivVKz4K1r4etVpTL34FSJXon": {
+      "mint": "JAJcMpe5wHjY6JF3vU8AivVKz4K1r4etVpTL34FSJXon",
+      "name": "SOL-USDC",
+      "symbol": "SOL-USDC",
+      "isVerified": false,
+      "tags": [
+       "unknown"
+      ],
+      "receiptId": "jup-1"
+     },
+     "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb": {
+      "mint": "SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb",
+      "name": "SpaceX - Backpack Securities",
+      "symbol": "SPCX",
+      "isVerified": true,
+      "tags": [
+       "token-2022",
+       "verified",
+       "stocks",
+       "rwa",
+       "backpack"
+      ],
+      "receiptId": "jup-2"
+     },
+     "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS": {
+      "mint": "KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS",
+      "name": "Kamino",
+      "symbol": "KMNO",
+      "isVerified": true,
+      "tags": [
+       "birdeye-trending",
+       "community",
+       "strict",
+       "verified",
+       "defi"
+      ],
+      "receiptId": "jup-2"
+     },
+     "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g": {
+      "mint": "98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g",
+      "name": "HYPE",
+      "symbol": "HYPE",
+      "isVerified": true,
+      "tags": [
+       "defi",
+       "verified",
+       "moonshot-verified"
+      ],
+      "receiptId": "jup-2"
+     },
+     "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD": {
+      "mint": "JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "name": "Jupiter USD",
+      "symbol": "JupUSD",
+      "isVerified": true,
+      "tags": [
+       "verified",
+       "stable",
+       "moonshot-verified"
+      ],
+      "receiptId": "jup-2"
+     }
+    },
+    "receipts": [
+     {
+      "id": "jup-1",
+      "label": "src.jup",
+      "url": "https://lite-api.jup.ag/tokens/v2/search?query=USDC2yom19PGXYCNYSbj7K5je9shQLQ7wfDkcdXyqeB,Htgg8GCZV3xh8UfYxAgcDQs6kWogX34xdFjB6kY4ruNV,59MXhaEAzfHfjZKtcXVPTKkks5hJheLjHrU56veFuJ7q,3isagKuxts11TR6uXdrrvTdw7RX9YkAr1GSccuuEo8BJ,RF5QFRL8AjD9vbCD5PbV1gJWkyBh2a6CoZPyfNNJQup,USLFuRVcNUGfFhAJDe87PjSvojaR1dU4DSNDAZ3rvAV,USDmfBdUgrKiGNxaEcUEdK5aiaiDyeFTywgtEQjVXAd,USDfusjF3KpdZkBEUNDgWG5z4WAJY8CSsDyiiTjFX3R,GDgrXAsNbgezmUzYBUN8b7MW2qV9tkXAmmV93T4kLY7w,75ZTNHej96mTQVUitQymcnBuuxtqivTqn7jQYMxfa9vb,HGF2yKFCwVmn5pXqp9xUfieFfsNMT26ponQ7c2vMh4BD,7fQYrJUX5MhJPktGsrLfy9LGRABJjWYimzfVme4odBHK,FBeyAjnTUFbkwEwGSUBJngoSp6r3Re5QZFhsngHvRDTr,AvZZF1YaZDziPY2RCK4oJrRVrbN3mTD9NL24hPeaZeUj,G557w7eM3TzJ8aQtWfKzDe5DrfYRWh65NRtZJ8EuAcJv,EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v,59obFNBzyTBGowrkif5uK7ojS58vsuWz3ZCvg6tfZAGw,JAJcMpe5wHjY6JF3vU8AivVKz4K1r4etVpTL34FSJXon,GaF47JdgRsM2jXikjjRSbHiQLZ7mGfVapBPkehXCjXtZ,BgpHTWWykVhTJ42Rw4AdYdZ7BW9gAF5KXKEz4fU6EWcC,So11111111111111111111111111111111111111112,G8KhLpeBPRhM6tMroEVC72H4Fv23KtwYzU1LZK6YE4rR,pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn,cbbtcf3aa214zXHbiAZQwf4122FBYbraNdFqgw4iMij,USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB,A7bdiYdS5GjqGFtxf17ppRHtDKPkkRqbKtR27dxvQXaS,9GV3oZL4p5uGFhtSxS4JsyP64Dqvw4ZuvzgX7FzJ7eTD,2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo,XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1,GSq3FTprtdYixyi8VjyoFNQqAsEdmKqc2DFNv98Gjh46,FtvmrvjrFU3cmt9joGWZnxYRbZZBjED5QkPwLYJj3ZhA,FwbuVha8zZxY6mnvFKcbPquL4ni5TWin9pGHTFtB74FY,Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB,2u1tszSeqZ3qBWF3uNGPFc8TzMk2tdiwknnRMWGWjGWH,HiL2zBz5BFoGF5y4J9dbq5HmmATAp2j9mJQkYi6iTACR,6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN,4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R,72puLt71H93Z9CzHuBRTwFpL4TG3WZUhnoCC7p8gxigu,HmQttuEy8HNbhtyf6dGNHSMN43hdwsEQUMgGwGcBx9Mm,G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+      "fetchedAt": "2026-12-06T12:07:38.580Z",
+      "mode": "live"
+     },
+     {
+      "id": "jup-2",
+      "label": "src.jup",
+      "url": "https://lite-api.jup.ag/tokens/v2/search?query=SPCXxcqXj6e5dJDVNovHN8744zkbhM2bYudU45BimGb,KMNo3nJsBXfcpJTVhZcXLW7RmTwTt4GVFE7suUBo9sS,98sMhvDwXj1RQi5c5Mndm3vPe9cBqPrbLaufMXFNMh5g,JuprjznTrTSp2UFa3ZBUFgwdAmtZCq4MQCwysN55USD",
+      "fetchedAt": "2026-12-06T12:07:38.675Z",
+      "mode": "live"
+     }
+    ]
+   }
+  },
+  {
+   "method": "reserves",
+   "args": [],
+   "result": {
+    "byPool": {
+     "PLf4pCJFFjLZ5bdZVKxAxK5pX4RMCamC3Vmd1JRaDFD": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "Bx3nCQdHzaDZq5wf84FSvkFeMGCwg3bkM7NWM2uBUcv3": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "3LBeot8BcUMXHXga6vEvt3ZBHfgEA15hea8PNHP4q7aG": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "FvDV6BQZdQgaeMBe7mXyygEEyUVTqgw88s3KsjPcsjvW": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "ZJYDE76uc638Zt1TicwDnNn1vSjamknEY7Hu5Y5bYRk": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "2rHzy4NDndHh2RQtQV7jm1ZFTjnCViH4eX8WFdJdJcKg": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "66f7LijBHxW8N6Z7WWPWyG5GhcbmsJ9SuoZPMo9SpcTC": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "BAKDTujfLaNzThVhVAB9D7ACAQJphJrzvUkjYS4UKMfw": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "96HUG8Pcvu1ucnmcTuewEQJkPhbm514X7ZzYu5R1EWvn": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "587dgwNXFT4UP4jHcQJzR195WEiaGTyr3vNBF1ZppCXC": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "BPr49NmkxPP9EQLrH7oHWxTw8KswT7M5jGoLzB2yZ53H": {
+      "status": "not_read",
+      "why": "layout"
+     },
+     "qvGd7QebMtTdGrygHKxSszUkTbx9gcc62gntJQXeEXa": {
+      "status": "not_read",
+      "why": "layout"
+     }
+    },
+    "receipt": {
+     "id": "rpc",
+     "label": "src.rpc",
+     "url": "https://api.mainnet-beta.solana.com getMultipleAccounts",
+     "fetchedAt": "2026-12-06T12:07:38.905Z",
+     "mode": "live",
+     "note": "note.rpc",
+     "noteVars": {
+      "n": 12
+     }
+    }
+   }
+  },
+  {
+   "method": "solUsd",
+   "args": [],
+   "result": {
+    "price": 60.11,
+    "receipt": {
+     "id": "cg-sol",
+     "label": "src.cg_sol",
+     "url": "https://api.coingecko.com/api/v3/simple/price?ids=solana&vs_currencies=usd",
+     "fetchedAt": "2026-12-06T12:07:46.790Z",
+     "mode": "live"
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="100 60 840 840" fill="none">
+<title>warbeck</title>
+<style>
+  .bg { fill: #F6F2E8; }
+  .coin-fill { fill: #1C1A16; }
+  .coin-stroke { fill: none; stroke: #1C1A16; stroke-width: 40; }
+  .tell { fill: #B83A00; }
+  @media (prefers-color-scheme: dark) {
+    .bg { fill: #14120F; }
+    .coin-fill { fill: #F6F2E8; }
+    .coin-stroke { stroke: #F6F2E8; }
+  }
+</style>
+<rect class="bg" width="1000" height="1000"/>
+<circle class="coin-stroke" cx="610" cy="390" r="240"/>
+<circle class="coin-fill" cx="430" cy="570" r="260"/>
+<circle class="tell" cx="710" cy="290" r="36"/>
+</svg>

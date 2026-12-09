@@ -1,0 +1,60 @@
+{
+ "captured_at_utc": "2026-12-06T10:12:33.706Z",
+ "captured_at_wat": "2026-12-06T11:12:33",
+ "source": "https://lite-api.jup.ag/tokens/v2/search?query=XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL,5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo,Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw,ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+ "note": "Only isVerified and tags are kept. Other fields in the payload are dropped on purpose.",
+ "tokens": [
+  {
+   "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+   "name": "Anthropic xStock",
+   "symbol": "ANTx",
+   "isVerified": true,
+   "tags": [
+    "xstocks",
+    "token-2022",
+    "verified",
+    "stocks",
+    "rwa"
+   ]
+  },
+  {
+   "mint": "5Kz7Xs8iWvEZFBsyAVDVKgEzNc8KTFxE7eX2Q9jondo",
+   "name": "Anthropic (Ondo Tokenized)",
+   "symbol": "ANTon",
+   "isVerified": true,
+   "tags": [
+    "verified",
+    "stocks",
+    "rwa",
+    "ondo",
+    "token-2022"
+   ]
+  },
+  {
+   "mint": "Pren1FvFX6J3E4kXhJuCiAD5aDmGEb7qJRncwA8Lkhw",
+   "name": "Anthropic PreStocks",
+   "symbol": "ANTHROPIC",
+   "isVerified": true,
+   "tags": [
+    "stocks",
+    "rwa",
+    "prestocks",
+    "token-2022",
+    "verified"
+   ]
+  },
+  {
+   "mint": "ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe",
+   "name": "Anthropic - Backpack Securities",
+   "symbol": "ANT",
+   "isVerified": true,
+   "tags": [
+    "verified",
+    "stocks",
+    "rwa",
+    "backpack",
+    "token-2022"
+   ]
+  }
+ ]
+}

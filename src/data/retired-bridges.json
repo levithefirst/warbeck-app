@@ -1,0 +1,14 @@
+{
+  "note": "Bridges whose wrapped tokens never count as a real version, whatever CoinGecko's map says. Each entry has a source and the date it was checked. Matched against the coin name, case-insensitive, as a whole word.",
+  "bridges": [
+    {
+      "word": "sollet",
+      "name": "Sollet",
+      "status": "retired",
+      "since": "2022-11",
+      "checked": "2026-12-06",
+      "source": "https://thedefiant.io/news/cefi/solana-btc-eth-depeg",
+      "evidence": "Sollet-wrapped BTC and ETH on Solana lost their peg after FTX's bankruptcy in Nov 2022; CoinGecko still lists them as 'Wrapped Bitcoin (Sollet)' and 'Wrapped Ethereum (Sollet)'."
+    }
+  ]
+}
