@@ -19,6 +19,8 @@ import { LazyCopies } from "./LazyCopies";
 import { siteUrl } from "@/lib/config";
 import { listWords, warnLinks, warnMessage } from "@/lib/share";
 import { StillReading } from "./StillReading";
+import { RealCard } from "./RealCard";
+import { CopyVsReal, FirstCopyFor } from "./SideServer";
 import { Badge, Credit, GlossaryPopovers, Reasons, Src, SrcLink, T, Term } from "./ui";
 import { LookalikeReason, TokenName } from "./LookalikeName";
 
@@ -1565,6 +1567,7 @@ export function VerdictBody({ r, skipFocus = false }: { r: CheckOk; skipFocus?: 
   return (
     <div className="space-y-5" data-part="body">
       <GlossaryPopovers />
+      <FirstCopyFor r={r} />
       {[...r.unsure, ...(r.focus ? [r.focus] : [])].some((row) => row.reasons.some((x) => x.key === "reason.witness_down")) && (
         <p className="rounded-[12px] border-2 border-dashed border-unsure bg-unsure-tint px-3 py-2 text-sm" role="status" data-witness-down="">
           {t("reason.witness_down")}
@@ -1573,6 +1576,8 @@ export function VerdictBody({ r, skipFocus = false }: { r: CheckOk; skipFocus?: 
       {!skipFocus && r.pasted && <PastedLine p={r.pasted} name={r.asset.asset.name} />}
       {!skipFocus && <FocusSection r={r} />}
       <AddressLineup r={r} />
+      <RealCard r={r} />
+      <CopyVsReal r={r} />
       <CountBlock r={r} />
       <WhereItTrades r={r} />
       <WhatYouCanGet r={r} />

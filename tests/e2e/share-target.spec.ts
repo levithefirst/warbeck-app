@@ -5,7 +5,7 @@ test("manifest has share_target, and /?q=%24QRL opens the QRL verdict", async ({
   const res = await request.get("/manifest.webmanifest");
   expect(res.status()).toBe(200);
   const m = await res.json();
-  expect(m.share_target).toMatchObject({ action: "/", method: "GET", params: { text: "q", url: "url" } });
+  expect(m.share_target).toMatchObject({ action: "/paste", method: "GET", params: { text: "text", url: "url" } });
   await page.goto("/");
   expect(await page.locator('link[rel="manifest"]').getAttribute("href")).toContain("manifest.webmanifest");
   await page.goto("/?q=%24QRL");

@@ -1,0 +1,53 @@
+/**
+ * Strings for the add-on features (wallet clean-up, /new, the Telegram bot), kept in their own file and
+ * spread into the main dictionary. Same rules: plain words, first person singular, no hype.
+ */
+export const extras = {
+  // wallet clean-up
+  "src.jup_quote": "Jupiter swap quote to USDC (a price check, nothing is sent)",
+  "cleanup.heading": "Clean-up",
+  "cleanup.summary": "You hold {count} {n:copy|copies}. They claim {claimed} but would sell for about {sell}.",
+  "cleanup.summary_none": "You hold {count} {n:copy|copies}. I could not price {n:it|them}, so I cannot say what {n:it|they} would sell for.",
+  "cleanup.unpriced": "{n} {n:copy|copies} could not be priced or quoted, so {n:it is|they are} left out of those totals.",
+  "cleanup.capped": "I quoted your {cap} biggest copies. {n} more {n:is|are} not quoted.",
+  "cleanup.note": "A quote is a price right now for this amount, not a promise. I only read it. Nothing is signed or sent.",
+  "cleanup.claims": "Claims to be worth {usd} at its pool price.",
+  "cleanup.claims_none": "I read no pool price for it, so I do not know what it claims.",
+  "cleanup.sells": "Selling it would really get about {usd} in USDC.",
+  "cleanup.sells_none": "Jupiter finds no way to sell it for USDC. That means $0.",
+  "cleanup.sells_error": "I could not get a Jupiter quote for it. Try again in a minute.",
+  "cleanup.sells_replay": "The replay has no recorded quote for this one. Switch to live data to see it.",
+  "cleanup.sells_no_amount": "I could not read how much you hold, so I did not ask for a quote.",
+  "cleanup.instead": "Get the real {asset} instead",
+  "cleanup.cg_page": "{asset} on CoinGecko",
+  "cleanup.real_mint": "Its real Solana mint: {mint}",
+  "cleanup.real_not_on_solana": "The real {asset} is not on Solana, so there is no real Solana mint to buy. CoinGecko lists where it does live.",
+  // /new
+  "site.nav_new": "New copies",
+  "src.gt_new": "GeckoTerminal newest Solana pools",
+  "new.title": "Copies born today",
+  "new.lede": "New Solana tokens that borrow the name or ticker of a famous coin or stock, each with my verdict.",
+  "new.reach": "I read the {read} newest pools. {within} {within:was|were} opened in the last 24 hours, back to {hours} {hours:hour|hours} ago. Solana opens far more pools than the data source lets me page through, so this is not every one.",
+  "new.reach_all": "I read the {read} newest pools, back to {hours} {hours:hour|hours} ago, so this covers the full last 24 hours.",
+  "new.found": "{n} of them {n:uses|use} a famous name.",
+  "new.read_at": "Read at {time} UTC. The page is kept for up to 10 minutes before it reads again.",
+  "new.none": "None of the pools I read uses a famous name right now.",
+  "new.age": "{age} old",
+  "new.age_min": "{n} min",
+  "new.age_hour": "{n} h",
+  "new.liq": "Liquidity {usd}",
+  "new.liq_none": "Liquidity not read",
+  "new.for": "Borrows the name of {asset}",
+  "new.open": "Full result",
+  "new.pool": "Pool on GeckoTerminal",
+  "new.sol_note": "A verdict says if a token is the real one. It does not say if it is safe or a good buy.",
+  "new.unavailable": "I could not read the newest pools just now. GeckoTerminal did not answer. Try again in a few minutes.",
+  "new.replay": "No recorded list of new pools is available in replay mode.",
+  // Telegram bot
+  "tg.start": "Hi, I'm Warbeck. Send me the name of a coin or stock, or a Solana mint address, and I'll tell you if it's the real one: Real, Copy or Not sure.",
+  "tg.usage": "Send a name or a mint, like /check Tesla. You can also just type it.",
+  "tg.too_long": "That is too long. Send the name of a coin or stock, or paste a mint address.",
+  "tg.no_match": "Not sure. I could not match that to a coin, a stock or a token. Try its full name, or paste its mint address.",
+  "tg.full": "Full result: {url}",
+  "tg.footer": "I only tell you if it's the real one. I can't say if it's safe or a good buy.",
+} as const;

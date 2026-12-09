@@ -126,7 +126,7 @@ const DYNAMIC = new Set([
   "banner.fallback_error", "warn.copy", "warn.real", "warn.unsure", "warn.other", "share.busiest", "share.busiest_liq",
   "share.when_replay", "share.when_live", "note.coins_count", "note.gt_page", "note.rpc", "note.rpc_method", "note.replay_file", "note.replay_coins",
   "note.replay_gt_search", "note.replay_lookup", "note.replay_other_capture_info", "note.replay_other_capture", "footer.data_by",
-  "credit.short", "truth.holders", "truth.holders_few", "biggest.line", "biggest.line_unread",
+  "credit.short", "real.quote_match", "real.quote_differs", "ext.transfer_fee", "ext.t22_has", "truth.holders", "truth.holders_few", "biggest.line", "biggest.line_unread",
 ]);
 
 describe("round 4 item 1: every template var has a value at its call sites", () => {

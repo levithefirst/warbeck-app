@@ -26,6 +26,18 @@ Two more checks sit next to the search:
 - **Did I buy the real one?** Paste a transaction signature (or a Solscan link to one) at `/tx/{signature}`. I read the transaction from Solana RPC, find the token the buyer received, and run the same real-or-copy check on that mint.
 - **Wallet check.** Paste a wallet address at `/wallet/{address}`. I read the wallet's token accounts from Solana RPC and mark each holding Real, Copy or Not sure, so you can see if anything you hold borrows a famous name.
 
+## New features
+
+- **The real address on a Copy** shows the real coin's full Solana address, with the first and last 4 characters in bold, plus a copy button, Solscan and Jupiter links. A read-only Jupiter quote line says which address a swap would hand you. Warbeck never trades or signs.
+- **Fake-address catcher.** An address that starts and ends like a listed coin's real one, but has a different middle, gets a plain warning that shows both addresses.
+- **Copy next to the real coin.** Price, market cap, the pool money charts show versus what is really in the pool, first pool date, mint and freeze authority, the Token-2022 line, and what selling 100 dollars of it would get back, from a Jupiter quote.
+- **First-copy explainer.** Three plain steps the first time someone gets a Copy, remembered as dismissed in the browser.
+- **Paste a whole post** (`/paste`). Paste an X post or Telegram message, or share it from a phone, and up to 5 tickers, addresses and token links in it are checked.
+- **Wallet clean-up** (`/wallet/{address}`). For copies you hold: what they claim to be worth, what selling them would really get (one read-only Jupiter quote, top 10 holdings), and the real one to get instead. No signing and no wallet connect.
+- **New copies** (`/new`). Solana pools from the last day whose token borrows a famous name, each with its verdict. It is kept 10 minutes on request, with no cron and no polling, and it says how far back it read.
+- **Telegram bot** (@warbeckbot, webhook only at `/api/telegram`). `/check NAME_OR_MINT` or plain text gets Real, Copy or Not sure, one line of why, and a link to the full result. It needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET`; run `node scripts/telegram-setup.mjs` once.
+- **Lookalike names.** Hidden characters, letters from other alphabets, full-width letters, swapped digits and added accents are marked in the name, with a plain reason line.
+
 ## How it works in 5 steps
 
 1. **Find the real asset.** Your text (name, ticker or cashtag, a Solana mint or pool address, an EVM contract address, or a pump.fun, DexScreener, Jupiter, Birdeye, GMGN, Photon, Axiom or Solscan link) is matched against CoinGecko's coin map and its stocks and real-world assets list. No match means no verdict, with close spellings to tap.

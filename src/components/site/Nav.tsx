@@ -13,6 +13,7 @@ export function Nav({ home }: { home: boolean }) {
     [`${base}#how`, t("site.nav_how")],
     [`${base}#examples`, t("site.nav_examples")],
     [`${base}#sources`, t("site.nav_sources")],
+    ["/new", t("site.nav_new")],
     ["https://warbeck-docs.vercel.app", t("site.nav_docs")],
   ];
   return (

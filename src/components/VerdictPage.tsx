@@ -5,6 +5,7 @@ import { resolveMode } from "@/lib/mode";
 import { startCheck, type Job } from "@/lib/snapshot";
 import type { SnapshotId } from "@/lib/sources/replay";
 import { Banner, CheckView, ExampleLine, MintLead, MoneyCard, VerdictBody, VerdictHeader } from "./CheckView";
+import { PoisonAlert } from "./RealCard";
 import { HeaderSkeleton, Progress, type Step } from "./Progress";
 import { Shell } from "./Shell";
 import { HomeSections } from "./site/HomeSections";
@@ -128,6 +129,7 @@ export async function VerdictPage({ query, sp, home = false }: { query: string; 
         after={home ? <HomeSections mode={mode} /> : null}
       >
         {home && <ExampleLine r={quick} />}
+        {!home && <PoisonAlert query={query} />}
         <CheckView r={quick} nested={home} />
       </Shell>
     );
@@ -150,6 +152,7 @@ export async function VerdictPage({ query, sp, home = false }: { query: string; 
           <ExamplePart job={job} />
         </Suspense>
       )}
+      {!home && <PoisonAlert query={query} />}
       <Suspense key={runKey} fallback={<Starting runKey={runKey} />}>
         <LeadPart job={job} runKey={runKey} nested={home} />
       </Suspense>

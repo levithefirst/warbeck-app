@@ -27,6 +27,9 @@ export interface Holding {
   mint: string;
   amount: number;
   program: "spl" | "token-2022";
+  /** the whole-unit amount as the chain holds it, and the token's decimals (for a sell quote) */
+  raw?: string;
+  decimals?: number;
 }
 
 export interface TokenFacts {
@@ -52,12 +55,15 @@ export interface WalletRow {
   amount: number;
   valueUsd: number | null;
   verdict: Verdict | null;
-  asset: { id: string; name: string } | null;
+  asset: { id: string; name: string; kind?: "coin" | "rwa" } | null;
   /** the real asset's own Solana mint, or null when it is not on Solana */
   realMint: string | null;
   reasons: Reason[];
   /** receipt of the name and price */
   src: string | null;
+  /** the held amount in the token's smallest unit, and its decimals (kept for the sell quote) */
+  raw?: string;
+  decimals?: number;
 }
 
 export type WalletResult =
@@ -95,7 +101,7 @@ export function holdingsOf(list: ParsedTokenAccount[], program: Holding["program
     const i = a.account?.data?.parsed?.info;
     if (!i) continue;
     const amt = Number(i.tokenAmount.uiAmountString ?? Number(i.tokenAmount.amount) / 10 ** i.tokenAmount.decimals);
-    if (amt > 0) out.push({ mint: i.mint, amount: amt, program });
+    if (amt > 0) out.push({ mint: i.mint, amount: amt, program, raw: i.tokenAmount.amount, decimals: i.tokenAmount.decimals });
   }
   return out;
 }
@@ -260,10 +266,12 @@ export async function walletCheck(address: string, src: DataSource, reads: Walle
         amount: p.hold.amount,
         valueUsd: p.price != null ? p.price * p.hold.amount : null,
         verdict: c.verdict,
-        asset: { id: asset.id, name: asset.name },
+        asset: { id: asset.id, name: asset.name, kind: asset.kind },
         realMint: family.find((f) => f.self)?.mint ?? null,
         reasons: c.reasons,
         src: p.mapped ? coinsR.id : multiSrc,
+        raw: p.hold.raw,
+        decimals: p.hold.decimals,
       };
       if (c.bucket === "real") real.push(row);
       else if (c.bucket === "copy") copies.push(row);

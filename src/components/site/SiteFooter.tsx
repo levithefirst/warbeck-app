@@ -12,7 +12,7 @@ import { Credit, GT_URL } from "../ui";
 export function SiteFooter({ mode, snapshot, toggle, home }: { mode: "live" | "replay"; snapshot: string; toggle: boolean; home: boolean }) {
   const base = home ? "" : "/";
   const cols: Array<[string, Array<[string, string, boolean?]>]> = [
-    [t("site.footer_product"), [[`${base}#how`, t("site.nav_how")], [`${base}#examples`, t("site.nav_examples")], [`${base}#safety`, t("site.footer_safety")]]],
+    [t("site.footer_product"), [[`${base}#how`, t("site.nav_how")], [`${base}#examples`, t("site.nav_examples")], ["/new", t("site.nav_new")], [`${base}#safety`, t("site.footer_safety")]]],
     [t("site.footer_evidence"), [[`${base}#sources`, t("site.nav_sources")], ["#no-claim", t("site.limits")]]],
     [
       t("site.footer_resources"),

@@ -5,6 +5,7 @@ import { WalletView } from "@/components/WalletView";
 import { isSolanaAddress } from "@/lib/input";
 import { resolveMode } from "@/lib/mode";
 import { sourceFor } from "@/lib/snapshot";
+import { cleanupFor } from "@/lib/extras/cleanup";
 import { LiveWalletReads, ReplayWalletReads, walletCheck } from "@/lib/wallet";
 
 type Props = { params: Promise<{ addr: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
@@ -21,9 +22,11 @@ export default async function WalletPage({ params, searchParams }: Props) {
   if (!isSolanaAddress(addr)) notFound();
   const { mode, snapshot } = await resolveMode(await searchParams);
   const r = await walletCheck(addr, await sourceFor({ mode, snapshot }), mode === "replay" ? new ReplayWalletReads() : new LiveWalletReads());
+  // what each copy would really sell for: top 10 only, one Jupiter quote each, read only
+  const cleanup = r.kind === "wallet" && r.copies.length ? await cleanupFor(r) : undefined;
   return (
     <Shell query={addr} mode={mode} snapshot={snapshot}>
-      <WalletView r={r} />
+      <WalletView r={r} cleanup={cleanup} />
     </Shell>
   );
 }

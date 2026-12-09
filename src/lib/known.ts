@@ -4,7 +4,7 @@ import { exactMatches, looseMatches } from "./match";
 import { coinIndex } from "./sources/coin-index";
 
 /** Single-segment paths that are routes, not searches. */
-const ROUTES = new Set(["", "api", "tx", "wallet", "card", "opengraph-image", "twitter-image", "icon", "apple-icon", "manifest", "sitemap", "robots"]);
+const ROUTES = new Set(["", "api", "tx", "wallet", "paste", "new", "card", "opengraph-image", "twitter-image", "icon", "apple-icon", "manifest", "sitemap", "robots"]);
 
 /**
  * R3-S5: a page path that names nothing gets HTTP 404 before the page streams (a streamed page always starts 200).

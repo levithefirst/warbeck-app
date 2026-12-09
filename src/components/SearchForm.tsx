@@ -148,6 +148,11 @@ export function SearchForm({ initial, tryList, variant = "compact" }: { initial:
               {t("search.try_mint")}
             </button>
           )}
+          {first && (
+            <a className="t-body-s inline-flex min-h-11 items-center rounded-full bg-surface px-4 text-ink transition-colors duration-150 hover:bg-surface-2 sm:min-h-9" href="/paste" data-chip="paste">
+              {t("search.try_paste")}
+            </a>
+          )}
         </div>
       )}
     </form>
