@@ -49,3 +49,6 @@ A verdict card, not a trade: `disabled: true`, nothing to sign, and `POST` answe
 | `/{ticker}/opengraph-image` | The share card |
 | `/tx/{signature}` | Did I buy the real one? |
 | `/wallet/{address}` | Wallet check |
+| `/paste` | Paste a whole post or message |
+| `/new` | New copies: newest Solana tokens borrowing a famous name |
+| `POST /api/telegram` | Telegram webhook for @warbeckbot (needs the secret header) |

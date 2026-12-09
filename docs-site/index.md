@@ -41,7 +41,9 @@ titleTemplate: false
     <li><a href="/guide/check-a-buy-or-wallet"><span class="n">03</span><span class="t">A buy you already made</span><span class="d">Paste the transaction. Find out if you got the real one.</span><span class="ar">→</span></a></li>
     <li><a href="/guide/check-a-buy-or-wallet#check-your-wallet"><span class="n">04</span><span class="t">Your wallet</span><span class="d">See which of your tokens copy a famous asset.</span><span class="ar">→</span></a></li>
     <li><a href="/guide/tokenized-stocks"><span class="n">05</span><span class="t">A stock on Solana</span><span class="d">Tesla, Anthropic and other companies: which tokens CoinGecko maps, and which only borrow the name.</span><span class="ar">→</span></a></li>
-    <li><a href="/dev/api"><span class="n">06</span><span class="t">From code</span><span class="d">The same answer as JSON, read-only, no key.</span><span class="ar">→</span></a></li>
+    <li><a href="/guide/paste-a-post"><span class="n">06</span><span class="t">A whole post or message</span><span class="d">Paste an X post or Telegram message, and every ticker and address in it gets a verdict.</span><span class="ar">→</span></a></li>
+    <li><a href="/guide/new-copies"><span class="n">07</span><span class="t">Copies born today</span><span class="d">The newest Solana tokens borrowing a famous name, each with its verdict.</span><span class="ar">→</span></a></li>
+    <li><a href="/dev/api"><span class="n">08</span><span class="t">From code</span><span class="d">The same answer as JSON, read-only, no key.</span><span class="ar">→</span></a></li>
   </ol>
 </section>
 

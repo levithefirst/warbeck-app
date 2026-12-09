@@ -28,6 +28,14 @@ No. The wallet check only reads public token accounts from an address you paste.
 
 Yes, in one case: a bridge CoinGecko hasn't listed yet can show as Copy or Not sure until CoinGecko maps it. See [Known limits](/concepts/limits).
 
+## A fake address has the same first and last 4 characters as the real one. Will Warbeck catch it?
+
+Yes. If a pasted address starts and ends like a listed coin's real Solana address but the middle is different, you get a red alert that shows both addresses. See [The real address, and fake addresses](/guide/real-address#fake-address-catcher).
+
+## Can I check a whole post or a Telegram message?
+
+Yes. Paste it at [/paste](/guide/paste-a-post), or share it to Warbeck from your phone, and up to 5 tickers, addresses and token links in it are checked. You can also send `/check` and a name or mint to [@warbeckbot](https://t.me/warbeckbot).
+
 ## Why the name Warbeck?
 
 Perkin Warbeck was the 1490s pretender who fooled Europe's courts as a lost English prince. Copies on Solana do the same with famous names.

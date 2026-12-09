@@ -29,6 +29,18 @@ Right under the verdict is the real thing: its CoinGecko rank and price, which c
 
 If Warbeck can't find what you typed, it shows close spellings to tap, like "Did you mean Tesla?". If what you typed is the start of a much better-ranked coin, it offers that too. It never gives a verdict for a name it couldn't match.
 
+## Lookalike names
+
+Some copies spell a famous name with a trick: a hidden character, a letter from another alphabet that looks Latin, a full-width or styled letter, a swapped digit like **S0lana**, a capital I in place of an l, "rn" posing as "m", or an added accent. On a Copy, Warbeck highlights that character right in the name or ticker and says what it is in plain words, like:
+
+> This name hides 1 lookalike letter: the '0' in 'S0lana' is a digit standing in for 'o'.
+
+This is kept separate from **"Did you mean"**, which helps when you mistyped a search.
+
+## On a Copy result
+
+A Copy result also shows [the real address](/guide/real-address), the [fake-address catcher](/guide/real-address#fake-address-catcher), [the copy next to the real coin](/guide/copy-next-to-the-real-coin), and a short [first-copy explainer](/guide/copy-next-to-the-real-coin#first-time-seeing-a-copy) the first time.
+
 ## Receipts
 
 Tap any number to see the read it came from: the endpoint, the time, or the file in a replay. The tests fail if a number renders without a source.

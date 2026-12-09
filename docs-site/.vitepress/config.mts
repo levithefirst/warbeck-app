@@ -39,6 +39,11 @@ export default defineConfig({
         { text: 'Reading a result', link: '/guide/reading-a-result' },
         { text: 'Did I buy the real one?', link: '/guide/check-a-buy-or-wallet' },
         { text: 'Tokenized stocks', link: '/guide/tokenized-stocks' },
+        { text: 'The real address, and fake addresses', link: '/guide/real-address' },
+        { text: 'Copy next to the real coin', link: '/guide/copy-next-to-the-real-coin' },
+        { text: 'Paste a whole post', link: '/guide/paste-a-post' },
+        { text: 'New copies', link: '/guide/new-copies' },
+        { text: 'Telegram bot', link: '/guide/telegram-bot' },
         { text: 'Warn a friend', link: '/guide/warn-a-friend' },
       ]},
       { text: 'How it works', items: [

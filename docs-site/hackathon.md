@@ -8,6 +8,7 @@ It's a new project, started on 5 Dec 2026 for this hackathon.
 
 - **Live app:** [warbeck.vercel.app](https://warbeck.vercel.app)
 - **Source:** [github.com/levithefirst/warbeck-app](https://github.com/levithefirst/warbeck-app)
+- **Telegram bot:** [t.me/warbeckbot](https://t.me/warbeckbot)
 - **Builder:** [@levithefirst](https://x.com/levithefirst) on X
 
 ## Built with
