@@ -10,7 +10,7 @@ One search tells me where the real asset lives, which Solana tokens CoinGecko ma
 
 - **Live:** https://warbeck.vercel.app
 - **Docs:** https://warbeck-docs.vercel.app (how a check works, reading a result, API; source in [docs-site/](docs-site))
-- **Video (3 min):** VIDEO_LINK <!-- replace VIDEO_LINK with the video URL before submitting -->
+- **Video (3 min):** https://youtu.be/jx-wapYQae4
 - **Run it:** Node 22 LTS (20.9 to 22), then `pnpm i && pnpm dev:replay` and open http://localhost:3000. No .env, no key, no wallet.
 
 QRL is the clearest case. CoinGecko lists no Solana mint for QRL, so every Solana token using its name is a copy, the oldest and the biggest included. The recorded read of 5 Dec 2026, 14:43 WAT found at least 74 copies; the number moves with every live read, and the page always says when it read. You can check the core fact yourself with no key: `curl -s "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" | grep -o '"platforms":{[^}]*}'` prints `"platforms":{"":""}`.
