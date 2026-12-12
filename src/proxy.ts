@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { isSolanaAddress, txSignature } from "@/lib/input";
 import { isUnknownName } from "@/lib/known";
 import { INPUT_MAX, inputTooLong } from "@/lib/limits";
+import { en } from "@/i18n/en";
 
 /**
  * Input cap: a name or ticker longer than INPUT_MAX characters (a pasted link or transaction signature may be
@@ -27,7 +28,7 @@ export function proxy(request: NextRequest) {
     const page = url.pathname.match(/^\/([^/]+)$/)?.[1];
     // /tx/{not a signature} and /wallet/{not an address}: a real 404 that shows the plain "not valid" words
     const bad = badPath(url.pathname);
-    if (bad && (request.method === "GET" || request.method === "HEAD")) return NextResponse.rewrite(new URL(`/bad/${bad}`, url), { status: 404 });
+    if (bad && (request.method === "GET" || request.method === "HEAD")) return badInputResponse(bad);
     if (page && (request.method === "GET" || request.method === "HEAD") && isUnknownName(candidates[candidates.length - 1] ?? page)) return NextResponse.rewrite(url, { status: 404 });
     return NextResponse.next();
   }
@@ -56,3 +57,14 @@ function badPath(pathname: string): "tx" | "wallet" | null {
 export const config = {
   matcher: ["/((?!_next/|favicon|icon|apple-touch|brand/|card/|.*\\.(?:png|svg|ico|txt|xml|json|webmanifest)$).*)"],
 };
+
+/**
+ * A real HTTP 404 that says the input is not valid. A rewrite with status 404 is served as the platform's generic
+ * 404 page on Vercel, so the words are sent from here directly.
+ */
+function badInputResponse(kind: "tx" | "wallet") {
+  const title = kind === "tx" ? en["tx.invalid_title"] : en["wallet.invalid_title"];
+  const body = kind === "tx" ? en["tx.invalid_body"] : en["wallet.invalid_body"];
+  const html = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Not a valid address · warbeck</title></head><body style="font-family:Georgia,serif;background:#F4F5F7;color:#181818;max-width:36rem;margin:3rem auto;padding:0 1rem"><h1>${title}</h1><p>${body}</p><p><a href="/paste">Paste a transaction or mint</a> · <a href="/">Back to warbeck</a></p></body></html>`;
+  return new NextResponse(html, { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=0, must-revalidate" } });
+}

@@ -108,13 +108,13 @@ describe("tx: a pruned RPC never wins with a null", () => {
 describe("bad /tx and /wallet paths are a real 404 that shows the plain words", () => {
   const SIG = "48KpNF3fVnJiuBnyYXyEGkct8vJKUCWGzyftUxwz6hypKJx4YmzDyCu4Frt1BMdRGCkoj7sXSfbvVJWAKQ1uZFPS";
   const run = (p: string) => proxy(new NextRequest(new URL(p, "https://warbeck.test")));
-  it("the proxy rewrites a bad signature or address to /bad/{kind} with status 404 and lets good ones through", () => {
+  it("the proxy answers a bad signature or address with a real 404 that carries the plain words, and lets good ones through", async () => {
     const tx = run("/tx/notasig123");
     expect(tx.status).toBe(404);
-    expect(tx.headers.get("x-middleware-rewrite")).toContain("/bad/tx");
+    expect(await tx.text()).toContain("That is not a valid Solana transaction signature");
     const w = run("/wallet/notawallet");
     expect(w.status).toBe(404);
-    expect(w.headers.get("x-middleware-rewrite")).toContain("/bad/wallet");
+    expect(await w.text()).toContain("That is not a valid Solana wallet address");
     expect(run(`/tx/${SIG}`).status).toBe(200);
     expect(run("/wallet/AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL").status).toBe(200);
   });
