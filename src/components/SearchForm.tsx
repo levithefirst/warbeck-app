@@ -11,7 +11,7 @@ const EXAMPLE_MINT = "FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx";
 /** A recorded USDC buy and Backpack's ANT mint (a Not sure): both open as the recorded replay. */
 const EXAMPLE_TX = "/tx/34mgmnneb4x5ZswW4dREg1xaxZmWowHjqYAg8KW2QFFw4w5cbSPM9irf7G2zzDgHmJZpjKGrNzZACd4jbygmjEoW?mode=replay";
 const EXAMPLE_UNSURE = "/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe?mode=replay";
-const CHIP = "t-body-s inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-surface px-4 text-ink transition-colors duration-150 hover:bg-surface-2 sm:min-h-9";
+const CHIP = "t-body-s inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-full bg-surface px-3.5 sm:px-4 text-ink transition-colors duration-150 hover:bg-surface-2 sm:min-h-9";
 
 /** Plain names go to a share-friendly /<ticker> path; mints and links go to /?q=. Works without JS too. */
 export function SearchForm({ initial, tryList, variant = "compact" }: { initial: string; tryList: string[]; variant?: "hero" | "compact" }) {
@@ -121,22 +121,25 @@ export function SearchForm({ initial, tryList, variant = "compact" }: { initial:
         </button>
       </div>
       {hero && (
-        // one row at every width: it scrolls sideways on a phone instead of wrapping over the verdict
-        <div className="mx-auto mt-3 flex max-w-[720px] items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] min-[720px]:justify-center" data-samples="">
-          <span className="t-caption shrink-0 text-muted">{t("search.try")}:</span>
+        // wraps cleanly at any width: no chip is ever cut off at the edge. Phones get short labels.
+        <div className="mx-auto mt-3 flex max-w-[720px] flex-wrap items-center justify-center gap-x-2 gap-y-1.5" data-samples="" role="group" aria-label={t("search.try")}>
+          <span className="t-caption text-muted max-[809px]:hidden">{t("search.try")}:</span>
           {["QRL", "TSLA"].map((q) => (
             <a key={q} className={CHIP} href={`/${q.toLowerCase()}`} data-chip={q}>
               {q}
             </a>
           ))}
           <a className={CHIP} href={`/?q=${EXAMPLE_MINT}`} data-chip="mint">
-            {t("search.try_mint")}
+            <span className="min-[810px]:hidden">{t("search.try_mint_short")}</span>
+            <span className="max-[809px]:hidden">{t("search.try_mint")}</span>
           </a>
           <a className={CHIP} href={EXAMPLE_TX} data-chip="tx">
-            {t("search.try_tx")}
+            <span className="min-[810px]:hidden">{t("search.try_tx_short")}</span>
+            <span className="max-[809px]:hidden">{t("search.try_tx")}</span>
           </a>
           <a className={CHIP} href={EXAMPLE_UNSURE} data-chip="unsure">
-            {t("search.try_unsure")}
+            <span className="min-[810px]:hidden">{t("search.try_unsure_short")}</span>
+            <span className="max-[809px]:hidden">{t("search.try_unsure")}</span>
           </a>
         </div>
       )}

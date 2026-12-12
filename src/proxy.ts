@@ -25,9 +25,9 @@ export function proxy(request: NextRequest) {
   if (!candidates.some(inputTooLong)) {
     // a page path that names nothing answers 404; the page still renders its own "found nothing" help
     const page = url.pathname.match(/^\/([^/]+)$/)?.[1];
-    // /tx/{not a signature} and /wallet/{not an address}: a real 404, the page explains in plain words
+    // /tx/{not a signature} and /wallet/{not an address}: a real 404 that shows the plain "not valid" words
     const bad = badPath(url.pathname);
-    if (bad && (request.method === "GET" || request.method === "HEAD")) return NextResponse.rewrite(url, { status: 404 });
+    if (bad && (request.method === "GET" || request.method === "HEAD")) return NextResponse.rewrite(new URL(`/bad/${bad}`, url), { status: 404 });
     if (page && (request.method === "GET" || request.method === "HEAD") && isUnknownName(candidates[candidates.length - 1] ?? page)) return NextResponse.rewrite(url, { status: 404 });
     return NextResponse.next();
   }
@@ -39,16 +39,18 @@ export function proxy(request: NextRequest) {
   );
 }
 
-function badPath(pathname: string): boolean {
+/** "tx" or "wallet" when the path is /tx/{x} or /wallet/{x} and x is not a signature or an address. */
+function badPath(pathname: string): "tx" | "wallet" | null {
   const m = pathname.match(/^\/(tx|wallet)\/([^/]+)\/?$/);
-  if (!m) return false;
+  if (!m) return null;
   let v = m[2];
   try {
     v = decodeURIComponent(v);
   } catch {
-    return true;
+    return m[1] as "tx" | "wallet";
   }
-  return m[1] === "tx" ? !txSignature(v) : !isSolanaAddress(v.trim());
+  const ok = m[1] === "tx" ? !!txSignature(v) : isSolanaAddress(v.trim());
+  return ok ? null : (m[1] as "tx" | "wallet");
 }
 
 export const config = {

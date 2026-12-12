@@ -1,5 +1,6 @@
 import { t } from "@/i18n";
 import { usd } from "@/lib/format";
+import { isLiquidityOutlier } from "@/lib/liquidity";
 import type { NewCopies, NewCopyRow } from "@/lib/extras/new-copies";
 import { Mint, ReceiptsDrawer } from "./CheckView";
 import { Badge, Reasons, Src, SrcLink, T } from "./ui";
@@ -24,7 +25,7 @@ function Row({ row }: { row: NewCopyRow }) {
         {". "}
         <Src id={p.receiptId}>{ageText(row.ageMin)}</Src>
         {". "}
-        {p.liquidityUsd != null ? <Src id={p.receiptId}>{t("new.liq", { usd: usd(p.liquidityUsd) })}</Src> : t("new.liq_none")}
+        {p.liquidityUsd != null && !isLiquidityOutlier(p.liquidityUsd, p.vol24Usd) ? <Src id={p.receiptId}>{t("new.liq", { usd: usd(p.liquidityUsd) })}</Src> : p.liquidityUsd != null ? t("pool.unverified") : t("new.liq_none")}
         {"."}
       </p>
       <p className="mt-1 text-sm text-muted">

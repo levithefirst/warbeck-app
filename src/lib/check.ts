@@ -45,6 +45,7 @@ import type { Coin, JupInfo, Market, Pool, Receipt, ReserveRead, Rwa, Ticker, To
 export const RESERVE_CAP = 12;
 export { PAGES_PER_QUERY } from "./limits";
 import { PAGES_PER_QUERY } from "./limits";
+import { capPool } from "./liquidity";
 
 /**
  * Pools recorded in the labelled captures that have since dropped off the volume-ranked search.
@@ -605,6 +606,8 @@ async function assetPage(
       ? within(src.tokenInfo(Array.from(new Set(infoMints)), infoCap), stage.deadline, { byMint: {}, receipts: [] as Receipt[] })
       : Promise.resolve({ byMint: {} as Record<string, TokenInfo>, receipts: [] as Receipt[] });
   const linksP = infoMints.length && asset.kind === "coin" && src.coinLinks ? within(src.coinLinks(asset.id), stage.deadline, null) : Promise.resolve(null);
+  // a chart liquidity figure that is absurd on an unverified token is dropped before anything is ranked or printed
+  for (const r of rows) for (const p of r.pools) capPool(p, r.verdict);
   const allCopyPools = copyRows.flatMap((r) => r.pools);
   const toRead = [...allCopyPools].sort((a, b) => (b.vol24Usd ?? 0) - (a.vol24Usd ?? 0)).slice(0, RESERVE_CAP);
   for (const p of allCopyPools) if (p.via === "address" && !toRead.includes(p)) toRead.push(p);
@@ -1121,7 +1124,7 @@ async function tokenFacts(
   pools0: Pool[],
 ): Promise<TokenFacts> {
   const by = src.mode === "live" ? Date.now() + PASTE_READ_MS : undefined;
-  const pools = pools0.filter((p) => p.baseMint === t.mint).sort((a, b) => (b.liquidityUsd ?? 0) - (a.liquidityUsd ?? 0));
+  const pools = pools0.filter((p) => p.baseMint === t.mint).map((p) => capPool({ ...p }, "unverified")).sort((a, b) => (b.liquidityUsd ?? 0) - (a.liquidityUsd ?? 0));
   const busiest = pools[0] ?? null;
   const [infoR, sol, res, acct] = await Promise.all([
     src.tokenInfo ? within(src.tokenInfo([t.mint], 1), by, { byMint: {} as Record<string, TokenInfo>, receipts: [] as Receipt[] }) : Promise.resolve({ byMint: {} as Record<string, TokenInfo>, receipts: [] as Receipt[] }),
@@ -1176,7 +1179,8 @@ export async function readFocus(src: DataSource, head: MintHead, deadline?: numb
     within(src.reserves(toRead), deadline, { byPool: {}, receipt: null, timedOut: true } as Awaited<ReturnType<DataSource["reserves"]>> & { timedOut?: boolean }),
   ]);
   const cut = (reserves as { timedOut?: boolean }).timedOut === true;
-  const pools = f.pools.map((p) => {
+  const pools = f.pools.map((p0) => {
+    const p = capPool({ ...p0 }, f.verdict);
     const rr = reserves.byPool[p.address];
     if (rr) {
       const q = quoteUsd(rr, solUsd);

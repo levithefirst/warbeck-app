@@ -4,8 +4,11 @@ import { exactMatches, privateName } from "@/lib/match";
 import { isUnknownName } from "@/lib/known";
 import { coinIndex } from "@/lib/sources/coin-index";
 import { stockWord } from "@/lib/check";
+import { readFileSync } from "node:fs";
 import { NextRequest } from "next/server";
 import { proxy } from "@/proxy";
+import { capPool, isLiquidityOutlier } from "@/lib/liquidity";
+import { sellNote } from "@/lib/side";
 import { t } from "@/i18n";
 import { firstFound } from "@/lib/tx";
 import { jupPricesOf, SYSTEM_PROGRAM, walletCheck, type WalletReads } from "@/lib/wallet";
@@ -102,18 +105,26 @@ describe("tx: a pruned RPC never wins with a null", () => {
   });
 });
 
-describe("bad /tx and /wallet paths are a real 404", () => {
+describe("bad /tx and /wallet paths are a real 404 that shows the plain words", () => {
   const SIG = "48KpNF3fVnJiuBnyYXyEGkct8vJKUCWGzyftUxwz6hypKJx4YmzDyCu4Frt1BMdRGCkoj7sXSfbvVJWAKQ1uZFPS";
   const run = (p: string) => proxy(new NextRequest(new URL(p, "https://warbeck.test")));
-  it("answers 404 for a bad signature or address, passes good ones", () => {
-    expect(run("/tx/notasig123").status).toBe(404);
-    expect(run("/wallet/notawallet").status).toBe(404);
+  it("the proxy rewrites a bad signature or address to /bad/{kind} with status 404 and lets good ones through", () => {
+    const tx = run("/tx/notasig123");
+    expect(tx.status).toBe(404);
+    expect(tx.headers.get("x-middleware-rewrite")).toContain("/bad/tx");
+    const w = run("/wallet/notawallet");
+    expect(w.status).toBe(404);
+    expect(w.headers.get("x-middleware-rewrite")).toContain("/bad/wallet");
     expect(run(`/tx/${SIG}`).status).toBe(200);
     expect(run("/wallet/AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL").status).toBe(200);
   });
   it("the copy says what is wrong in plain words", () => {
     expect(t("tx.invalid_title")).toBe("That is not a valid Solana transaction signature");
     expect(t("wallet.invalid_title")).toBe("That is not a valid Solana wallet address");
+  });
+  it("tx and wallet each have their own not-found page with BadInput", () => {
+    for (const f of ["src/app/tx/[sig]/not-found.tsx", "src/app/wallet/[addr]/not-found.tsx"]) expect(readFileSync(f, "utf8")).toContain("<BadInput");
+    for (const f of ["src/app/tx/[sig]/page.tsx", "src/app/wallet/[addr]/page.tsx"]) expect(readFileSync(f, "utf8")).toContain("notFound()");
   });
 });
 
@@ -153,5 +164,34 @@ describe("Blink check input", () => {
 describe("a private name leads with the copy line, never 'only the tokens listed here are real'", () => {
   it("leadOf", () => {
     expect(leadOf({ kind: "asset", case: "preipo", headline: { key: "headline.private_none", vars: {}, verdict: "copy" } } as never)).toBe("copy");
+  });
+});
+
+describe("chart liquidity outliers on unverified tokens", () => {
+  it("flags billions, flags a pool 20x its volume past 10M, keeps a believable one", () => {
+    expect(isLiquidityOutlier(2_944_827_798, 1000)).toBe(true);
+    expect(isLiquidityOutlier(60_000_000, 50_000_000)).toBe(true);
+    expect(isLiquidityOutlier(20_000_000, 100_000)).toBe(true);
+    expect(isLiquidityOutlier(20_000_000, 5_000_000)).toBe(false);
+    expect(isLiquidityOutlier(1205.02, 10)).toBe(false);
+    expect(isLiquidityOutlier(null, null)).toBe(false);
+  });
+  it("blanks and marks a copy's figure, never a Real token's", () => {
+    const p = () => ({ liquidityUsd: 2.9e9, vol24Usd: 10 as number | null });
+    const copy = capPool(p(), "copy");
+    expect(copy.liquidityUsd).toBeNull();
+    expect((copy as { liquidityOutlier?: boolean }).liquidityOutlier).toBe(true);
+    expect(capPool(p(), "real").liquidityUsd).toBe(2.9e9);
+    expect(t("pool.unverified")).toBe("Pool figure unverified (chart outlier).");
+  });
+});
+
+describe("/api/side: a sell that cannot be quoted is a structured note, not an error", () => {
+  it("explains no route, no price and a Jupiter hiccup in plain words", () => {
+    const url = "https://x.test";
+    expect(sellNote({ ok: false, why: "no_route", url }, 100)).toBe("No liquid sell route for $100: Jupiter has no path to turn this token into USDC. Thin pool, so I cannot quote an exit.");
+    expect(sellNote({ ok: false, why: "error", url }, 100)).toContain("not proof it can be sold");
+    expect(sellNote({ ok: false, why: "no_price", url: null }, 100)).toContain("could not price");
+    expect(sellNote(null, 100)).toBeNull();
   });
 });

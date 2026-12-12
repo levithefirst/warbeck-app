@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { BadInput } from "@/components/BadInput";
 import { Shell } from "@/components/Shell";
 import { WalletView } from "@/components/WalletView";
 import { t } from "@/i18n";
@@ -32,13 +32,8 @@ export default async function WalletPage({ params, searchParams }: Props) {
   const { addr: raw } = await params;
   const addr = safeDecode(raw).trim();
   const { mode, snapshot } = await resolveMode(await searchParams);
-  // proxy.ts already answers HTTP 404 for this path; the page says why in plain words
-  if (!isSolanaAddress(addr))
-    return (
-      <Shell query="" mode={mode} snapshot={snapshot} windowTitle="404" chip="none">
-        <BadInput kind="wallet" />
-      </Shell>
-    );
+  // a real HTTP 404, drawn by wallet/[addr]/not-found.tsx with the plain invalid-address words
+  if (!isSolanaAddress(addr)) notFound();
   // the frame and the search box paint at once; the wallet's reads stream in below
   return (
     <Shell query={addr} mode={mode} snapshot={snapshot}>

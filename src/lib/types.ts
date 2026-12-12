@@ -52,6 +52,8 @@ export interface Pool {
   quoteMint: string;
   quoteSymbol: string;
   liquidityUsd: number | null;
+  /** set when GeckoTerminal's liquidity figure was an outlier on an unverified token and was not kept (see liquidity.ts) */
+  liquidityOutlier?: boolean;
   vol24Usd: number | null;
   /** the base token's price in this pool, USD (GeckoTerminal base_token_price_usd) */
   priceUsd?: number | null;

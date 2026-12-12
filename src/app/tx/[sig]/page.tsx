@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { BadInput } from "@/components/BadInput";
+import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { TxView } from "@/components/TxView";
 import { txSignature } from "@/lib/input";
@@ -20,13 +20,8 @@ export default async function TxPage({ params, searchParams }: Props) {
   const sig = txSignature(safeDecode(raw));
   const sp = await searchParams;
   const { mode, snapshot } = await resolveMode(sp);
-  // proxy.ts already answers HTTP 404 for this path; the page says why in plain words
-  if (!sig)
-    return (
-      <Shell query="" mode={mode} snapshot={snapshot} windowTitle="404" chip="none">
-        <BadInput kind="tx" />
-      </Shell>
-    );
+  // a real HTTP 404, drawn by tx/[sig]/not-found.tsx with the plain invalid-signature words
+  if (!sig) notFound();
   const r = await txCheck(sig, { mode, snapshot }, (mint) => snapshotFor(mint, { mode, snapshot }));
   return (
     <Shell query={sig} mode={mode} snapshot={snapshot}>

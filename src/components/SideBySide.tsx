@@ -1,4 +1,5 @@
 "use client";
+import { isLiquidityOutlier } from "@/lib/liquidity";
 import { useEffect, useState, type ReactNode } from "react";
 import { t } from "@/i18n";
 import { day, price, usd } from "@/lib/format";
@@ -45,7 +46,7 @@ const anchor = (id: string | null, text: ReactNode) => (id ? <Src id={id}>{text}
 const solscan = (m: string) => `https://solscan.io/token/${m}`;
 const DASH = <span className="text-muted">{t("side.not_read")}</span>;
 
-function cell(c: SideCol | null, s: Side | null | "loading", row: string): ReactNode {
+function cell(c: SideCol | null, s: Side | null | "loading", row: string, unverified = false): ReactNode {
   if (!c) return <span className="text-muted">{t("side.none")}</span>;
   const pending = s === "loading";
   const d = s && s !== "loading" ? s : null;
@@ -57,7 +58,7 @@ function cell(c: SideCol | null, s: Side | null | "loading", row: string): React
     case "mcap":
       return m?.marketCapUsd != null ? ext(m.url, usd(m.marketCapUsd)) : m?.fdvUsd != null ? <>{ext(m.url, usd(m.fdvUsd))} <span className="text-muted">{t("side.fdv")}</span></> : pending ? "…" : DASH;
     case "shown":
-      return c.shownLiq != null ? anchor(c.poolSrc, usd(c.shownLiq)) : m?.liquidityUsd != null ? ext(m.url, usd(m.liquidityUsd)) : pending ? "…" : DASH;
+      return c.shownLiq != null ? anchor(c.poolSrc, usd(c.shownLiq)) : m?.liquidityUsd != null ? (unverified && isLiquidityOutlier(m.liquidityUsd, null) ? <span data-liquidity-outlier="">{t("pool.unverified")}</span> : ext(m.url, usd(m.liquidityUsd))) : pending ? "…" : DASH;
     case "held":
       return c.heldUsd != null ? anchor(c.heldSrc, usd(c.heldUsd)) : DASH;
     case "age":
@@ -128,7 +129,7 @@ export function SideBySide({ copy, real, realName }: { copy: SideCol; real: Side
                 <th scope="row" className="py-2 pr-2 text-left font-normal text-muted">
                   {t(`side.row_${row}`)}
                 </th>
-                <td className="break-words py-2 pr-2">{cell(copy, cs, row)}</td>
+                <td className="break-words py-2 pr-2">{cell(copy, cs, row, true)}</td>
                 <td className="break-words py-2">{cell(real, rs, row)}</td>
               </tr>
             ))}

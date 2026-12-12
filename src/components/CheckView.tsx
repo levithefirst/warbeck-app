@@ -631,7 +631,7 @@ function PoolLine({ p, cap }: { p: PoolRow; cap: number }) {
         <div>
           <dt className="text-sm text-muted">{t("pool.shown")}</dt>
           {/* a chart figure only next to what the pool really holds */}
-          <dd>{rs.status !== "read" ? <span className="text-muted">{t("pool.shown_hidden")}</span> : p.liquidityUsd != null ? <Src id={p.receiptId}>{usd(p.liquidityUsd)}</Src> : t("pool.not_read")}</dd>
+          <dd>{rs.status !== "read" ? <span className="text-muted">{t("pool.shown_hidden")}</span> : p.liquidityUsd != null ? <Src id={p.receiptId}>{usd(p.liquidityUsd)}</Src> : p.liquidityOutlier ? <span data-liquidity-outlier="">{t("pool.unverified")}</span> : t("pool.not_read")}</dd>
         </div>
         <div>
           <dt className="text-sm text-muted">{t("pool.quote_side")}</dt>
@@ -877,6 +877,11 @@ function Biggest({ r }: { r: CheckOk }) {
           }}
         />
       </p>
+      {pool.liquidityOutlier && (
+        <p className="mt-1 text-sm font-semibold" data-liquidity-outlier="">
+          {t("pool.unverified")}
+        </p>
+      )}
       {rs.status === "read" && (
         <p className="mt-2" data-biggest-measured="">
           <T
@@ -984,6 +989,14 @@ export function MoneyCard({ r }: { r: CheckOk }) {
         <p className="mt-1" data-not-read="">
           {/* the on-chain read failed: GeckoTerminal's own pool figure, labelled as a chart figure, and plainly when it is thin */}
           {p.liquidityUsd != null ? <T k="money.holds_fallback" v={{ liq: <Src id={p.receiptId}>{usd(p.liquidityUsd)}</Src> }} /> : t("money.holds_not_read")}
+          {p.liquidityOutlier && (
+            <>
+              {" "}
+              <span className="font-semibold" data-liquidity-outlier="">
+                {t("pool.unverified")}
+              </span>
+            </>
+          )}
           {p.liquidityUsd != null && p.liquidityUsd < 100 && (
             <>
               {" "}
