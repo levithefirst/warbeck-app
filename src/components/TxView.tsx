@@ -57,7 +57,49 @@ export function TxView({ r }: { r: TxResult }) {
         )}
         {f?.bought && v && <p className="mt-3 text-sm font-semibold">{t("tx.verdict_below")}</p>}
       </section>
+      {(!f || f.failed || !f.bought) && <NextSteps sig={r.signature} payer={f?.payer ?? null} />}
       {v ? <CheckView nested r={rc ? { ...v, receipts: [rc, ...v.receipts] } : v} /> : rc && <ReceiptsDrawer receipts={[rc]} mode={rc.mode} />}
     </div>
+  );
+}
+
+/** a sample buy that is in the recorded replay too, so it opens in either data mode */
+export const SAMPLE_TX = "34mgmnneb4x5ZswW4dREg1xaxZmWowHjqYAg8KW2QFFw4w5cbSPM9irf7G2zzDgHmJZpjKGrNzZACd4jbygmjEoW";
+
+/** Nothing was bought, or it could not be read: say what to do next instead of stopping. */
+function NextSteps({ sig, payer }: { sig: string; payer: string | null }) {
+  const cls = "inline-flex min-h-11 items-center rounded-full bg-bg px-4 text-[15px] font-medium underline-offset-4 hover:underline";
+  return (
+    <nav className="orv-sq orv-sq-18 bg-surface p-4 sm:p-5" aria-labelledby="tx-next-title" data-tx-next="">
+      <h2 id="tx-next-title" className="text-lg font-medium">
+        {t("tx.next_title")}
+      </h2>
+      <ul className="mt-3 flex flex-wrap gap-2">
+        <li>
+          <a className={cls} href={`https://solscan.io/tx/${sig}`} target="_blank" rel="noreferrer" data-next="solscan">
+            {t("tx.next_solscan")}
+          </a>
+        </li>
+        {payer && (
+          <li>
+            <a className={cls} href={`/wallet/${payer}`} data-next="wallet">
+              {t("tx.next_wallet")}
+            </a>
+          </li>
+        )}
+        <li>
+          <a className={cls} href="/paste" data-next="mint">
+            {t("tx.next_mint")}
+          </a>
+        </li>
+        {sig !== SAMPLE_TX && (
+          <li>
+            <a className={cls} href={`/tx/${SAMPLE_TX}?mode=replay`} data-next="example">
+              {t("tx.next_example")}
+            </a>
+          </li>
+        )}
+      </ul>
+    </nav>
   );
 }

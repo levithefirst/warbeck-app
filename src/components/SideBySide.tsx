@@ -25,7 +25,7 @@ function useSide(mint: string | null, sell: boolean) {
   useEffect(() => {
     if (!mint) return;
     let live = true;
-    fetch(`/api/side/${mint}${sell ? `?sell=${SELL_USD}` : ""}`)
+    fetch(`/api/side/${mint}?sell=${sell ? SELL_USD : 0}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j: Side | null) => live && setS(j))
       .catch(() => live && setS(null));
@@ -109,7 +109,9 @@ export function SideBySide({ copy, real, realName }: { copy: SideCol; real: Side
           </colgroup>
           <thead>
             <tr className="text-left align-bottom">
-              <th scope="col" className="pb-2 pr-2 font-normal text-muted" />
+              <th scope="col" className="pb-2 pr-2 font-normal text-muted">
+                <span className="sr-only">{t("side.col_what")}</span>
+              </th>
               <th scope="col" className="pb-2 pr-2 font-semibold text-copy" data-side-col="copy">
                 {t("side.col_copy")}
                 <span className="block break-words font-normal text-ink">{copy.name}</span>

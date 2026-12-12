@@ -1,5 +1,6 @@
 import { crowdFrom } from "@/lib/truth";
 import type { ReactNode } from "react";
+import { SecurityLine } from "./SecurityLine";
 import { t } from "@/i18n";
 import { chainName, PAGES_PER_QUERY, stockWord, type Pasted, RESERVE_CAP, type CheckOk, type CheckResult, type HeaderView, type PoolRow, type TokenFacts, type TokenRow } from "@/lib/check";
 import { amount, count, day, dexLabel, pct, price, usd, wat, watNaive, watStamp } from "@/lib/format";
@@ -21,7 +22,7 @@ import { listWords, warnLinks, warnMessage } from "@/lib/share";
 import { StillReading } from "./StillReading";
 import { RealCard } from "./RealCard";
 import { CopyVsReal, FirstCopyFor } from "./SideServer";
-import { Badge, Credit, GlossaryPopovers, Reasons, Src, SrcLink, T, Term } from "./ui";
+import { Badge, Credit, GlossaryPopovers, Reasons, Src, SrcLink, SrcText, T, Term } from "./ui";
 import { LookalikeReason, TokenName } from "./LookalikeName";
 
 const solscanToken = (m: string) => `https://solscan.io/token/${m}`;
@@ -220,6 +221,8 @@ export function leadOf(r: Pick<HeaderView, "case" | "headline" | "kind">): "real
   const v = r.headline.verdict;
   if (r.kind === "mint") return v ?? null;
   if (v && (r.case === "none" || r.case === "own_mint" || r.case === "sol")) return v;
+  // a private company with no token (DeepSeek, OpenAI): nothing listed is real, so the lead is the copy lead
+  if (r.headline.key === "headline.private_none") return v ?? "copy";
   // several real versions (wrapped BTC, tokenized stocks, gold): what to do is pick one of the listed ones
   return r.case === "none" ? null : "list";
 }
@@ -297,17 +300,18 @@ function CountBlock({ r }: { r: CheckOk }) {
         {t("count.heading")}
       </h2>
       {/* the floor note sits behind a tap on the count, not under it */}
-      <details className="text-lg" data-count-line="">
-        <summary className="cursor-pointer list-none">
-          {countLine}{" "}
-          {p.state !== "failed" && p.state !== "partial" && <span className="inline-flex min-h-8 items-center text-sm text-muted underline decoration-dotted">{t("count.how")}</span>}
-        </summary>
+      {/* the count's links sit outside the summary: a link inside a summary is a control inside a control */}
+      <div className="text-lg" data-count-line="">
+        <p className="inline">{countLine}</p>{" "}
         {p.state !== "failed" && p.state !== "partial" && (
-          <p className="mt-2 text-sm text-muted" data-pages={p.pages}>
-            <T k="line.floor" v={{ pages: <Src id={searchSrc}>{p.pagesText}</Src> }} />
-          </p>
+          <details className="inline">
+            <summary className="inline-flex min-h-8 cursor-pointer list-none items-center text-sm text-muted underline decoration-dotted">{t("count.how")}</summary>
+            <p className="mt-2 text-sm text-muted" data-pages={p.pages}>
+              <T k="line.floor" v={{ pages: <Src id={searchSrc}>{p.pagesText}</Src> }} />
+            </p>
+          </details>
         )}
-      </details>
+      </div>
       {p.state === "partial" && (
         <div className="mt-2 rounded-[12px] border-2 border-dashed border-unsure bg-unsure-tint px-3 py-2 text-sm" role="status" data-partial="">
           {!r.counts.complete && r.counts.pages < r.counts.target ? (
@@ -728,6 +732,7 @@ function TokenCard({ row, cap, fallbackSrc, showPools = true, stock = false, ski
           </>
         )}
       </p>
+      {row.verdict === "copy" && <SecurityLine row={row} />}
       {row.market && (
         <p className="mt-1 text-sm">
           {row.market.price != null && <Src id={row.market.receiptId}>{price(row.market.price)}</Src>}
@@ -778,9 +783,11 @@ function TokenCard({ row, cap, fallbackSrc, showPools = true, stock = false, ski
       )}
       {showPools && row.pools.length > 0 && (
         <details className="mt-2" open={row.bucket === "copy" && row.pools.some((p) => p.reserve.status === "read")}>
-          <summary className="inline-flex min-h-11 items-center text-sm font-medium underline">
-            <span>{row.pools.length === 1 ? <Src id={nameSrc}>{t("copies.one_pool")}</Src> : <T k="copies.pools" v={{ n: <Src id={nameSrc}>{row.pools.length}</Src> }} />}</span>
-          </summary>
+          {/* plain words in the summary; the linked count is the first line inside */}
+          <summary className="inline-flex min-h-11 cursor-pointer items-center text-sm font-medium underline">{t("copies.pools_toggle")}</summary>
+          <p className="text-sm" data-pool-count="">
+            {row.pools.length === 1 ? <Src id={nameSrc}>{t("copies.one_pool")}</Src> : <T k="copies.pools" v={{ n: <Src id={nameSrc}>{row.pools.length}</Src> }} />}
+          </p>
           <ul>
             {row.pools.map((p) => (
               <PoolLine key={p.address} p={p} cap={cap} />
@@ -822,6 +829,7 @@ function CompactRow({ row, fallbackSrc }: { row: TokenRow; fallbackSrc: string }
           </Src>
         </>
       )}
+      {row.bucket === "copy" && <SecurityLine row={row} />}
     </li>
   );
 }
@@ -842,6 +850,13 @@ function Oldest({ r }: { r: CheckOk }) {
   );
 }
 
+/** One of three literal lines, so every template var is checked at its call site. */
+function BiggestLine({ k, v }: { k: "biggest.line" | "biggest.line_fallback" | "biggest.line_unread"; v: Record<string, ReactNode> }) {
+  if (k === "biggest.line") return <T k="biggest.line" v={v} />;
+  if (k === "biggest.line_fallback") return <T k="biggest.line_fallback" v={v} />;
+  return <T k="biggest.line_unread" v={v} />;
+}
+
 function Biggest({ r }: { r: CheckOk }) {
   if (!r.biggest) return null;
   const { row, pool, beatsReal } = r.biggest;
@@ -852,8 +867,8 @@ function Biggest({ r }: { r: CheckOk }) {
         {beatsReal ? t("biggest.heading_real") : t("biggest.heading")}
       </h2>
       <p className="mt-2 text-lg">
-        <T
-          k={rs.status === "read" ? "biggest.line" : "biggest.line_unread"}
+        <BiggestLine
+          k={rs.status === "read" ? "biggest.line" : pool.liquidityUsd != null ? "biggest.line_fallback" : "biggest.line_unread"}
           v={{
             name: hasDigit(row.name) ? <Src id={pool.receiptId}>{row.name}</Src> : row.name,
             mint: <Mint mint={row.mint} />,
@@ -967,7 +982,16 @@ export function MoneyCard({ r }: { r: CheckOk }) {
         </>
       ) : (
         <p className="mt-1" data-not-read="">
-          {t("money.holds_not_read")}
+          {/* the on-chain read failed: GeckoTerminal's own pool figure, labelled as a chart figure, and plainly when it is thin */}
+          {p.liquidityUsd != null ? <T k="money.holds_fallback" v={{ liq: <Src id={p.receiptId}>{usd(p.liquidityUsd)}</Src> }} /> : t("money.holds_not_read")}
+          {p.liquidityUsd != null && p.liquidityUsd < 100 && (
+            <>
+              {" "}
+              <span className="font-semibold" data-thin-pool="">
+                {t("money.thin")}
+              </span>
+            </>
+          )}
         </p>
       )}
       <TruthLines r={r} skipPrice={!!gap} />
@@ -1004,7 +1028,7 @@ function TruthLines({ r, skipPrice = false }: { r: CheckOk; skipPrice?: boolean 
       )}
       {c && c.kind === "wallets" && (
         <li data-truth-line="crowd">
-          <T k="truth.crowd" v={{ window: <Src id={c.src}>24 h</Src>, buyers: <Src id={c.src}>{count(c.buyers)}</Src>, sellers: <Src id={c.src}>{count(c.sellers)}</Src> }} />
+          <T k="truth.crowd" v={{ window: <Src id={c.src}>24 h</Src>, buyers: <Src id={c.src}>{count(c.buyers)}</Src>, sellers: <Src id={c.src}>{count(c.sellers)}</Src>, nb: c.buyers }} />
         </li>
       )}
       {c && c.kind === "trades" && (
@@ -1051,6 +1075,13 @@ function ShownVsHeld({ r }: { r: CheckOk }) {
           }}
         />{" "}
         <span className="font-semibold">{t(nothing ? "held.nothing" : "held.some")}</span>{" "}
+        {held < 100 && (
+          <>
+            <span className="font-semibold" data-thin-pool="">
+              {t("held.thin")}
+            </span>{" "}
+          </>
+        )}
         <span className="text-muted">{t("money.faked")}</span>
       </p>
       <div className="mt-3 space-y-2 text-sm">
@@ -1250,7 +1281,7 @@ export function CheckView({ r, skipLead = false, nested = false }: { r: CheckRes
     // a near miss leads with the name it probably meant, one tap away (final brief item 14)
     const best = r.kind === "nomatch" && !r.mint && !r.pasted && !r.tx ? r.suggest?.[0] : undefined;
     const bestLabel = best ? (best.kind === "rwa" || !showSymbol(best.name, best.symbol) ? best.name : `${best.name} (${best.symbol.toUpperCase()})`) : "";
-    const title = r.kind === "nomatch" ? (r.tx ? "nomatch.title_tx" : r.notSolana ? "nomatch.not_solana_title" : "nomatch.title") : r.kind === "unrecorded" ? "unrecorded.title" : "unavailable.title";
+    const title = r.kind === "nomatch" ? (r.tx ? "nomatch.title_tx" : r.notSolana ? "nomatch.not_solana_title" : r.unknownMint ? "nomatch.unknown_mint_title" : "nomatch.title") : r.kind === "unrecorded" ? "unrecorded.title" : "unavailable.title";
     const heading: ReactNode = best ? (
       <>
         {t("didyoumean.title", { name: "\u0000" }).split("\u0000")[0]}
@@ -1268,7 +1299,7 @@ export function CheckView({ r, skipLead = false, nested = false }: { r: CheckRes
         ? t("didyoumean.body", { q: r.query })
         : r.notSolana
           ? t("nomatch.not_solana")
-          : r.tx ? t("nomatch.tx") : r.tokenName ? t("nomatch.mint", { name: r.tokenName }) : r.evm ? t("nomatch.evm") : r.pasted && !r.mint ? t("nomatch.link") : t("nomatch.body");
+          : r.tx ? t("nomatch.tx") : r.unknownMint === "missing" ? t("nomatch.unknown_mint_missing") : r.unknownMint === "not_mint" ? t("nomatch.unknown_mint_not_mint") : r.tokenName ? t("nomatch.mint", { name: r.tokenName }) : r.evm ? t("nomatch.evm") : r.pasted && !r.mint ? t("nomatch.link") : t("nomatch.body");
     else if (r.kind === "unrecorded") body = t("unrecorded.body");
     else body = r.mint ? t("unavailable.mint") : t(r.reason === "rate_limit" ? "unavailable.rate_limit" : r.reason === "slow" ? "unavailable.slow" : "unavailable.error");
     const tries = tryList(r.kind === "unrecorded" ? "replay" : r.mode);
@@ -1545,7 +1576,7 @@ function MoreCopies({ rows, total, shownSoFar, fallbackSrc }: { rows: TokenRow[]
     <details className="orv-sq orv-sq-18 bg-surface p-4 sm:p-5" data-group="more-copies">
       <summary className="inline-flex min-h-11 items-center font-medium underline">
         <span>
-          <T k="copies.show_more" v={{ n: <Src id={fallbackSrc}>{now.length}</Src>, shown: <Src id={fallbackSrc}>{shownSoFar}</Src>, total: <Src id={fallbackSrc}>{total}</Src> }} />
+          <T k="copies.show_more" v={{ n: <SrcText id={fallbackSrc}>{now.length}</SrcText>, shown: <SrcText id={fallbackSrc}>{shownSoFar}</SrcText>, total: <SrcText id={fallbackSrc}>{total}</SrcText> }} />
         </span>
       </summary>
       <ul className="mt-2">
@@ -1647,7 +1678,7 @@ export function VerdictBody({ r, skipFocus = false }: { r: CheckOk; skipFocus?: 
         <details className="orv-sq orv-sq-22 bg-surface p-5" data-group="same-symbol">
           <summary className="flex min-h-11 items-center font-semibold">
             <span>
-              <T k="same.heading" v={{ n: <Src id={searchSrc}>{r.sameSymbol.length}</Src> }} />
+              <T k="same.heading" v={{ n: <SrcText id={searchSrc}>{r.sameSymbol.length}</SrcText> }} />
             </span>
           </summary>
           <p className="mt-1 text-sm text-muted">{t("same.hint")}</p>
@@ -1663,7 +1694,7 @@ export function VerdictBody({ r, skipFocus = false }: { r: CheckOk; skipFocus?: 
         <details className="orv-sq orv-sq-22 bg-surface p-5" data-group="mentions">
           <summary className="flex min-h-11 items-center font-semibold">
             <span>
-              <T k="mentions.heading" v={{ n: <Src id={searchSrc}>{r.mentions.length}</Src>, asset: r.asset.asset.name }} />
+              <T k="mentions.heading" v={{ n: <SrcText id={searchSrc}>{r.mentions.length}</SrcText>, asset: r.asset.asset.name }} />
             </span>
           </summary>
           <p className="mt-1 text-sm text-muted">{t("mentions.hint", { asset: r.asset.asset.name })}</p>
@@ -1679,7 +1710,7 @@ export function VerdictBody({ r, skipFocus = false }: { r: CheckOk; skipFocus?: 
         <details className="orv-sq orv-sq-22 bg-surface p-5" data-group="other-coins">
           <summary className="flex min-h-11 items-center font-semibold">
             <span>
-              <T k="other.heading" v={{ n: <Src id="cg-coins">{r.otherCoins.length}</Src> }} />
+              <T k="other.heading" v={{ n: <SrcText id="cg-coins">{r.otherCoins.length}</SrcText> }} />
             </span>
           </summary>
           <div className="mt-3 grid gap-3 md:grid-cols-2">

@@ -5,14 +5,14 @@
 
 /*
  * Tokens. The page is cool grey, cards are white with no border (the contrast is the edge), one warm accent.
- * Verdict colours keep their meaning from THEME.md and never take the accent. Contrast is in THEME.md.
+ * Verdict colours keep their meaning from docs/notes/THEME.md and never take the accent. Contrast is in docs/notes/THEME.md.
  */
 :root {
   --bg: #F4F5F7; --surface: #FFFFFF; --surface-2: #F1F1F1; --ink: #181818; --muted: #5A5D64; --line: #E8E8E8; --field: #8E9199;
   --ink-2: #181818B3; --ink-3: #18181833; --ink-4: #1818180F;
   --primary: #AC4515; --primary-fg: #FFFFFF; --sheen: #AE5027;
   --inverse: #101A25; --inverse-raised: #1B2633; --glass: #FFFFFFB3;
-  --success: #15803D; --success-tint: #15803D1A; --warning: #B45309; --warning-tint: #FFF7E6; --danger: #B91C1C; --danger-tint: #B91C1C14; --live: #34C759;
+  --success: #166534; --success-tint: #1665341A; --warning: #B45309; --warning-tint: #FFF7E6; --danger: #B91C1C; --danger-tint: #B91C1C14; --live: #34C759;
   --real: #0B5FA5; --real-tint: #DDE9F2; --copy: #B83A00; --copy-tint: #F5E3DB; --unsure: #5F5B73; --unsure-tint: #E9E8EB;
   --radius: 0.75rem;
   --orv-sq-k: 0.71;
@@ -165,16 +165,6 @@ details > summary::-webkit-details-marker { display: none; }
 @media (max-width: 809px) { .orv-tabs-scroll { mask-image: linear-gradient(90deg, #000 85%, transparent 100%); } }
 .orv-ticker { animation: orv-ticker 30s linear infinite; }
 
-/* ---------- bottom blur (home only) ---------- */
-.orv-bottom-blur { position: fixed; inset: auto 0 0 0; height: 56px; pointer-events: none; z-index: 20; }
-/* never over the docked search bar: on phones the bar docks at the bottom, so the blur steps aside */
-@media (max-width: 639px) { body:has(form[data-variant="compact"]) .orv-bottom-blur { display: none; } }
-.orv-bottom-blur > div { position: absolute; inset: 0; }
-.orv-bottom-blur > div:nth-child(1) { backdrop-filter: blur(1.33px); mask-image: linear-gradient(#0000 0%, #000 20% 40%, #0000 60%); }
-.orv-bottom-blur > div:nth-child(2) { backdrop-filter: blur(2.65px); mask-image: linear-gradient(#0000 20%, #000 40% 60%, #0000 80%); }
-.orv-bottom-blur > div:nth-child(3) { backdrop-filter: blur(6.03px); mask-image: linear-gradient(#0000 40%, #000 60% 80%, #0000 100%); }
-.orv-bottom-blur > div:nth-child(4) { backdrop-filter: blur(11.99px); mask-image: linear-gradient(#0000 60%, #000 80% 100%); }
-.orv-bottom-blur > div:nth-child(5) { backdrop-filter: blur(16px); mask-image: linear-gradient(#0000 80%, #000 100%); }
 
 /* ---------- the big outlined wordmark ---------- */
 .orv-outline-word { font-weight: 500; letter-spacing: -0.06em; line-height: 0.78; color: transparent; -webkit-text-stroke: 1px rgb(255 255 255 / 0.18); }

@@ -19,6 +19,7 @@ export interface Side {
 export async function sideOf(mint: string, o: { sellUsd?: number; buy?: boolean } = {}): Promise<Side> {
   const [market, account, buy] = await Promise.all([marketFacts(mint), readMintFacts(mint), o.buy ? buyOutputMint(mint) : Promise.resolve(null)]);
   const decimals = account?.decimals ?? market?.decimals ?? null;
-  const sell = o.sellUsd && decimals != null ? await sellQuote(mint, { decimals, priceUsd: market?.priceUsd, usd: o.sellUsd }) : null;
+  // with no decimals (the mint account and GeckoTerminal both failed) the sell test cannot size an amount: say so
+  const sell: SellResult | null = !o.sellUsd ? null : decimals == null ? { ok: false, why: "error", url: null } : await sellQuote(mint, { decimals, priceUsd: market?.priceUsd, usd: o.sellUsd });
   return { mint, market, account, extLines: account ? extensionLines(account) : [], program: account ? programLine(account) : null, sell, buy };
 }

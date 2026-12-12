@@ -1,0 +1,69 @@
+diff --git a/docs-site/.vitepress/config.mts b/docs-site/.vitepress/config.mts
+index 87a699c..7a70d38 100644
+--- a/docs-site/.vitepress/config.mts
++++ b/docs-site/.vitepress/config.mts
+@@ -34,6 +34,7 @@ export default defineConfig({
+       { text: 'Start here', items: [
+         { text: 'What Warbeck does for you', link: '/guide/what-is-warbeck' },
+         { text: 'Quick start', link: '/guide/quick-start' },
++        { text: 'Name or mint, both work', link: '/guide/name-or-mint' },
+       ]},
+       { text: 'Using it', items: [
+         { text: 'Reading a result', link: '/guide/reading-a-result' },
+diff --git a/docs-site/guide/name-or-mint.md b/docs-site/guide/name-or-mint.md
+new file mode 100644
+index 0000000..169e1c8
+--- /dev/null
++++ b/docs-site/guide/name-or-mint.md
+@@ -0,0 +1,34 @@
++# Name or mint, both work
++
++<p class="lede">Type the famous name you heard, or paste the exact token you found. You get the same kind of answer either way.</p>
++
++## Start from a name
++
++Type a coin, a stock or a company: `QRL`, `Tesla`, `$TRUMP`, `DeepSeek`. Warbeck finds the real asset on CoinGecko first, then lists every Solana token that uses its name.
++
++- If CoinGecko maps a Solana mint to it, that mint is <span class="v real">Real</span>.
++- Tokens that only borrow the name are <span class="v copy">Copy</span>.
++- When the sources disagree, the token is <span class="v unsure">Not sure</span>, and the page says what disagrees.
++
++A company that is not public and has no token, like DeepSeek or OpenAI, still gets an answer: it is not public, CoinGecko lists no real token, and here is how many Solana tokens use the name anyway.
++
++## Start from a mint
++
++Paste a mint address, or a pump.fun, DexScreener, Jupiter, Birdeye or Solscan link. Warbeck checks **that one token** first and puts its card at the top:
++
++- the verdict for that mint, with its reasons
++- who holds it (the top 10 holders' share), whether its creator can still mint more or freeze holders, and how old its pool is
++- the real one to get instead, when there is one
++
++A mint that CoinGecko does not know and that has no active Solana pool gets a plain answer too: it is not a known token on CoinGecko or in active Solana pools.
++
++## Which should I use?
++
++| You have | Paste | You learn |
++|---|---|---|
++| A name from a post | the name or `$TICKER` | where the real one lives, and every copy |
++| A token you are about to buy | its mint or link | whether **that** token is the real one |
++| A buy you already made | the transaction | what you bought, and its verdict |
++| A wallet | the address | which of your tokens copy a famous name |
++
++Either way, every number links to the read it came from.
+diff --git a/docs-site/index.md b/docs-site/index.md
+index 287ba2c..4be7685 100644
+--- a/docs-site/index.md
++++ b/docs-site/index.md
+@@ -10,9 +10,11 @@ titleTemplate: false
+   <div>
+     <p class="w-eyebrow">Warbeck docs</p>
+     <h1>Every coin has a <em>pretender.</em></h1>
+-    <p class="lede">Warbeck tells you if the famous coin or stock you found on Solana is the real one, or a copy. These pages explain how it decides, how to read its answer, and how to run it yourself.</p>
++    <p class="w-proof"><b>Live today (read 12 Dec 2026): 123 Solana tokens use QRL's name. CoinGecko lists zero real ones.</b> <a href="https://warbeck.vercel.app/qrl">See them</a></p>
++    <p class="lede">Type a name or paste a mint, both work. Warbeck tells you if the famous coin or stock you found on Solana is the real one, or a copy. These pages explain how it decides, how to read its answer, and how to run it yourself.</p>
+     <div class="w-actions">
+       <a class="w-btn" href="/guide/quick-start">Start in 2 minutes →</a>
++      <a class="w-link" href="/guide/name-or-mint">Name or mint, both work</a>
+       <a class="w-link" href="https://warbeck.vercel.app">Open Warbeck ↗</a>
+     </div>
+   </div>

@@ -8,6 +8,10 @@ import { LINK_MAX } from "@/lib/limits";
 const SEEN = "wb_seen";
 /** A recorded copy of QRL, so "paste a mint" works live and in replay. */
 const EXAMPLE_MINT = "FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx";
+/** A recorded USDC buy and Backpack's ANT mint (a Not sure): both open as the recorded replay. */
+const EXAMPLE_TX = "/tx/34mgmnneb4x5ZswW4dREg1xaxZmWowHjqYAg8KW2QFFw4w5cbSPM9irf7G2zzDgHmJZpjKGrNzZACd4jbygmjEoW?mode=replay";
+const EXAMPLE_UNSURE = "/ANTBTZQ1EUuTxUs3tfeampxdqTWPHmwyJmcWj4xoAyNe?mode=replay";
+const CHIP = "t-body-s inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-full bg-surface px-4 text-ink transition-colors duration-150 hover:bg-surface-2 sm:min-h-9";
 
 /** Plain names go to a share-friendly /<ticker> path; mints and links go to /?q=. Works without JS too. */
 export function SearchForm({ initial, tryList, variant = "compact" }: { initial: string; tryList: string[]; variant?: "hero" | "compact" }) {
@@ -116,7 +120,27 @@ export function SearchForm({ initial, tryList, variant = "compact" }: { initial:
           {pending ? "…" : t("search.button")}
         </button>
       </div>
-      {chips && (
+      {hero && (
+        // one row at every width: it scrolls sideways on a phone instead of wrapping over the verdict
+        <div className="mx-auto mt-3 flex max-w-[720px] items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] min-[720px]:justify-center" data-samples="">
+          <span className="t-caption shrink-0 text-muted">{t("search.try")}:</span>
+          {["QRL", "TSLA"].map((q) => (
+            <a key={q} className={CHIP} href={`/${q.toLowerCase()}`} data-chip={q}>
+              {q}
+            </a>
+          ))}
+          <a className={CHIP} href={`/?q=${EXAMPLE_MINT}`} data-chip="mint">
+            {t("search.try_mint")}
+          </a>
+          <a className={CHIP} href={EXAMPLE_TX} data-chip="tx">
+            {t("search.try_tx")}
+          </a>
+          <a className={CHIP} href={EXAMPLE_UNSURE} data-chip="unsure">
+            {t("search.try_unsure")}
+          </a>
+        </div>
+      )}
+      {chips && !hero && (
         <div className={`mx-auto mt-3 flex flex-wrap items-center gap-2 ${hero ? "max-w-[640px] justify-center" : "max-w-[956px]"}`} data-try="">
           <span className="t-caption text-muted">{t("search.try")}:</span>
           {items.map((q) => (

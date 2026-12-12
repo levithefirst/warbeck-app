@@ -12,6 +12,9 @@ import { HomeSections } from "./site/HomeSections";
 import { payloadFrom } from "@/lib/payload";
 import { t } from "@/i18n";
 import type { CheckResult } from "@/lib/check";
+import { freshLabel } from "@/lib/fresh";
+import { bakedFor } from "@/lib/baked";
+import { Badge } from "./ui";
 
 /** A pasted mint: what that mint is comes first (no pool search needed), then the asset's own answer. */
 async function LeadPart({ job, runKey, nested }: { job: Job; runKey: string; nested: boolean }) {
@@ -95,13 +98,55 @@ function readTime(r: CheckResult | null): string | null {
   return stamp ? t("site.window_read", { time: stamp }) : null;
 }
 
+/** The live chip: "Live read" only for a read under 5 minutes old, else how old it is, with a link to read again. */
+function Fresh({ r, query }: { r: CheckResult | null; query: string }) {
+  const at = r && (r.kind === "asset" || r.kind === "mint") ? r.readAt : null;
+  const f = freshLabel(at);
+  return (
+    <span data-fresh={f.live ? "live" : "cached"}>
+      {f.text}
+      {!f.live && (
+        <>
+          {" · "}
+          <a href={`/${encodeURIComponent(query)}`} className="underline" data-refresh="">
+            {t("site.window_refresh")}
+          </a>
+        </>
+      )}
+    </span>
+  );
+}
+
+async function FreshPart({ job, query }: { job: Job; query: string }) {
+  return <Fresh r={await job.full.catch(() => null)} query={query} />;
+}
+
 async function ReadTime({ job }: { job: Job }) {
   return <>{readTime(await job.full.catch(() => null))}</>;
 }
 
-function Starting({ runKey }: { runKey: string }) {
+/** The last full read baked at build time, labelled with its date, shown only until the live read is in. */
+function BakedLine({ query }: { query: string }) {
+  const b = bakedFor(query);
+  if (!b || !b.title) return null;
+  const d = new Date(b.readAt);
+  const day = Number.isFinite(d.getTime()) ? `${d.getUTCDate()} ${d.toLocaleString("en-US", { month: "short", timeZone: "UTC" })}` : "";
+  return (
+    <section className="orv-sq orv-sq-22 bg-surface p-5 sm:p-6" data-baked="">
+      <p className="t-mono-eyebrow text-muted">{t("baked.label", { day })}</p>
+      <p className="mt-2 text-xl font-medium leading-snug tracking-[-0.02em]">
+        {b.verdict && <Badge verdict={b.verdict} />} <span>{b.title}</span>
+      </p>
+      {b.copies != null && <p className="mt-2">{t("baked.copies", { n: b.copies })}</p>}
+      <p className="mt-2 text-sm text-muted">{t("baked.note")}</p>
+    </section>
+  );
+}
+
+function Starting({ runKey, query }: { runKey: string; query: string }) {
   return (
     <div className="space-y-5">
+      <BakedLine query={query} />
       <HeaderSkeleton />
       <Progress runKey={runKey} steps={[{ key: "progress.coins", done: false }]} />
     </div>
@@ -124,6 +169,7 @@ export async function VerdictPage({ query, sp, home = false }: { query: string; 
         snapshot={snapshot}
         home={home}
         readAt={readTime(quick)}
+        fresh={<Fresh r={quick} query={query} />}
         // nothing was read for a page that found nothing: no Live read pill on it (final brief item 14)
         chip={quick.kind === "nomatch" && !quick.token ? "none" : "mode"}
         after={home ? <HomeSections mode={mode} /> : null}
@@ -145,6 +191,11 @@ export async function VerdictPage({ query, sp, home = false }: { query: string; 
           <ReadTime job={job} />
         </Suspense>
       }
+      fresh={
+        <Suspense fallback={<span data-reading="">{t("site.window_reading")}</span>}>
+          <FreshPart job={job} query={query} />
+        </Suspense>
+      }
       after={home ? <HomeSections mode={mode} /> : null}
     >
       {home && (
@@ -153,7 +204,7 @@ export async function VerdictPage({ query, sp, home = false }: { query: string; 
         </Suspense>
       )}
       {!home && <PoisonAlert query={query} />}
-      <Suspense key={runKey} fallback={<Starting runKey={runKey} />}>
+      <Suspense key={runKey} fallback={<Starting runKey={runKey} query={query} />}>
         <LeadPart job={job} runKey={runKey} nested={home} />
       </Suspense>
     </Shell>

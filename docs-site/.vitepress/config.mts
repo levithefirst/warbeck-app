@@ -34,6 +34,7 @@ export default defineConfig({
       { text: 'Start here', items: [
         { text: 'What Warbeck does for you', link: '/guide/what-is-warbeck' },
         { text: 'Quick start', link: '/guide/quick-start' },
+        { text: 'Name or mint, both work', link: '/guide/name-or-mint' },
       ]},
       { text: 'Using it', items: [
         { text: 'Reading a result', link: '/guide/reading-a-result' },

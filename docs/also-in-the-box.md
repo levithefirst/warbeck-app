@@ -1,5 +1,7 @@
 # Also in the box
 
+<!-- Moved out of the README in round 3 to keep it short. -->
+
 - **Share card and routes:** `/qrl`, `/anthropic`, any `/{ticker}`, with a `next/og` card at `/{ticker}/opengraph-image` and a copy-link button. Card text comes from the data in use.
 - **Receipts drawer:** tap any number to jump to the read it came from (endpoint, time, file in replay). A test fails if a number renders without a source.
 - **Solana Action (blink):** `GET /api/actions/verdict/{ticker}` and `/actions.json`. It carries a verdict, not a trade: the button is disabled and there is nothing to sign. Its icon is the share card at a path ending in `.png` (`/card/{ticker}.png`).
@@ -17,7 +19,6 @@
     "query": "QRL",
     "complete": true,
     "state": "complete",
-    "count": 74,
     "stamp": "5 Dec 2026, 14:43 WAT",
     "readAt": "2026-12-05T13:43:56.000Z",
     "source": {

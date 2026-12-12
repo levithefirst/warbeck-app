@@ -15,6 +15,18 @@ export function Src({ id, children, className = "" }: { id: string; children: Re
   );
 }
 
+/**
+ * A figure inside a summary (or another control): tied to its receipt by data-src, but not a link itself,
+ * because a link inside a summary is a control inside a control. The receipt stays one tap away in the drawer.
+ */
+export function SrcText({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <span data-src-text={id} className="tabular">
+      {children}
+    </span>
+  );
+}
+
 /** A figure or identifier whose source is an external page (Solscan, CoinGecko). */
 export function SrcLink({ href, children, className = "", label }: { href: string; children: ReactNode; className?: string; label?: string }) {
   return (

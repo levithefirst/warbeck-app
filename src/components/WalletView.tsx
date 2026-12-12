@@ -1,10 +1,10 @@
 import { t } from "@/i18n";
 import { amount, usd } from "@/lib/format";
-import type { WalletResult, WalletRow } from "@/lib/wallet";
+import { HOLDINGS_CAP, type WalletResult, type WalletRow } from "@/lib/wallet";
 import { Mint, ReceiptsDrawer } from "./CheckView";
 import type { Cleanup } from "@/lib/extras/cleanup";
 import { CleanupPanel, CleanupSummary } from "./WalletCleanup";
-import { Badge, Reasons, Src, T } from "./ui";
+import { Badge, Reasons, Src, SrcText, T } from "./ui";
 import { LookalikeReason, TokenName } from "./LookalikeName";
 
 function Row({ row, cleanup }: { row: WalletRow; cleanup?: Cleanup }) {
@@ -21,10 +21,10 @@ function Row({ row, cleanup }: { row: WalletRow; cleanup?: Cleanup }) {
       </div>
       <p className="mt-1 text-sm">
         <T k="wallet.holds" v={{ amt: row.src ? <Src id={row.src}>{amount(row.amount)}</Src> : amount(row.amount), sym: row.symbol }} />
-        {row.valueUsd != null && row.src && (
+        {row.valueUsd != null && (row.valueSrc ?? row.src) && (
           <>
             {" "}
-            <T k="wallet.value" v={{ usd: <Src id={row.src}>{usd(row.valueUsd)}</Src> }} />
+            <T k="wallet.value" v={{ usd: <Src id={(row.valueSrc ?? row.src)!}>{usd(row.valueUsd)}</Src> }} />
           </>
         )}
       </p>
@@ -91,7 +91,12 @@ export function WalletView({ r, cleanup }: { r: WalletResult; cleanup?: Cleanup 
         )}
         {r.kind === "wallet" && r.capped && (
           <p className="mt-2 text-sm" data-capped="">
-            <T k="wallet.capped" v={{ total: <Src id={holdSrc}>{r.total}</Src> }} />
+            <T k="wallet.capped" v={{ total: <Src id={holdSrc}>{r.total}</Src>, cap: <Src id={holdSrc}>{HOLDINGS_CAP}</Src> }} />
+          </p>
+        )}
+        {r.kind === "wallet" && !r.capped && (
+          <p className="mt-2 text-sm text-muted" data-scanned="">
+            <T k="wallet.scanned" v={{ n: r.total, total: <Src id={holdSrc}>{r.total}</Src> }} />
           </p>
         )}
         {r.kind === "wallet" && cleanup && r.copies.length > 0 && <CleanupSummary c={cleanup} holdSrc={holdSrc} claimSrc={r.receipts.find((x) => x.id.startsWith("gt-multi"))?.id ?? holdSrc} />}
@@ -109,7 +114,7 @@ export function WalletView({ r, cleanup }: { r: WalletResult; cleanup?: Cleanup 
           )}
           <details className="orv-sq orv-sq-18 bg-surface p-4" data-wallet-other="">
             <summary className="inline-flex min-h-11 items-center font-medium">
-              <T k="wallet.other" v={{ n: <Src id={holdSrc}>{r.other}</Src> }} />
+              <T k="wallet.other" v={{ n: <SrcText id={holdSrc}>{r.other}</SrcText> }} />
             </summary>
           </details>
         </>

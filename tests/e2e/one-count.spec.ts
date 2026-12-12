@@ -23,7 +23,7 @@ test("one count everywhere: home, /qrl, share card, Blink", async ({ page, reque
   const b = await blink.json();
   expect(b.description).toContain(`${homeN} copies found`);
   expect(b.description).toContain(stamp!);
-  expect(b.disabled).toBe(true);
+  expect(b.links.actions[0].label).toBe("Open full verdict");
 });
 
 /** M4: the page wording comes from the payload. No "capped at" next to a different page number. */

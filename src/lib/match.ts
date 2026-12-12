@@ -10,6 +10,9 @@ import { issuerMint } from "./issuers";
 import { containsWords, memo, norm, normSymbol, spacedLetters } from "./normalize";
 import { lookalikeFindings, skeleton, type Mark } from "./lookalike";
 import type { Coin, JupInfo, Rwa } from "./types";
+import PRIVATE_JSON from "../data/private-names.json";
+
+const PRIVATE = PRIVATE_JSON as { names: Array<{ id: string; name: string; symbol: string; aliases?: string[] }> };
 
 export type Verdict = "real" | "copy" | "unsure";
 
@@ -281,7 +284,10 @@ export function exactMatches(query: string, coins: Coin[], rwas: Rwa[]): Candida
     const id = byId[2].toLowerCase();
     if (byId[1].toLowerCase() === "rwa") {
       const r = rwas.find((x) => x.id === id);
-      if (!r) return [];
+      if (!r) {
+        const p = id.startsWith(PRIVATE_PREFIX) ? PRIVATE.names.find((x) => x.id === id.slice(PRIVATE_PREFIX.length)) : null;
+        return p ? [privateName(p.name)!] : [];
+      }
       // the same pre-IPO rule as a typed name: a company with a "(Pre-IPO)" record is pre-IPO by id too (final brief item 19)
       const core = norm(assetCore(r.name));
       const isPre = rwas.some((x) => /\(pre-?ipo\)/i.test(x.name) && norm(assetCore(x.name)) === core);
@@ -302,8 +308,23 @@ export function exactMatches(query: string, coins: Coin[], rwas: Rwa[]): Candida
   const rwaId = rwas.find((r) => r.id === slug);
   if (rwaId) return matchesFor(norm(rwaId.name), normSymbol(rwaId.symbol), [], rwas).filter((c) => c.id === rwaId.id || norm(c.name) === norm(assetCore(rwaId.name)));
   const bare = q.replace(QUERY_SUFFIX, "");
-  if (bare !== q && bare) return matchesFor(bare, bare.replace(/\s+/g, ""), coins, rwas).filter((c) => c.tier === 0);
-  return [];
+  if (bare !== q && bare) {
+    const m = matchesFor(bare, bare.replace(/\s+/g, ""), coins, rwas).filter((c) => c.tier === 0);
+    if (m.length) return m;
+  }
+  // CoinGecko lists nothing by this name: a famous private company or product gets a verdict, not a 404
+  const priv = privateName(q) ?? (bare !== q ? privateName(bare) : null);
+  return priv ? [priv] : [];
+}
+
+/** The private-name id prefix: "cg:rwa:private-deepseek" names one exactly. */
+export const PRIVATE_PREFIX = "private-";
+
+/** A famous private company or product (bundled list), by name or alias only, never by a bare ticker. */
+export function privateName(q: string): Candidate | null {
+  const n = norm(q);
+  const hit = PRIVATE.names.find((x) => norm(x.name) === n || (x.aliases ?? []).some((a) => norm(a) === n) || x.id === n.replace(/\s+/g, "-"));
+  return hit ? { kind: "rwa", id: `${PRIVATE_PREFIX}${hit.id}`, name: hit.name, symbol: hit.symbol, platforms: {}, assetType: "private", tier: 0, isVersion: false } : null;
 }
 
 /**

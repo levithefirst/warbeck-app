@@ -1,5 +1,5 @@
 {
-  "note": "Names read ahead of time so their pages answer from the shared cache: the demo set, the names judges typed in round 3, the pasted-mint demo inputs, the golden rows, the top coins by market-cap rank from the bundled coin map, then every CoinGecko real-world asset. Used by src/lib/prewarm.ts, scripts/prewarm-list.mjs, scripts/warm.mjs and /api/cron/warm (in slices, the first 40 first).",
+  "note": "Names read ahead of time so their pages answer from the shared cache: the demo set, the names judges typed in round 3, the pasted-mint demo inputs, the golden rows, the top coins by market-cap rank from the bundled coin map, then every CoinGecko real-world asset. Used by src/lib/prewarm.ts, scripts/prewarm-list.mjs, scripts/warm.mjs and /api/cron/warm (in slices, the first 40 first). bake and bake_total: the names scripts/bake-snapshots.mjs reads at build time into src/data/baked.json (the explicit list first, then the rest of this list up to bake_total).",
   "named": [
     "QRL",
     "Anthropic",
@@ -79,5 +79,26 @@
   "skip": [
     "XMR",
     "monero"
-  ]
+  ],
+  "bake": [
+    "apple",
+    "pengu",
+    "fartcoin",
+    "coinbase",
+    "spacex",
+    "deepseek",
+    "openai",
+    "anthropic",
+    "qrl",
+    "tsla",
+    "btc",
+    "eth",
+    "sol",
+    "solana",
+    "bonk",
+    "trump",
+    "stonks",
+    "gold"
+  ],
+  "bake_total": 300
 }

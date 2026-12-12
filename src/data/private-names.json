@@ -1,0 +1,28 @@
+{
+  "note": "Famous private companies and products with no public shares and no token. Used only when CoinGecko's coin list and real-world asset list hold no match for the name, so a page like /deepseek gets a verdict (CoinGecko lists no real one, here is how many Solana tokens use the name) instead of a 404. CoinGecko wins whenever it lists the name.",
+  "names": [
+    { "id": "deepseek", "name": "DeepSeek", "symbol": "DEEPSEEK" },
+    { "id": "openai", "name": "OpenAI", "symbol": "OPENAI", "aliases": ["chatgpt"] },
+    { "id": "spacex", "name": "SpaceX", "symbol": "SPACEX" },
+    { "id": "starlink", "name": "Starlink", "symbol": "STARLINK" },
+    { "id": "neuralink", "name": "Neuralink", "symbol": "NEURALINK" },
+    { "id": "xai", "name": "xAI", "symbol": "XAI", "aliases": ["grok"] },
+    { "id": "stripe", "name": "Stripe", "symbol": "STRIPE" },
+    { "id": "databricks", "name": "Databricks", "symbol": "DATABRICKS" },
+    { "id": "mistral", "name": "Mistral AI", "symbol": "MISTRAL", "aliases": ["mistral"] },
+    { "id": "perplexity", "name": "Perplexity", "symbol": "PERPLEXITY" },
+    { "id": "bytedance", "name": "ByteDance", "symbol": "BYTEDANCE", "aliases": ["tiktok"] },
+    { "id": "shein", "name": "Shein", "symbol": "SHEIN" },
+    { "id": "discord", "name": "Discord", "symbol": "DISCORD" },
+    { "id": "canva", "name": "Canva", "symbol": "CANVA" },
+    { "id": "revolut", "name": "Revolut", "symbol": "REVOLUT" },
+    { "id": "epic-games", "name": "Epic Games", "symbol": "EPIC", "aliases": ["epic games", "fortnite"] },
+    { "id": "scale-ai", "name": "Scale AI", "symbol": "SCALE" },
+    { "id": "figure-ai", "name": "Figure AI", "symbol": "FIGURE" },
+    { "id": "midjourney", "name": "Midjourney", "symbol": "MIDJOURNEY" },
+    { "id": "character-ai", "name": "Character AI", "symbol": "CHARACTERAI", "aliases": ["character.ai"] },
+    { "id": "kraken", "name": "Kraken", "symbol": "KRAKEN" },
+    { "id": "anduril", "name": "Anduril", "symbol": "ANDURIL" },
+    { "id": "safe-superintelligence", "name": "Safe Superintelligence", "symbol": "SSI" }
+  ]
+}

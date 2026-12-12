@@ -46,6 +46,16 @@ export interface WalletReads {
   owner(addr: string): Promise<{ owner: string | null; receipt: Receipt }>;
   holdings(addr: string): Promise<{ holdings: Holding[]; receipts: Receipt[] }>;
   tokens(mints: string[]): Promise<{ byMint: Record<string, TokenFacts>; receipts: Receipt[] }>;
+  /** optional second price read, one batched call, for rows GeckoTerminal left without a price */
+  prices?(mints: string[]): Promise<{ byMint: Record<string, number>; receipt: Receipt | null }>;
+}
+
+export const JUP_PRICE = "https://lite-api.jup.ag/price/v3";
+
+export function jupPricesOf(data: Record<string, { usdPrice?: number | null } | null>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const [mint, v] of Object.entries(data ?? {})) if (v && typeof v.usdPrice === "number" && Number.isFinite(v.usdPrice)) out[mint] = v.usdPrice;
+  return out;
 }
 
 export interface WalletRow {
@@ -61,6 +71,8 @@ export interface WalletRow {
   reasons: Reason[];
   /** receipt of the name and price */
   src: string | null;
+  /** receipt of the dollar value when it came from the second price read */
+  valueSrc?: string;
   /** the held amount in the token's smallest unit, and its decimals (kept for the sell quote) */
   raw?: string;
   decimals?: number;
@@ -150,6 +162,17 @@ export class LiveWalletReads implements WalletReads {
       }
     }
     return { byMint, receipts };
+  }
+  async prices(mints: string[]) {
+    const ids = mints.slice(0, 50);
+    if (!ids.length) return { byMint: {}, receipt: null };
+    const url = `${JUP_PRICE}?ids=${ids.join(",")}`;
+    try {
+      const r = await fetchJson<Record<string, { usdPrice?: number | null } | null>>(url, { ttlMs: 120_000, retries: 1, timeoutMs: 3_000 });
+      return { byMint: jupPricesOf(r.data), receipt: { id: "jup-price", label: "src.jup_price", url, fetchedAt: r.fetchedAt, mode: "live" as const } };
+    } catch {
+      return { byMint: {}, receipt: null };
+    }
   }
 }
 
@@ -277,6 +300,19 @@ export async function walletCheck(address: string, src: DataSource, reads: Walle
       else if (c.bucket === "copy") copies.push(row);
       else if (c.bucket === "unsure") unsure.push(row);
       else other++;
+    }
+    // one batched second price read for the copies GeckoTerminal left without a price
+    const unpriced = copies.filter((r) => r.valueUsd == null);
+    if (unpriced.length && reads.prices) {
+      const pr = await reads.prices(unpriced.map((r) => r.mint));
+      if (pr.receipt) {
+        receipts.push(pr.receipt);
+        for (const r of unpriced)
+          if (pr.byMint[r.mint] != null) {
+            r.valueUsd = pr.byMint[r.mint] * r.amount;
+            r.valueSrc = pr.receipt.id;
+          }
+      }
     }
     const byValue = (a: WalletRow, b: WalletRow) => (b.valueUsd ?? -1) - (a.valueUsd ?? -1);
     return { kind: "wallet", address, copies: copies.sort(byValue), real: real.sort(byValue), unsure: unsure.sort(byValue), other, unread, total, capped, receipts, mode };

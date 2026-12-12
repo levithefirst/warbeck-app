@@ -51,18 +51,24 @@ export function PasteForm({ text }: { text: string }) {
       <label htmlFor="paste-text" className="block font-semibold">
         {t("paste.label")}
       </label>
-      <textarea
-        id="paste-text"
-        name="text"
-        defaultValue={text}
-        maxLength={PASTE_TEXT_MAX}
-        rows={5}
-        className="block w-full rounded-[14px] bg-field p-3 text-base ring-1 ring-line focus:outline-2 focus:outline-primary"
-        placeholder={t("paste.placeholder")}
-      />
-      <button type="submit" className="orv-btn orv-btn-primary t-button !h-11">
-        {t("paste.button")}
-      </button>
+      {/* the same field as the search box: surface, field border, primary border on focus, the button inside */}
+      <div className="flex flex-col gap-1 rounded-[28px] border border-field bg-surface p-1 focus-within:border-primary" data-paste-field="">
+        <textarea
+          id="paste-text"
+          name="text"
+          defaultValue={text}
+          maxLength={PASTE_TEXT_MAX}
+          rows={5}
+          className="block min-h-[140px] w-full resize-y bg-transparent px-4 pt-3 text-base text-ink outline-none placeholder:text-muted"
+          placeholder={t("paste.placeholder")}
+        />
+        <div className="flex justify-end">
+          <button type="submit" className="orv-btn orv-btn-primary t-button !h-11">
+            <span className="orv-sweep" aria-hidden="true" />
+            {t("paste.button")}
+          </button>
+        </div>
+      </div>
     </form>
   );
 }

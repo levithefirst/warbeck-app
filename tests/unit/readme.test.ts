@@ -6,11 +6,19 @@ const readme = readFileSync("README.md", "utf8");
 const lines = readme.split("\n");
 
 describe("M7: README final", () => {
-  it("no placeholder wording; the live link is in the opening lines and the video line is there to replace", () => {
+  it("line 3 is the dated Proof Line; the links line has the app, docs, bot, Blink and the 2 min video; four ways to check", () => {
     expect(readme).not.toMatch(/placeholder until the custom domain/i);
-    expect(lines.slice(0, 14)).toContain("- **Live:** https://warbeck.vercel.app");
-    expect(lines.slice(0, 14).join("\n")).toContain("- **Video (3 min):** ");
-    expect(lines.slice(0, 10).join("\n")).toContain("Everyone else asks is it safe. I ask is it the real one.");
+    expect(lines[2]).toMatch(/^\*\*Live today \(read \d{1,2} [A-Z][a-z]{2} \d{4}\): \d+ Solana tokens use QRL's name\. CoinGecko lists zero real ones\.\*\*/);
+    const links = lines[6];
+    for (const want of ["https://warbeck.vercel.app", "https://warbeck-docs.vercel.app", "https://t.me/warbeckbot", "https://dial.to/?action=solana-action:", "Video (2 min)"]) expect(links).toContain(want);
+    expect(readme).not.toMatch(/Video \(3 min\)/);
+    expect(lines[4]).toMatch(/^Verify the zero yourself, no key: `curl /);
+    expect(readme).toContain("| Four ways to check |");
+    for (const w of ["**Name**", "**Mint**", "**Transaction**", "**Wallet**"]) expect(readme).toContain(w);
+    expect(readme).toMatch(/^## What's next$/m);
+    expect(readme).toMatch(/synced from my private working repo on 9 Dec 2026/);
+    expect(readme).toContain("Everyone else asks is it safe. I ask is it the real one.");
+    expect(readme).not.toMatch(/\b74\b/);
   });
 
   it("screenshots are embedded with alt text, and every linked screenshot file exists", () => {
@@ -18,6 +26,8 @@ describe("M7: README final", () => {
     expect(imgs.length).toBeGreaterThanOrEqual(3);
     for (const [, alt, path] of imgs) {
       expect(alt.trim().length, path).toBeGreaterThan(5);
+      // the live Proof Line badge is the only remote image
+      if (path.startsWith("https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwarbeck.vercel.app%2Fapi%2Fverdict%2Fqrl")) continue;
       expect(existsSync(path), path).toBe(true);
     }
     for (const [, path] of readme.matchAll(/\]\((docs\/screens\/[^)]+)\)/g)) expect(existsSync(path), path).toBe(true);

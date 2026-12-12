@@ -1,5 +1,7 @@
 # Running, testing and timing
 
+<!-- Moved out of the README in round 3 to keep it short. -->
+
 Node 22 LTS (the supported range is 20.9 to 22; Node 24 also ran every command below in a cold run, with a pnpm engine warning). pnpm 10 (`corepack enable` gives you the pinned version; if it fails with a permission error, use `npm i -g pnpm@10.28.0` instead).
 
 ```bash

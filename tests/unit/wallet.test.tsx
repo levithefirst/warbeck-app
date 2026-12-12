@@ -85,7 +85,8 @@ describe("R3-M3: wallet check rules", () => {
     const r = await walletCheck(WALLET, fake(), new FakeReads({ owner: SYSTEM_PROGRAM, holdings }));
     expect(r.kind === "wallet" && r.capped).toBe(true);
     expect(r.kind === "wallet" && r.other + r.unread).toBe(HOLDINGS_CAP);
-    expect(doc(r).querySelector("[data-capped]")!.textContent).toBe("This wallet holds 120 tokens. I checked the first 100.");
+    expect(doc(r).querySelector("[data-capped]")!.textContent).toBe("This wallet holds 120 token accounts. I scanned the first 100. The rest were not checked.");
+    expect(doc(r).querySelector("[data-scanned]")).toBeNull();
   });
 
   it("PnL is not read keyless: the receipts drawer says it needs the hosted key", async () => {

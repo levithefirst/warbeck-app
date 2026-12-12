@@ -30,6 +30,7 @@ export function Shell({
   after,
   windowTitle,
   chip = "mode",
+  fresh,
 }: {
   children: ReactNode;
   query: string;
@@ -46,6 +47,8 @@ export function Shell({
   windowTitle?: string;
   /** the window chip: see Window */
   chip?: "mode" | "reading" | "none";
+  /** the live chip's text once the read time is known (see Window) */
+  fresh?: ReactNode;
 }) {
   return (
     <>
@@ -54,8 +57,8 @@ export function Shell({
       </a>
       <Nav home={home} />
       {home ? (
-        <div className="orv-page pt-20 text-center max-[1199px]:pt-16 max-[809px]:pt-12" data-hero="">
-          <div className="mx-auto flex max-w-[760px] flex-col items-center gap-6 max-[1199px]:gap-5 max-[809px]:gap-4">
+        <section aria-label={t("search.region")} className="orv-page pt-10 text-center max-[1199px]:pt-10 max-[809px]:pt-12" data-hero="">
+          <div className="mx-auto flex max-w-[760px] flex-col items-center gap-5 max-[809px]:gap-4">
             <p className="t-mono-eyebrow">{t("site.hero_eyebrow")}</p>
             <h1 className="t-display-xl">
               <span className="orv-line">
@@ -69,23 +72,24 @@ export function Shell({
               {t("app.tagline")}
             </p>
           </div>
-          <div className="mx-auto mt-8 max-w-[640px] text-left max-[1199px]:mt-6">
+          <div className="mx-auto mt-6 max-w-[720px] text-left">
             <SearchForm initial={query} tryList={tryList(mode)} variant="hero" />
             <OfflineBanner />
-            <p className="mt-2 text-center">
+            {/* the nav carries "See how it works" from 810 px up; on a phone it stays here */}
+            <p className="mt-2 text-center min-[810px]:hidden">
               <a href="#how" className="t-body-s inline-flex min-h-11 items-center font-medium text-ink underline decoration-line underline-offset-4 transition-colors duration-150 hover:decoration-ink" data-see-how="">
                 {t("site.see_how")}
               </a>
             </p>
           </div>
-        </div>
+        </section>
       ) : (
-        <div className="orv-page pt-6">
+        <section aria-label={t("search.region")} className="orv-page pt-6">
           <div className="orv-content">
             <SearchForm initial={query} tryList={tryList(mode)} />
             <OfflineBanner />
           </div>
-        </div>
+        </section>
       )}
       <main className={`orv-page [overflow-wrap:anywhere] ${home ? "pt-12 max-[1199px]:pt-10 max-[809px]:pt-8" : "pt-6 pb-20"}`}>
         <div className={home ? "relative mx-auto max-w-[1200px] pb-[120px] max-[1199px]:pb-24 max-[809px]:pb-16" : "orv-content"}>
@@ -94,7 +98,7 @@ export function Shell({
               <CoinBackdrop />
             </div>
           )}
-          <Window title={windowTitle ?? query} mode={mode} readAt={readAt} chip={chip} className={home ? "relative mx-auto max-w-[956px]" : ""}>
+          <Window title={windowTitle ?? query} mode={mode} readAt={readAt} chip={chip} fresh={fresh} className={home ? "relative mx-auto max-w-[956px]" : ""}>
             {children}
           </Window>
           {home && (
@@ -114,15 +118,7 @@ export function Shell({
         </div>
         {after}
       </main>
-      {home && (
-        <div className="orv-bottom-blur" aria-hidden="true">
-          <div />
-          <div />
-          <div />
-          <div />
-          <div />
-        </div>
-      )}
+      {/* no bottom blur: it smeared the verdict sentence on the first screen */}
       <SiteFooter mode={mode} snapshot={snapshot} toggle={toggle} home={home} />
       <ReceiptOpener />
       <CopyIconDelegate />

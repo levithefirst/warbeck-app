@@ -1,14 +1,18 @@
 import { expect, test } from "@playwright/test";
 
-/** S10 at 390 px: chips on the first visit, not after; long copy lists show the top 10 and "Show the other N". */
-test("first visit shows Try chips under the box, including a mint to paste; the next visit does not", async ({ page }) => {
+/** At 390 px: one row of sample chips under the home box on every visit; long copy lists show the top 10 and "Show the other N". */
+test("home shows one row of samples: QRL, TSLA, a mint, a tx and a Not sure example", async ({ page }) => {
   await page.goto("/");
-  const chips = page.locator("form [data-try]");
-  await expect(chips).toBeVisible();
-  await expect(chips.locator("[data-chip=QRL]")).toBeVisible();
-  await expect(chips.locator("[data-chip=mint]")).toHaveText("paste a mint");
+  const row = page.locator("form [data-samples]");
+  await expect(row).toBeVisible();
+  for (const c of ["QRL", "TSLA", "mint", "tx", "unsure"]) await expect(row.locator(`[data-chip=${c}]`)).toHaveCount(1);
+  await expect(row.locator("[data-chip=mint]")).toHaveText("paste a mint");
+  await expect(row.locator("[data-chip=tx]")).toHaveText("already bought? paste tx");
+  // one row: every chip sits on the same line
+  const tops = await row.locator("[data-chip]").evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(new Set(tops).size).toBe(1);
   await page.reload();
-  await expect(page.locator("form [data-try]")).toHaveCount(0);
+  await expect(page.locator("form [data-samples]")).toBeVisible();
 });
 
 test("the 'paste a mint' chip runs a pasted copy", async ({ page }) => {

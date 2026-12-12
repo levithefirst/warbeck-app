@@ -62,6 +62,17 @@ export async function readMintFacts(mint: string): Promise<MintFacts | null> {
   }
 }
 
+/** What the chain holds at an address: no account, an account that is not a token mint, a mint, or no answer. */
+export async function mintAccountState(addr: string): Promise<"missing" | "not_mint" | "mint" | "error"> {
+  try {
+    const [acc] = await rpcGetMultiple()([addr], "jsonParsed");
+    if (!acc) return "missing";
+    return parseMintAccount(addr, acc) ? "mint" : "not_mint";
+  } catch {
+    return "error";
+  }
+}
+
 const has = (s: Record<string, unknown> | undefined, k: string) => s != null && s[k] != null && s[k] !== "";
 
 /**

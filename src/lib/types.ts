@@ -116,6 +116,8 @@ export interface TokenInfo {
   /** "set": someone can still mint more (or freeze holders' tokens); "revoked": no one can; absent: not given */
   mintAuthority?: "set" | "revoked" | null;
   freezeAuthority?: "set" | "revoked" | null;
+  /** the share of the supply the 10 biggest holders own, in percent (GeckoTerminal holders.distribution_percentage.top_10) */
+  top10Pct?: number | null;
   /** a launchpad token (pump.fun and the like): still on its launch curve, or moved to a full pool */
   launchpad?: { completed: boolean; progress: number | null } | null;
   receiptId: string;

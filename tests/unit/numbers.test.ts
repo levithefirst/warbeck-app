@@ -45,7 +45,7 @@ export function problems(text: string, f: Facts): string[] {
 describe("R15: README and VIDEO-SCRIPT numbers match the default capture", () => {
   it("every written figure comes from the default capture", async () => {
     const f = await facts();
-    for (const doc of ["README.md", "VIDEO-SCRIPT.md"]) expect(problems(readFileSync(doc, "utf8"), f), doc).toEqual([]);
+    for (const doc of ["README.md", "docs/notes/VIDEO-SCRIPT.md"]) expect(problems(readFileSync(doc, "utf8"), f), doc).toEqual([]);
   });
 
   it("changing a number in the README makes it fail", async () => {

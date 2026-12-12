@@ -21,7 +21,7 @@ describe("R3-S9: the counts add up when some are Not sure", () => {
     expect(r.case).toBe("none");
     expect(r.unsure.length).toBe(1);
     const d = new JSDOM(renderToStaticMarkup(<CheckView r={r} />)).window.document;
-    const line = d.querySelector("[data-count-line] summary")!.textContent!;
+    const line = d.querySelector("[data-count-line] > p")!.textContent!;
     expect(line).toMatch(/^At least 3 Solana tokens use the name \(read .+\)\. 2 are copies and 1 is Not sure\./);
     expect(line).not.toContain("Every one is a copy");
   });

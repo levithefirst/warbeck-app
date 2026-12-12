@@ -7,6 +7,7 @@ import { hasProKey, pagesPerQuery, type DataMode } from "./config";
 import { dexLabel } from "./format";
 import { borrowedFrom, crowdOf, priceGapOf, volumeHoldersOf, type Truth } from "./truth";
 import { HttpError } from "./http";
+import { mintAccountState } from "./mint-facts";
 import { parseInput, type ParsedInput, type PastedFrom } from "./input";
 import {
   assetGuessesFromToken,
@@ -85,6 +86,8 @@ export interface TokenRow {
   coinId: string | null;
   issuer: string | null;
   market: Market | null;
+  /** GeckoTerminal token info for a copy: top 10 holders' share and the two authorities (read for the busiest copies) */
+  security?: { top10Pct: number | null; mintAuthority: "set" | "revoked" | null; freezeAuthority: "set" | "revoked" | null; src: string } | null;
 }
 
 /** What was pasted, for "You pasted a Birdeye link for ...". */
@@ -191,7 +194,7 @@ export interface TokenFacts {
 
 export type CheckResult =
   | CheckOk
-  | (Base & { kind: "nomatch"; tokenName?: string; mint?: string; evm?: string; suggest?: Suggestion[]; tx?: boolean; token?: TokenFacts; notSolana?: boolean })
+  | (Base & { kind: "nomatch"; tokenName?: string; mint?: string; evm?: string; suggest?: Suggestion[]; tx?: boolean; token?: TokenFacts; notSolana?: boolean; unknownMint?: "missing" | "not_mint" })
   | (Base & { kind: "unrecorded"; recorded: string[] })
   | (Base & { kind: "unavailable"; reason: "rate_limit" | "error" | "slow"; mint?: string; retried?: boolean });
 
@@ -281,7 +284,7 @@ async function chooseAsset(src: DataSource, text: string, coins: Coin[], rwas: R
 /** Which wording a tokenized RWA gets, from CoinGecko's asset_type (pre-IPO is read from a "(Pre-IPO)" record). */
 export function stockWord(assetType: string | undefined): "stock" | "preipo" | "etf" | "commodity" {
   const a = (assetType ?? "").toLowerCase();
-  if (a === "pre-ipo") return "preipo";
+  if (a === "pre-ipo" || a === "private") return "preipo";
   if (a === "etf" || a === "fund") return "etf";
   if (a === "commodity") return "commodity";
   return "stock";
@@ -454,14 +457,19 @@ async function assetPage(
           : kase === "wrapped"
             ? { verdict: null, key: family.length === 1 ? "headline.wrapped_one" : "headline.wrapped", vars: { name: asset.name, symbol: sym, n: family.length } }
             : family.length === 0
-              ? { verdict: "copy", key: "headline.stock_none", vars: { name: asset.name, symbol: sym } }
+              ? asset.assetType === "private"
+                ? { verdict: "copy", key: "headline.private_none", vars: { name: asset.name, symbol: sym } }
+                : { verdict: "copy", key: "headline.stock_none", vars: { name: asset.name, symbol: sym } }
               : stockWord(asset.assetType) === "commodity"
                 ? commodityHeadline(asset.name, family.filter((f) => f.role === "backed").length, family.filter((f) => f.role !== "backed").length)
                 : { verdict: "real", key: `headline.${stockWord(asset.assetType)}${family.length === 1 ? "_one" : ""}`, vars: { name: asset.name, n: family.length } };
   const heroFor = (markets: Record<string, Market>) => {
     const hero: Reason[] = [];
     const am = asset.kind === "coin" ? markets[asset.id] : undefined;
-    if (kase === "none" || (kase === "stock" && !family.length)) {
+    if (asset.assetType === "private") {
+      // a famous private name CoinGecko does not list at all: say so plainly, as for a pre-IPO company
+      hero.push({ key: "hero.private", vars: { asset: asset.name }, src: coinsReceipt });
+    } else if (kase === "none" || (kase === "stock" && !family.length)) {
       hero.push({ key: "reason.asset_not_on_solana", vars: { asset: asset.name }, src: coinsReceipt });
       if (am?.rank != null)
         hero.push(
@@ -629,6 +637,12 @@ async function assetPage(
   const [info, links] = await Promise.all([infoP, linksP]);
   ctx.add(info.receipts);
   if (links) ctx.add(links.receipt);
+  // the security line on each copy card: top 10 holders' share and the two authorities, as GeckoTerminal reads them
+  for (const r of rows) {
+    const ti = info.byMint[r.mint];
+    if (r.bucket === "copy" && ti && (ti.top10Pct != null || ti.mintAuthority || ti.freezeAuthority))
+      r.security = { top10Pct: ti.top10Pct ?? null, mintAuthority: ti.mintAuthority ?? null, freezeAuthority: ti.freezeAuthority ?? null, src: ti.receiptId };
+  }
   for (const r of rows) {
     const ti = info.byMint[r.mint];
     if (r.bucket !== "copy" || !ti || !links) continue;
@@ -1017,6 +1031,12 @@ export async function mintHead(src: DataSource, rawQuery: string): Promise<MintS
     const allow = issuerMint(mint);
     name = metaRes.meta?.name || jup?.name || (allow?.rule === "mint" ? allow.name : "");
     symbol = metaRes.meta?.symbol || jup?.symbol || (allow?.rule === "mint" ? allow.symbol : "");
+    // no name from any source: ask the chain itself. An address with no account, or one that is not a token
+    // mint, is a plain answer ("not a known token") however busy the other sources are
+    if (!name && !symbol && src.mode === "live") {
+      const acc = await mintAccountState(mint);
+      if (acc !== "mint" && acc !== "error") return { final: { kind: "nomatch", mint, unknownMint: acc, ...base(mint) } };
+    }
     // no name from either witness: if Jupiter did not answer either, say the sources failed, not "no match"
     if (!name && !symbol && jupDown && src.mode === "live") return { final: { kind: "unavailable", reason: "error", mint, retried, ...base(mint) } };
     if (!name && !symbol) return { final: { kind: "nomatch", mint, ...base(mint) } };
@@ -1173,6 +1193,7 @@ export function composeMint(page: CheckOk, head: MintHead, f: { focus: TokenRow;
   let focus = f.focus;
   if (onPage && focus.verdict === "real") focus = { ...focus, market: onPage.market, issuer: onPage.issuer ?? focus.issuer };
   if (onPage && !focus.pools.length && onPage.pools.length) focus = { ...focus, pools: onPage.pools, firstPool: onPage.firstPool, vol24: onPage.vol24 };
+  if (onPage?.security && !focus.security) focus = { ...focus, security: onPage.security };
   const receipts = new Map<string, Receipt>();
   for (const r of [...page.receipts, ...head.receipts, ...f.receipts]) if (!receipts.has(r.id)) receipts.set(r.id, r);
   const real = new Set(page.real.map((x) => x.coinId));

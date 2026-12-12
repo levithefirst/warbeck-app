@@ -1,5 +1,7 @@
 # Known limits
 
+<!-- Moved out of the README in round 3 to keep it short. -->
+
 - The copy count is a floor: 3 GeckoTerminal search pages per query keyless, 5 with the hosted key, ranked by volume.
 - A bridge CoinGecko has not listed yet shows as a Copy or Not sure until CoinGecko maps it.
 - Keyless CoinGecko throttles quickly (HTTP 429). The app paces calls and falls back to the bundled coin map or the labelled replay, and says which.

@@ -12,6 +12,7 @@ export function Window({
   children,
   className = "",
   chip = "mode",
+  fresh,
 }: {
   title: string;
   mode: "live" | "replay";
@@ -20,6 +21,8 @@ export function Window({
   className?: string;
   /** "mode": Live read or Recorded replay; "reading": the mode is not known yet (the loading screen); "none": no chip */
   chip?: "mode" | "reading" | "none";
+  /** a live window's chip text when the read is known: "Live read" only when it is under 5 minutes old */
+  fresh?: ReactNode;
 }) {
   const live = chip === "reading" || mode === "live";
   return (
@@ -35,7 +38,7 @@ export function Window({
             >
               {/* the live dot pulses while the read time is still streaming in, then holds still */}
               <span className={`orv-live-dot h-1.5 w-1.5 rounded-full ${live ? "bg-live" : "bg-inverse dark:bg-ink"}`} aria-hidden="true" />
-              {chip === "reading" ? <span data-reading="">{t("site.window_reading")}</span> : t(mode === "live" ? "site.window_live" : "site.window_replay")}
+              {chip === "reading" ? <span data-reading="">{t("site.window_reading")}</span> : mode === "live" && fresh ? fresh : t(mode === "live" ? "site.window_live" : "site.window_replay")}
             </span>
           )}
         </span>

@@ -36,12 +36,12 @@ describe("R6: one shared read for the page, the card and the Blink", () => {
     expect(card.line).toContain("2 copies found.");
     expect(blink.description).toContain("2 copies found.");
     expect(blink.description).toContain(stamp);
-    expect(blink.disabled).toBe(true);
+    expect(blink.links.actions[0].label).toBe("Open full verdict");
   });
 });
 
 describe("R6: no hard-coded copy counts", () => {
-  const files = ["README.md", "VIDEO-SCRIPT.md", "src/i18n/en.ts", "src/app/page.tsx", "src/app/layout.tsx", "src/lib/share.ts", "src/lib/og.tsx"];
+  const files = ["README.md", "docs/notes/VIDEO-SCRIPT.md", "src/i18n/en.ts", "src/app/page.tsx", "src/app/layout.tsx", "src/lib/share.ts", "src/lib/og.tsx"];
   it.each(files)("%s has no fixed count of Solana tokens", (f) => {
     const s = readFileSync(f, "utf8");
     expect(s).not.toContain("28 Solana tokens");
@@ -117,7 +117,7 @@ describe("M4: one payload for page, API, card and Blink", () => {
     expect(s.card.stamp).toBe(p.stamp);
     expect(s.blink.description).toContain(p.stamp);
     expect(s.blink.description).toContain("A read-only verdict, there is nothing to sign.");
-    expect(s.blink.disabled).toBe(true);
+    expect(s.blink.links.actions[0].label).toBe("Open full verdict");
     // one page wording, from the payload: "N search pages across M searches, up to K pages each"
     expect(s.html).toContain(p.pagesText);
     expect(p.pagesText).toMatch(/^\d+ search pages? across \d+ search(es)?, up to \d+ pages? each$/);

@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { isSolanaAddress, txSignature } from "@/lib/input";
 import { isUnknownName } from "@/lib/known";
 import { INPUT_MAX, inputTooLong } from "@/lib/limits";
 
@@ -24,6 +25,9 @@ export function proxy(request: NextRequest) {
   if (!candidates.some(inputTooLong)) {
     // a page path that names nothing answers 404; the page still renders its own "found nothing" help
     const page = url.pathname.match(/^\/([^/]+)$/)?.[1];
+    // /tx/{not a signature} and /wallet/{not an address}: a real 404, the page explains in plain words
+    const bad = badPath(url.pathname);
+    if (bad && (request.method === "GET" || request.method === "HEAD")) return NextResponse.rewrite(url, { status: 404 });
     if (page && (request.method === "GET" || request.method === "HEAD") && isUnknownName(candidates[candidates.length - 1] ?? page)) return NextResponse.rewrite(url, { status: 404 });
     return NextResponse.next();
   }
@@ -33,6 +37,18 @@ export function proxy(request: NextRequest) {
     `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Too long · warbeck</title></head><body style="font-family:Georgia,serif;background:#F6F2E8;color:#1C1A16;max-width:36rem;margin:3rem auto;padding:0 1rem"><h1>Too long</h1><p>${msg}</p><p><a href="/">Back to warbeck</a></p></body></html>`,
     { status: 400, headers: { "content-type": "text/html; charset=utf-8" } },
   );
+}
+
+function badPath(pathname: string): boolean {
+  const m = pathname.match(/^\/(tx|wallet)\/([^/]+)\/?$/);
+  if (!m) return false;
+  let v = m[2];
+  try {
+    v = decodeURIComponent(v);
+  } catch {
+    return true;
+  }
+  return m[1] === "tx" ? !txSignature(v) : !isSolanaAddress(v.trim());
 }
 
 export const config = {

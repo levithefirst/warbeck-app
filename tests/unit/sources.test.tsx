@@ -17,7 +17,8 @@ function unsourcedFigures(doc: Document): string[] {
     let ok = false;
     while (el) {
       if (el.id === "receipts") ok = true;
-      const id = el.getAttribute("data-src");
+      // a figure inside a summary is plain text tied to its receipt (data-src-text), not a link
+      const id = el.getAttribute("data-src") ?? el.getAttribute("data-src-text");
       if (id) {
         if (!receipts.has(id)) bad.push(`receipt "${id}" missing for "${text.trim()}"`);
         ok = true;

@@ -418,10 +418,16 @@ export interface GtInfo {
   twitter_handle?: string | null;
   telegram_handle?: string | null;
   coingecko_coin_id?: string | null;
-  holders?: { count?: number | null } | null;
+  holders?: { count?: number | null; distribution_percentage?: { top_10?: string | number | null } | null } | null;
   mint_authority?: string | null;
   freeze_authority?: string | null;
   launchpad_details?: { completed?: boolean | null; graduation_percentage?: number | null } | null;
+}
+
+/** "99.7075" to 99.7; anything that is not a share from 0 to 100 is not given. */
+export function top10Of(v: string | number | null | undefined): number | null {
+  const n = typeof v === "number" ? v : v != null && v !== "" ? Number(v) : NaN;
+  return Number.isFinite(n) && n >= 0 && n <= 100 ? n : null;
 }
 
 /** GeckoTerminal says "yes" or "no" for an authority; anything else is not given. */
@@ -445,6 +451,7 @@ export function tokenInfoOf(mint: string, a: GtInfo, receiptId: string): TokenIn
     freezeAuthority: authority(a.freeze_authority),
     launchpad: lp ? { completed: !!lp.completed, progress: typeof lp.graduation_percentage === "number" ? lp.graduation_percentage : null } : null,
     holders: typeof a.holders?.count === "number" ? a.holders.count : null,
+    top10Pct: top10Of(a.holders?.distribution_percentage?.top_10),
     websites: (a.websites ?? []).filter(Boolean),
     twitter: a.twitter_handle || null,
     telegram: a.telegram_handle || null,

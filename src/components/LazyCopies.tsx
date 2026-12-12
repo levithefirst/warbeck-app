@@ -2,7 +2,9 @@
 import { useState } from "react";
 import { t } from "@/i18n";
 import { day, usd } from "@/lib/format";
-import { Src, T } from "./ui";
+import { Src, SrcText, T } from "./ui";
+import type { TokenRow } from "@/lib/check";
+import { SecurityLine } from "./SecurityLine";
 
 interface Row {
   mint: string;
@@ -10,6 +12,7 @@ interface Row {
   symbol: string;
   firstPool: { createdAt: string | null; receiptId: string } | null;
   pools: Array<{ vol24Usd: number | null; receiptId: string }>;
+  security?: TokenRow["security"];
 }
 
 /**
@@ -32,7 +35,7 @@ export function LazyCopies({ api, shown, total, fallbackSrc }: { api: string; sh
     <details className="orv-sq orv-sq-18 bg-surface p-4 sm:p-5" data-group="more-copies" onToggle={(e) => load((e.currentTarget as HTMLDetailsElement).open)}>
       <summary className="inline-flex min-h-11 items-center font-medium underline">
         <span>
-          <T k="copies.show_rest" v={{ n: <Src id={fallbackSrc}>{total - shown}</Src>, shown: <Src id={fallbackSrc}>{shown}</Src>, total: <Src id={fallbackSrc}>{total}</Src> }} />
+          <T k="copies.show_rest" v={{ n: <SrcText id={fallbackSrc}>{total - shown}</SrcText>, shown: <SrcText id={fallbackSrc}>{shown}</SrcText>, total: <SrcText id={fallbackSrc}>{total}</SrcText> }} />
         </span>
       </summary>
       {!rows && !failed && (
@@ -65,6 +68,7 @@ export function LazyCopies({ api, shown, total, fallbackSrc }: { api: string; sh
                     · {t("pool.volume")} <Src id={p.receiptId}>{usd(p.vol24Usd)}</Src>
                   </>
                 )}
+                <SecurityLine row={{ security: row.security ?? null, firstPool: row.firstPool?.createdAt ? { ...row.firstPool, createdAt: row.firstPool.createdAt } as TokenRow["firstPool"] : null }} />
               </li>
             );
           })}

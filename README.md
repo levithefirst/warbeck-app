@@ -1,19 +1,30 @@
-# warbeck: type any famous coin or stock and see if it really exists on Solana, or if you're about to buy a copy.
+# warbeck: type a famous coin or stock and see if it really exists on Solana, or if you are about to buy a copy.
 
-Everyone else asks is it safe. I ask is it the real one.
+**Live today (read 12 Dec 2026): 123 Solana tokens use QRL's name. CoinGecko lists zero real ones.** ![Solana tokens using QRL's name, read live](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwarbeck.vercel.app%2Fapi%2Fverdict%2Fqrl&query=%24.count&label=right%20now&color=B83A00&cacheSeconds=3600)
 
-**Why it helps you:** you see a famous name on a Solana token and wonder if it is the real thing. Paste it here and get one clear answer in seconds: **Real**, **Copy** or **Not sure**, with the reasons next to it. No wallet, no key, no jargon.
+Verify the zero yourself, no key: `curl -s "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" | grep -o '"platforms":{[^}]*}'` prints `"platforms":{"":""}`: QRL has no Solana mint, so every QRL on Solana is a copy.
 
-**Built for this hackathon:** a new project, started 5 Dec 2026 (Long Tail, Consumer track). Nothing here existed before 1 Dec.
+[App](https://warbeck.vercel.app) · [Docs](https://warbeck-docs.vercel.app) · [@warbeckbot on Telegram](https://t.me/warbeckbot) · [Blink on dial.to](https://dial.to/?action=solana-action:https://warbeck.vercel.app/api/actions/verdict/qrl) · [Video (2 min)](https://youtu.be/jx-wapYQae4)
 
-One search tells me where the real asset lives, which Solana tokens CoinGecko maps to it (Real), which only borrow its name (Copy), and when the sources disagree (Not sure). Every number on the page links to the read it came from, and I say what I did not read.
+| Four ways to check | Paste | Where |
+|---|---|---|
+| **Name** | `QRL`, `Tesla`, `$TRUMP`, `DeepSeek` | `/{name}` |
+| **Mint** | any Solana mint, or a pump.fun, DexScreener, Jupiter, Birdeye or Solscan link | `/?q={mint}` |
+| **Transaction** | a swap signature: "did I buy the real one?" | `/tx/{signature}` |
+| **Wallet** | an address: "do I already own a copy?" | `/wallet/{address}` |
 
-- **Live:** https://warbeck.vercel.app
-- **Docs:** https://warbeck-docs.vercel.app (how a check works, reading a result, API; source in [docs-site/](docs-site))
-- **Video (3 min):** https://youtu.be/jx-wapYQae4
-- **Run it:** Node 22 LTS (20.9 to 22), then `pnpm i && pnpm dev:replay` and open http://localhost:3000. No .env, no key, no wallet.
+Everyone else asks is it safe. I ask is it the real one. One search tells me where the real asset lives, which Solana tokens CoinGecko maps to it (Real), which only borrow its name (Copy), and when the sources disagree (Not sure). Every number on the page links to the read it came from, and I say what I did not read.
 
-QRL is the clearest case. CoinGecko lists no Solana mint for QRL, so every Solana token using its name is a copy, the oldest and the biggest included. The recorded read of 5 Dec 2026, 14:43 WAT found at least 74 copies; the number moves with every live read, and the page always says when it read. You can check the core fact yourself with no key: `curl -s "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" | grep -o '"platforms":{[^}]*}'` prints `"platforms":{"":""}`.
+**Run it:** Node 22 LTS (20.9 to 22), then `pnpm i && pnpm dev:replay` and open http://localhost:3000. That opens the labelled capture of 5 Dec 2026, 14:43 WAT. No .env, no key, no wallet.
+
+**About this repo:** the public repo was first synced from my private working repo on 9 Dec 2026 and last synced on 12 Dec 2026. Later work lands there first and is synced in batches, so the live app can be ahead of this code.
+
+## What's next
+
+- Bake the top 300 names before each deploy so every famous name opens on its last full read.
+- More issuers of tokenized stocks, so fewer Real tokens show as Not sure.
+- Alerts in the Telegram bot when a new copy of a name you follow opens a pool.
+- The same check on Base and BNB Chain, from the same CoinGecko map.
 
 *Named after Perkin Warbeck, the 1490s pretender who fooled Europe's courts as a lost English prince. Copies on Solana do the same with famous names.*
 
@@ -25,18 +36,6 @@ Two more checks sit next to the search:
 
 - **Did I buy the real one?** Paste a transaction signature (or a Solscan link to one) at `/tx/{signature}`. I read the transaction from Solana RPC, find the token the buyer received, and run the same real-or-copy check on that mint.
 - **Wallet check.** Paste a wallet address at `/wallet/{address}`. I read the wallet's token accounts from Solana RPC and mark each holding Real, Copy or Not sure, so you can see if anything you hold borrows a famous name.
-
-## New features
-
-- **The real address on a Copy** shows the real coin's full Solana address, with the first and last 4 characters in bold, plus a copy button, Solscan and Jupiter links. A read-only Jupiter quote line says which address a swap would hand you. Warbeck never trades or signs.
-- **Fake-address catcher.** An address that starts and ends like a listed coin's real one, but has a different middle, gets a plain warning that shows both addresses.
-- **Copy next to the real coin.** Price, market cap, the pool money charts show versus what is really in the pool, first pool date, mint and freeze authority, the Token-2022 line, and what selling 100 dollars of it would get back, from a Jupiter quote.
-- **First-copy explainer.** Three plain steps the first time someone gets a Copy, remembered as dismissed in the browser.
-- **Paste a whole post** (`/paste`). Paste an X post or Telegram message, or share it from a phone, and up to 5 tickers, addresses and token links in it are checked.
-- **Wallet clean-up** (`/wallet/{address}`). For copies you hold: what they claim to be worth, what selling them would really get (one read-only Jupiter quote, top 10 holdings), and the real one to get instead. No signing and no wallet connect.
-- **New copies** (`/new`). Solana pools from the last day whose token borrows a famous name, each with its verdict. It is kept 10 minutes on request, with no cron and no polling, and it says how far back it read.
-- **Telegram bot** (@warbeckbot, webhook only at `/api/telegram`). `/check NAME_OR_MINT` or plain text gets Real, Copy or Not sure, one line of why, and a link to the full result. It needs `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET`; run `node scripts/telegram-setup.mjs` once.
-- **Lookalike names.** Hidden characters, letters from other alphabets, full-width letters, swapped digits and added accents are marked in the name, with a plain reason line.
 
 ## How it works in 5 steps
 
@@ -82,7 +81,7 @@ A fact from CoinGecko's own coin list: 597 Solana symbols map to more than one m
 
 ## How Solana is used
 
-GeckoTerminal search and address lookups find the pools; Solana RPC `getMultipleAccounts` reads each pool's vaults for what it actually holds, and a pasted mint's own account for its mint and freeze authority; Jupiter's search is the second witness. The "Did I buy the real one?" check reads the transaction with RPC `getTransaction` and checks the mint the buyer received. The wallet check reads a wallet's token accounts with RPC `getTokenAccountsByOwner` and checks each mint it holds. The Solana Action at `GET /api/actions/verdict/{ticker}` carries the verdict only, with `disabled: true`: there is nothing to sign. A swap link appears only on mints CoinGecko maps to the asset, never on copies. Full table and the lookalike-rule commands: [docs/running.md](docs/running.md).
+GeckoTerminal search and address lookups find the pools; Solana RPC `getMultipleAccounts` reads each pool's vaults for what it actually holds, and a pasted mint's own account for its mint and freeze authority; Jupiter's search is the second witness. The "Did I buy the real one?" check reads the transaction with RPC `getTransaction` and checks the mint the buyer received. The wallet check reads a wallet's token accounts with RPC `getTokenAccountsByOwner` and checks each mint it holds. The Solana Action (Actions spec v2.4, `X-Action-Version: 2.4`, CORS open) at `GET /api/actions/verdict/{ticker}` shows the verdict with an "Open full verdict" link and a "Check another ticker or mint" box that posts to `/api/actions/check` and shows the next verdict inline. It is read-only: no button asks for a signature. Open it on [dial.to](https://dial.to/?action=solana-action:https://warbeck.vercel.app/api/actions/verdict/qrl). A swap link appears only on mints CoinGecko maps to the asset, never on copies. Full table and the lookalike-rule commands: [docs/running.md](docs/running.md).
 
 ## Run it
 
@@ -90,8 +89,7 @@ GeckoTerminal search and address lookups find the pools; Solana RPC `getMultiple
 corepack enable && pnpm i
 pnpm dev:replay          # the labelled 5 Dec 2026 capture, works offline
 pnpm dev                 # live data, still with no keys
-pnpm typecheck && pnpm test
-pnpm exec playwright install chromium && pnpm e2e   # browser tests, first run only needs the install
+pnpm typecheck && pnpm test && pnpm e2e
 ```
 
 To time cold first loads the way a judge meets them right after a deploy, open several names at once:
@@ -103,6 +101,12 @@ COLD=1 NAMES="aleph zero|astar|biconomy|chromia|dusk|elastos|flux|gas|horizen|ka
 It prints each name's header and total time, fails when a header is over 5 s, fewer than 8 of 10 finish under 8 s, or a read ends partial, and checks that a nonsense name still answers 404.
 
 If a live source is rate limited or down, the page falls back to the labelled replay and says so. Warming, timing, Lighthouse, environment variables and the cold-run checklist: [docs/running.md](docs/running.md).
+
+## Three add-ons
+
+- **Wallet clean-up** (on every `/wallet/{address}` page that holds copies): what each copy claims to be worth, what selling it would really get (one read-only Jupiter quote to USDC, top 10 holdings only), and the real one to get instead. Nothing is signed and no wallet connects.
+- **New copies** (`/new`): Solana pools from the last day whose token borrows a famous name, each with the same verdict as everywhere else. GeckoTerminal only lets me page through the newest pools, so the page says how far back it read. It is kept 10 minutes on request. No cron, no polling.
+- **Telegram bot** (`/api/telegram`, webhook only): `/check NAME_OR_MINT` or plain text gets Real, Copy or Not sure, one line of why, and a link to the full result. Set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_WEBHOOK_SECRET` in Vercel, then run `node scripts/telegram-setup.mjs` once (`--dry` shows what it would send). Requests without the right secret get a 403.
 
 ## What I do not claim
 
@@ -116,4 +120,4 @@ I do not say a token is safe. I do not say a Real token is a good buy. I only re
 
 ## Credits
 
-Data provided by CoinGecko (Data by CoinGecko API): the [CoinGecko API](https://www.coingecko.com/en/api) and [GeckoTerminal](https://www.geckoterminal.com) for on-chain data. Jupiter as second witness. Balances from Solana RPC.
+Data provided by CoinGecko: the [CoinGecko API](https://www.coingecko.com/en/api) and [GeckoTerminal](https://www.geckoterminal.com) for on-chain data. Jupiter as second witness. Balances from Solana RPC. Video script and theme notes: [docs/notes/](docs/notes/).

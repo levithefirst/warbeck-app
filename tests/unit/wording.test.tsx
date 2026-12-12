@@ -37,7 +37,7 @@ describe("wording lint", () => {
   });
 
   it("no em dashes anywhere in app source, README or video script", () => {
-    const files = execSync("git ls-files -co --exclude-standard src README.md VIDEO-SCRIPT.md", { encoding: "utf8" }).split("\n").filter(Boolean);
+    const files = execSync("git ls-files -co --exclude-standard src README.md docs/notes/VIDEO-SCRIPT.md", { encoding: "utf8" }).split("\n").filter(Boolean);
     const bad = files.filter((f) => {
       try {
         return readFileSync(f, "utf8").includes(EM_DASH);

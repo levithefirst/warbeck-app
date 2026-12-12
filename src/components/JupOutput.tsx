@@ -8,7 +8,7 @@ export function JupOutput({ mint }: { mint: string }) {
   const [s, setS] = useState<Side["buy"] | "loading" | "error">("loading");
   useEffect(() => {
     let live = true;
-    fetch(`/api/side/${mint}?buy=1`)
+    fetch(`/api/side/${mint}?buy=1&sell=0`)
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then((j: Side) => live && setS(j.buy ?? "error"))
       .catch(() => live && setS("error"));

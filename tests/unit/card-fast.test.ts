@@ -37,7 +37,7 @@ describe("S1: share card and Blink answer fast", () => {
     expect(card.stamp).toBe("");
     expect(card.date).toBe("");
     const b = blinkFrom("usdt", card, "https://example.test");
-    expect(b.disabled).toBe(true);
+    expect(b.links.actions[0].label).toBe("Open full verdict");
     expect(b.description).toMatch(/Open the page for the copy count/);
   }, 10_000);
 

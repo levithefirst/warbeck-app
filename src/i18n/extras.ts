@@ -6,7 +6,7 @@ export const extras = {
   // wallet clean-up
   "src.jup_quote": "Jupiter swap quote to USDC (a price check, nothing is sent)",
   "cleanup.heading": "Clean-up",
-  "cleanup.summary": "You hold {count} {n:copy|copies}. They claim {claimed} but would sell for about {sell}.",
+  "cleanup.summary": "You hold {count} {n:copy|copies}. {n:It claims|They claim} {claimed} but would sell for about {sell}.",
   "cleanup.summary_none": "You hold {count} {n:copy|copies}. I could not price {n:it|them}, so I cannot say what {n:it|they} would sell for.",
   "cleanup.unpriced": "{n} {n:copy|copies} could not be priced or quoted, so {n:it is|they are} left out of those totals.",
   "cleanup.capped": "I quoted your {cap} biggest copies. {n} more {n:is|are} not quoted.",

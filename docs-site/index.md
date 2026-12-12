@@ -10,9 +10,11 @@ titleTemplate: false
   <div>
     <p class="w-eyebrow">Warbeck docs</p>
     <h1>Every coin has a <em>pretender.</em></h1>
-    <p class="lede">Warbeck tells you if the famous coin or stock you found on Solana is the real one, or a copy. These pages explain how it decides, how to read its answer, and how to run it yourself.</p>
+    <p class="w-proof"><b>Live today (read 12 Dec 2026): 123 Solana tokens use QRL's name. CoinGecko lists zero real ones.</b> <a href="https://warbeck.vercel.app/qrl">See them</a></p>
+    <p class="lede">Type a name or paste a mint, both work. Warbeck tells you if the famous coin or stock you found on Solana is the real one, or a copy. These pages explain how it decides, how to read its answer, and how to run it yourself.</p>
     <div class="w-actions">
       <a class="w-btn" href="/guide/quick-start">Start in 2 minutes →</a>
+      <a class="w-link" href="/guide/name-or-mint">Name or mint, both work</a>
       <a class="w-link" href="https://warbeck.vercel.app">Open Warbeck ↗</a>
     </div>
   </div>

@@ -23,7 +23,7 @@ test("/new states how far back it read, shows verdict rows with links, and fits 
 
 test("the replay wallet shows the clean-up summary and a recorded sell quote", async ({ page }) => {
   await page.goto("/wallet/AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL");
-  await expect(page.locator("[data-cleanup-summary]")).toContainText("They claim");
+  await expect(page.locator("[data-cleanup-summary]")).toContainText("It claims");
   await expect(page.locator('[data-cleanup-sell="quoted"]').first()).toBeVisible();
   await noSideScroll(page);
 });

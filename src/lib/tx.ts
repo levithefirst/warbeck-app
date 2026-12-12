@@ -5,7 +5,7 @@
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
-import { solanaRpcLabel, solanaRpcUrls, type DataMode } from "./config";
+import { DEFAULT_RPC, solanaRpcLabel, solanaRpcUrls, type DataMode } from "./config";
 import { fetchJson } from "./http";
 import type { CheckResult } from "./check";
 import type { Receipt } from "./types";
@@ -68,7 +68,7 @@ export function factsOf(signature: string, t: RawTx): TxFacts {
   };
 }
 
-export type TxRead = { facts: TxFacts; receipt: Receipt } | { facts: null; receipt: Receipt | null; why: "not_found" | "error" | "not_recorded" };
+export type TxRead = { facts: TxFacts; receipt: Receipt } | { facts: null; receipt: Receipt | null; why: "not_found" | "error" | "not_recorded" | "pruned" };
 
 const rpcBody = (sig: string, version: number) => ({
   jsonrpc: "2.0",
@@ -120,22 +120,41 @@ export async function readTx(sig: string, mode: DataMode): Promise<TxRead> {
     }
     return { tx: r.data.result ?? null, fetchedAt: r.fetchedAt };
   };
-  try {
-    const urls = solanaRpcUrls();
-    const got = urls.length > 1 ? await Promise.any(urls.map((u) => ask(u))) : await ask(urls[0]);
+  // A pruned node answers null for an older transaction, and it is often the fastest: the first answer
+  // that holds the transaction wins; "not found" needs every RPC to say null; nulls plus errors is "pruned".
+  // the default public RPC keeps full history, so it is always asked too
+  const urls = [...new Set([...solanaRpcUrls(), DEFAULT_RPC])];
+  const settled = await firstFound(urls.map((u) => ask(u)));
+  if (settled.found) {
     const receipt: Receipt = {
       id: "rpc-tx",
       label: "src.rpc_tx",
       url: `https://solscan.io/tx/${sig}`,
-      fetchedAt: got.fetchedAt,
+      fetchedAt: settled.found.fetchedAt,
       mode: "live",
       note: "note.rpc_method",
       noteVars: { method: "getTransaction", rpc: solanaRpcLabel() },
     };
-    return got.tx ? { facts: factsOf(sig, got.tx), receipt } : { facts: null, receipt, why: "not_found" };
-  } catch {
-    return { facts: null, receipt: null, why: "error" };
+    return { facts: factsOf(sig, settled.found.tx!), receipt };
   }
+  if (settled.nulls && !settled.errors) return { facts: null, receipt: null, why: "not_found" };
+  return { facts: null, receipt: null, why: settled.nulls ? "pruned" : "error" };
+}
+
+/** Resolve on the first answer that holds a transaction; otherwise count the nulls and the failures. */
+export function firstFound<T extends { tx: unknown }>(asks: Promise<T>[]): Promise<{ found: T | null; nulls: number; errors: number }> {
+  return new Promise((resolve) => {
+    let nulls = 0;
+    let errors = 0;
+    let left = asks.length;
+    if (!left) resolve({ found: null, nulls, errors });
+    const done = () => --left === 0 && resolve({ found: null, nulls, errors });
+    for (const a of asks)
+      a.then(
+        (r) => (r.tx ? resolve({ found: r, nulls, errors }) : (nulls++, done())),
+        () => (errors++, done()),
+      );
+  });
 }
 
 export type TxOpts = { mode: DataMode; snapshot?: SnapshotId };

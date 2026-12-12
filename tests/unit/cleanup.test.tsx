@@ -99,7 +99,7 @@ describe("wallet clean-up: what the page shows", () => {
     const c = await cleanupFor(r, quoter());
     const d = html(r, c);
     const line = d.querySelector("[data-cleanup-summary] p")!;
-    expect(line.textContent).toBe("You hold 1 copy. They claim $412.00 but would sell for about $1.00.");
+    expect(line.textContent).toBe("You hold 1 copy. It claims $412.00 but would sell for about $1.00.");
     const srcs = [...line.querySelectorAll("a[data-src]")].map((a) => a.getAttribute("data-src"));
     expect(srcs).toEqual(["rpc-holdings", "gt-multi-1", "jup-quote-1"]);
     // the quote read is in the receipts drawer with its endpoint

@@ -55,8 +55,10 @@ describe("round 3 M7: the money box", () => {
     expect(box.getAttribute("data-reserve")).toBe("not_read");
     expect(box.textContent).toContain("not read");
     expect(box.textContent).not.toMatch(/holds 0\b/);
-    // item 15: no chart figure without the pool's own read
-    expect(box.textContent).not.toMatch(/Charts show|\$178,620|traded today/);
+    // item 15, revised in the upgrade pass: without the pool's own read, GeckoTerminal's figure is shown only
+    // labelled as a chart figure that can be faked, never as what the pool holds
+    expect(box.textContent).not.toMatch(/Charts show|traded today/);
+    if (/\$178,620/.test(box.textContent ?? "")) expect(box.textContent).toMatch(/GeckoTerminal shows \$178,620 of liquidity, which is a chart figure and can be faked/);
   });
 
   it("keeps the real mint above the busiest copy on /qrl replay", async () => {

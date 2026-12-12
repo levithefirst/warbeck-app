@@ -1,0 +1,113 @@
+{
+ "generatedAt": "2026-12-12T15:02:20.029Z",
+ "items": {
+  "fartcoin": {
+   "q": "fartcoin",
+   "verdict": "real",
+   "title": "Real Fartcoin is on Solana, mint 9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+   "asset": "Fartcoin",
+   "copies": 5,
+   "real": 1,
+   "readAt": "2026-12-12T14:56:06.766Z"
+  },
+  "deepseek": {
+   "q": "deepseek",
+   "verdict": "copy",
+   "title": "DeepSeek isn't public and has no token. CoinGecko lists no real DeepSeek",
+   "asset": "DeepSeek",
+   "copies": 14,
+   "real": 0,
+   "readAt": "2026-12-12T14:51:38.792Z"
+  },
+  "openai": {
+   "q": "openai",
+   "verdict": "real",
+   "title": "OpenAI isn't public, so its shares can't be on Solana. 1 tokenized product claims exposure to its private shares",
+   "asset": "OpenAI",
+   "copies": 16,
+   "real": 1,
+   "readAt": "2026-12-12T14:57:29.559Z"
+  },
+  "qrl": {
+   "q": "qrl",
+   "verdict": "copy",
+   "title": "There's no real QRL on Solana",
+   "asset": "Quantum Resistant Ledger",
+   "copies": 64,
+   "real": 0,
+   "readAt": "2026-12-12T14:50:45.345Z"
+  },
+  "apple": {
+   "q": "apple",
+   "verdict": "real",
+   "title": "You can't buy real Apple shares on Solana. You can buy 4 tokens that track the price, made by these companies",
+   "asset": "Apple",
+   "copies": 16,
+   "real": 4,
+   "readAt": "2026-12-12T14:55:04.375Z"
+  },
+  "spacex": {
+   "q": "spacex",
+   "verdict": "real",
+   "title": "SpaceX isn't public, so its shares can't be on Solana. 4 tokenized products claim exposure to its private shares",
+   "asset": "SpaceX",
+   "copies": 7,
+   "real": 4,
+   "readAt": "2026-12-12T14:57:18.032Z"
+  },
+  "anthropic": {
+   "q": "anthropic",
+   "verdict": "real",
+   "title": "Anthropic isn't public, so its shares can't be on Solana. 3 tokenized products claim exposure to its private shares",
+   "asset": "Anthropic",
+   "copies": 14,
+   "real": 3,
+   "readAt": "2026-12-05T13:44:28.000Z"
+  },
+  "btc": {
+   "q": "btc",
+   "verdict": null,
+   "title": "Real Bitcoin isn't on Solana. There are 5 stand-ins backed by real BTC",
+   "asset": "Bitcoin",
+   "copies": 16,
+   "real": 5,
+   "readAt": "2026-12-12T14:58:45.798Z"
+  },
+  "solana": {
+   "q": "solana",
+   "verdict": "real",
+   "title": "SOL is Solana's own coin. Pools use wrapped SOL, mint So11111111111111111111111111111111111111112",
+   "asset": "Solana",
+   "copies": 16,
+   "real": 1,
+   "readAt": "2026-12-12T15:00:06.738Z"
+  },
+  "bonk": {
+   "q": "bonk",
+   "verdict": "real",
+   "title": "Real Bonk is on Solana, mint DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+   "asset": "Bonk",
+   "copies": 1,
+   "real": 1,
+   "readAt": "2026-12-12T14:51:11.463Z"
+  },
+  "trump": {
+   "q": "trump",
+   "verdict": "real",
+   "title": "Real Official Trump is on Solana, mint 6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+   "asset": "Official Trump",
+   "copies": 14,
+   "real": 1,
+   "readAt": "2026-12-12T15:01:06.290Z"
+  },
+  "gold": {
+   "q": "gold",
+   "verdict": null,
+   "title": "Real gold isn't on Solana. These 7 tokens are backed by real gold",
+   "asset": "Gold",
+   "copies": 15,
+   "real": 7,
+   "readAt": "2026-12-12T15:02:16.465Z"
+  }
+ }
+}

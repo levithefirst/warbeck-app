@@ -1,3 +1,6 @@
+import { Suspense } from "react";
+import { ProofLine } from "../ProofLine";
+import { TrendingStrip } from "../TrendingStrip";
 import type { ReactNode } from "react";
 import { t, type Key } from "@/i18n";
 import { check, stockWord, type CheckOk, type CheckResult } from "@/lib/check";
@@ -24,6 +27,8 @@ const MINT = "FgukSm3im8DPY6wgiAqCPueZtyXJR1ddBug4HxYCS8Hx";
  */
 export const TX = "34mgmnneb4x5ZswW4dREg1xaxZmWowHjqYAg8KW2QFFw4w5cbSPM9irf7G2zzDgHmJZpjKGrNzZACd4jbygmjEoW";
 const WALLET = "AVAjXsW4bpuY4eGoysUXrtZrDBHxzV3YvHdZBv2QKYkL";
+/** the QRL verdict as a Solana Action, opened on dial.to: read-only, with a box to check another ticker or mint */
+export const BLINK = "https://dial.to/?action=solana-action:https://warbeck.vercel.app/api/actions/verdict/qrl";
 
 /** A number from another read links to that read's own page and receipt, in the recorded replay. */
 function Linked({ page, id, children }: { page: string; id: string; children: ReactNode }) {
@@ -494,6 +499,16 @@ function CtaSplit() {
                 {t("site.see_how")}
               </Button>
             </div>
+            <p className="t-body-s text-ink-2" data-elsewhere="">
+              {t("site.elsewhere")}{" "}
+              <a className="font-medium underline underline-offset-4" href={BLINK} target="_blank" rel="noopener noreferrer" data-blink-link="">
+                {t("site.elsewhere_blink")}
+              </a>
+              {" · "}
+              <a className="font-medium underline underline-offset-4" href="https://t.me/warbeckbot" target="_blank" rel="noopener noreferrer">
+                {t("site.elsewhere_tg")}
+              </a>
+            </p>
           </div>
           <div className="relative min-h-[280px] overflow-hidden bg-inverse" aria-hidden="true">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -507,9 +522,8 @@ function CtaSplit() {
   );
 }
 
-/** Everything below the live verdict on the home page. Reads only the recorded replay; nothing new is fetched. */
+/** Everything below the live verdict on the home page. The sections read the recorded replay; the trending strip reads CoinGecko on request, kept 10 minutes. */
 export async function HomeSections({ mode }: { mode: "live" | "replay" }) {
-  void mode;
   const read = async (q: string) => {
     try {
       return await check(q, { mode: "replay", snapshot: SNAP });
@@ -521,6 +535,12 @@ export async function HomeSections({ mode }: { mode: "live" | "replay" }) {
   const ok = (r: CheckResult | null) => (r && r.kind === "asset" ? (r as CheckOk) : null);
   return (
     <>
+      <Suspense fallback={null}>
+        <ProofLine mode={mode} />
+      </Suspense>
+      <Suspense fallback={null}>
+        <TrendingStrip mode={mode} />
+      </Suspense>
       <Ticker />
       <Bento qrl={ok(qrl)} />
       <Statement ant={ok(anthropic)} />
