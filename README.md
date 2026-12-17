@@ -1,23 +1,30 @@
 # warbeck: type a famous coin or stock and see if it really exists on Solana, or if you are about to buy a copy.
 
-**Live today (read 12 Dec 2026): 123 Solana tokens use QRL's name. CoinGecko lists zero real ones.** ![Solana tokens using QRL's name, read live](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwarbeck.vercel.app%2Fapi%2Fverdict%2Fqrl&query=%24.count&label=right%20now&color=B83A00&cacheSeconds=3600)
+**Live today (read 17 Dec 2026): 156 Solana tokens use QRL's name. CoinGecko lists zero real ones.** ![Solana tokens using QRL's name, read live](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fwarbeck.vercel.app%2Fapi%2Fverdict%2Fqrl&query=%24.count&label=right%20now&color=B83A00&cacheSeconds=3600)
 
 Verify the zero yourself, no key: `curl -s "https://api.coingecko.com/api/v3/coins/quantum-resistant-ledger?localization=false&tickers=false&market_data=false&community_data=false&developer_data=false" | grep -o '"platforms":{[^}]*}'` prints `"platforms":{"":""}`: QRL has no Solana mint, so every QRL on Solana is a copy.
 
-[App](https://warbeck.vercel.app) · [Docs](https://warbeck-docs.vercel.app) · [@warbeckbot on Telegram](https://t.me/warbeckbot) · [Blink on dial.to](https://dial.to/?action=solana-action:https://warbeck.vercel.app/api/actions/verdict/qrl) · [Video (2 min)](https://youtu.be/jx-wapYQae4)
+[App](https://warbeck.vercel.app) · [Docs](https://warbeck-docs.vercel.app) · [@warbeckbot on Telegram](https://t.me/warbeckbot) · [Blink on dial.to](https://dial.to/?action=solana-action:https://warbeck.vercel.app/api/actions/verdict/qrl) · [Video (2 min)](https://youtu.be/jx-wapYQae4) · [Launch post on X](https://x.com/levithefirst/status/2130953160126505297)
 
-| Four ways to check | Paste | Where |
+| Ways to check | Paste | Where |
 |---|---|---|
 | **Name** | `QRL`, `Tesla`, `$TRUMP`, `DeepSeek` | `/{name}` |
 | **Mint** | any Solana mint, or a pump.fun, DexScreener, Jupiter, Birdeye or Solscan link | `/?q={mint}` |
 | **Transaction** | a swap signature: "did I buy the real one?" | `/tx/{signature}` |
 | **Wallet** | an address: "do I already own a copy?" | `/wallet/{address}` |
+| **Whole post** | paste a post or message; it pulls out every $TICKER, address and link and checks up to 5 | `/paste` |
 
 Everyone else asks is it safe. I ask is it the real one. One search tells me where the real asset lives, which Solana tokens CoinGecko maps to it (Real), which only borrow its name (Copy), and when the sources disagree (Not sure). Every number on the page links to the read it came from, and I say what I did not read.
 
+Each copy card also shows the top 10 holders' share, mint authority, freeze authority and pool age. A liquidity figure from a chart that looks like an outlier is labelled "Pool figure unverified (chart outlier)" instead of printed. A famous private company such as `/deepseek` gets a plain "not public" verdict instead of a 404. Home and `/new` show a Trending on CoinGecko strip.
+
 **Run it:** Node 22 LTS (20.9 to 22), then `pnpm i && pnpm dev:replay` and open http://localhost:3000. That opens the labelled capture of 5 Dec 2026, 14:43 WAT. No .env, no key, no wallet.
 
-**About this repo:** the public repo was first synced from my private working repo on 9 Dec 2026 and last synced on 12 Dec 2026. Later work lands there first and is synced in batches, so the live app can be ahead of this code.
+**About this repo:** the public repo was first synced from my private working repo on 9 Dec 2026 and last synced on 17 Dec 2026. Later work lands there first and is synced in batches, so the live app can be ahead of this code.
+
+## Hackathon
+
+Built for the Superteam Earn x CoinGecko "Long Tail" hackathon, Consumer track. Submitted 10 Dec 2026. Results are expected around 22 Dec 2026.
 
 ## What's next
 
